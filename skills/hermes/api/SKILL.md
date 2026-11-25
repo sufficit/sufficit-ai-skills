@@ -1,8 +1,8 @@
 ---
 name: hermes-api
-description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
+description: "Connect Hermes (Chatwoot), get or save a token in Vault, and use its API for WhatsApp groups via QuePasa (criar grupo, adicionar participantes), contacts, attendances, messages/PDF and Kanban. Discover native tools or use the authorized API."
 metadata:
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Hermes API
@@ -78,6 +78,12 @@ For cartões, itens, funis, etapas, bulk actions or board reports in Hermes, rea
 [the Kanban Board API guide](references/kanban.md). It maps plugin routes and
 payloads, account permissions and checks for partial writes. Use the account
 resolved from the authorized credential, including when the request names Fleet Suporte.
+
+## WhatsApp groups through QuePasa
+
+For creating or managing a WhatsApp group, selecting a QuePasa inbox, adding
+participants or retrieving an invite link, use the [QuePasa group API guide](references/quepasa-groups.md).
+Resolve the intended WhatsApp session and use the authorized Hermes credential.
 
 ## Connect Hermes / pegar e salvar o token
 
@@ -204,13 +210,16 @@ Below, `$HERMES_URL` / `$HERMES_TOKEN` stand for the pair of the instance you ar
 ## Who am I
 
 `GET $HERMES_URL/api/v1/profile` with your token returns your `id`, `name`, `email`,
-`avatar_url` and the `accounts` you belong to (with `id` and `role`). Do this first on each
-instance:
+`avatar_url` and the `accounts` you belong to (with `id` and `role`). With a personal
+token, do this first on each instance.
 
 - It proves the token works (401 = invalid or expired token).
 - It gives the `account_id` for every `/api/v1/accounts/{account_id}/…` route.
 - It shows your role. An `agent` only sees the inboxes they were added to. An
   `administrator` sees the whole account. Do not take visibility as permission to act.
+
+For an account token, use the configured account UUID and verify the grants
+with a read in that account or inbox. The profile operation requires a personal token.
 
 ## Update your own profile and avatar
 

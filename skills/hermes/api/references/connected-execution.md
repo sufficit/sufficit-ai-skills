@@ -11,7 +11,8 @@ are a discovery problem, not proof that the account cannot perform the operation
    upstream `servers` value from Swagger. Fetch `/api` and
    `/swagger/swagger.json` using available HTTP, browser read or shell tools.
    Search locally for the needed operation and resolve its request-body schemas.
-   For Kanban, use the [plugin contract](kanban.md) when the public spec omits it.
+   When the public spec omits plugin routes, consult the
+   [Kanban contract](kanban.md) or [QuePasa group contract](quepasa-groups.md).
 3. Discover the connected Identity Vault tools. Inspect metadata for
    `personal/hermes/production/api-token` in the current user's personal vault.
    A missing environment variable says nothing about this entry. A prior successful
@@ -30,9 +31,10 @@ are a discovery problem, not proof that the account cannot perform the operation
    out of replies, logs, files committed to Git, command-line literals and URLs.
    Where tool orchestration can retain the result in memory, pass it directly to
    the HTTP client without printing it. Do not ask the user to paste a stored token.
-5. Call the discovered profile operation with `Authorization: Bearer <resolved
-   token>` against the configured host. Use its account memberships and the
-   contact's inbox/channel evidence for subsequent calls. Do not reuse the
+5. With a personal token, call the profile operation on the configured host
+   with `Authorization: Bearer <resolved token>`. With an account token, use
+   its configured account UUID and verify an authorized resource in that scope.
+   Use account and inbox/channel evidence for subsequent calls. Do not reuse the
    Sufficit API bearer as a Hermes credential or forward auth across hosts.
 6. Execute the authorized operation with the discovered contract, then read its
    result. After an ambiguous write response, reconcile state before retrying;

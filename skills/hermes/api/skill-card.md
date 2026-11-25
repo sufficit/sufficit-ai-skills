@@ -1,8 +1,8 @@
 # hermes-api
 
-Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API.
+Connect Hermes (Chatwoot), get or save a token in Vault, and use its API for WhatsApp groups via QuePasa (criar grupo, adicionar participantes), contacts, attendances, messages/PDF and Kanban. Discover native tools or use the authorized API.
 
-Version: **0.5.2** · Sufficit · MIT-0
+Version: **0.6.0** · Sufficit · MIT-0
 
 Read [SKILL.md](SKILL.md) to use this skill.
 

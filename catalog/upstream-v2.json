@@ -2591,7 +2591,7 @@
     {
       "id": "hermes-api",
       "name": "hermes-api",
-      "description": "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API.",
+      "description": "Connect Hermes (Chatwoot), get or save a token in Vault, and use its API for WhatsApp groups via QuePasa (criar grupo, adicionar participantes), contacts, attendances, messages/PDF and Kanban. Discover native tools or use the authorized API.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/hermes/api",
       "tags": [
         "hermes",
@@ -2608,13 +2608,16 @@
         "funil",
         "etapas",
         "cartões",
-        "lote"
+        "lote",
+        "quepasa",
+        "whatsapp",
+        "grupo"
       ],
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "d03a6fe39303c9dc05eb5a143940a2d646e06578f4bd320661228421cf96551a",
-      "version": "0.5.2"
+      "contentSha256": "bb185dce6d611dce114156540a5312b08865dae73d25f6525e7b036f8a483bfd",
+      "version": "0.6.0"
     },
     {
       "id": "hermes-triage",
