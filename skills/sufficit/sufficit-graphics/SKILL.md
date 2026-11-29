@@ -3,7 +3,7 @@ name: sufficit-graphics
 description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics."
 metadata:
   author: "Sufficit"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sufficit.Graphics
@@ -30,9 +30,12 @@ not a fallback.
 | Package | Use |
 |---|---|
 | `Sufficit.Graphics` | Scene model: `Scene`, `Node`, `Mesh`, `Material`, lights, cameras, skins, animation, `MeshBuilder`, ray casting. No GPU. |
-| `Sufficit.Graphics.Formats.Gltf` | `GltfReader` (glTF, GLB) and `GltfWriter` (GLB). |
+| `Sufficit.Graphics.Formats.Gltf` | `GltfReader` (glTF, GLB, meshopt) and `GltfWriter` (GLB). |
+| `Sufficit.Graphics.Formats.Gltf.Draco` | `UseDraco()` for Draco-compressed glTF, in managed code (works in WebAssembly). |
+| `Sufficit.Graphics.Formats.Blender` | `BlenderConverter`: FBX and USD to a scene through Blender 4.2+ on the machine (desktop and server only). |
 | `Sufficit.Graphics.Formats.Obj` | `ObjReader` (OBJ, MTL). |
 | `Sufficit.Graphics.WebGpu` | `<WebGpuView>` and `WebGpuRenderer` for Blazor. |
+| `Sufficit.Graphics.WebGpu.Native` | `NativeRenderer`: the same renderer offscreen on desktop and server (Dawn), to PNG. For thumbnails, servers and tests. |
 | `Sufficit.Graphics.Physics` | Character balance helpers. Game oriented; not needed for visualisation. |
 
 Conventions: right-handed, +Y up, metres, `System.Numerics` types, glTF light units (lux for directional lights,
@@ -81,7 +84,8 @@ uploaded:
 - Move nodes: `Translation`, `Rotation`, `Scale`.
 - Replace `node.Mesh`, or a primitive's `Material`.
 - Edit a material in place: `paint.BaseColorFactor = new(0, .4f, 1, 1);`
-- Add, remove or edit lights.
+- Add, remove or edit lights. Point and spot lights use clustered shading, so hundreds of them are fine (up to 4,096);
+  directional lights are limited to 8.
 
 Limits to respect:
 
@@ -167,21 +171,25 @@ without handling this case: Chrome on Linux has no WebGPU adapter by default.
 
 ## Prepare assets
 
-- Ask for GLB with metallic-roughness materials. FBX and USD must be converted to glTF first (Blender).
+- Ask for GLB with metallic-roughness materials. Specular-glossiness files are converted on load.
+- FBX and USD: `BlenderConverter.Create().Load("model.fbx")` on a desktop or server with Blender 4.2 or later (found on
+  `PATH` or through `SUFFICIT_BLENDER`). It cannot run in the browser: convert on the server and send GLB to the page.
 - Compress geometry and animation with `gltfpack -cc`: `EXT_meshopt_compression` is decoded in C#.
 - Compress textures to KTX2 (`gltfpack -tc`, native build): they are transcoded to the GPU's compressed format and
   use a quarter of the video memory. The transcoder is downloaded by the browser only when a KTX2 texture appears.
-- Draco needs a decoder supplied through `GltfReadOptions.DracoDecoder`; prefer meshopt.
-- Inspect before shipping: `dotnet run --project tools/Sufficit.Graphics.Cli -- inspect <file or directory>` in the
-  library repository loads the asset and reports what it contains.
+- Draco: add `Sufficit.Graphics.Formats.Gltf.Draco` and read with `new GltfReadOptions().UseDraco()`. Without it a
+  Draco file fails with a message naming the package. Meshopt needs nothing extra.
+- Inspect before shipping with the `sufficit-graphics` .NET tool (`Sufficit.Graphics.Cli`): `inspect` loads the asset
+  and reports what it contains, `convert` turns OBJ, FBX or USD into GLB, `render` draws a PNG offscreen.
 
 ## Performance
 
 - Publish with ahead-of-time compilation (`<RunAOTCompilation>true</RunAOTCompilation>`, `wasm-tools` workload) when
-  a scene has thousands of nodes. Measured on an integrated GPU: 4,000 moving nodes cost about 5 ms of C# per frame
-  with AOT and about 15 ms interpreted. Small scenes do not need it.
-- Fog with many shadowed lights is limited by the GPU on integrated graphics; reduce `Lighting.PointShadows`,
-  `SpotShadows` and the shadow map sizes there.
+  a scene has thousands of nodes. 4,000 nodes cost about 5 to 6 ms of C# per frame with AOT and about 15 ms interpreted,
+  on any GPU: that work is per node, so a faster graphics card does not reduce it. Small scenes do not need AOT.
+- Measured on 2026-11-29 at 1280x720: every demo scene holds 60 fps on a discrete NVIDIA RTX 3050. On an integrated AMD
+  GPU everything holds 60 fps except fog with several shadowed lights (23 to 25 fps). For integrated graphics, reduce
+  `Lighting.PointShadows`, `SpotShadows` and the shadow map sizes.
 - `await renderer.StatsAsync()` returns the adapter, frames per second, draws, instances and the C# and JavaScript
   time per frame. Read it before optimising.
 
@@ -196,8 +204,35 @@ var hit = scene.Raycast(new Ray(new(0, 5, 0), -Vector3.UnitY));   // Sufficit.Gr
 Assert.Equal("Seat", hit?.Node.Name);
 ```
 
-The view itself needs a real browser. Check it with a browser automation tool: the canvas must draw, the console
+To check pixels without a browser, render offscreen with the same shaders (`Sufficit.Graphics.WebGpu.Native`; on Linux
+it needs `libc++1` and `libunwind`):
+
+```csharp
+if (NativeRenderer.TryCreate(out var renderer, out var reason))
+{
+    using (renderer!)
+    {
+        renderer.Load(scene);
+        renderer.Render(800, 600).SavePng("chair.png");
+        Assert.Empty(renderer.Messages);                              // GPU validation messages
+    }
+}
+```
+
+`TryCreate` returns false with a reason on machines without a GPU adapter; skip the test there instead of failing.
+
+The Blazor view itself needs a real browser. Check it with a browser automation tool: the canvas must draw, the console
 must show no WGSL or validation errors, and the "WebGPU missing" case must show the message.
+
+Headless Chrome traps:
+
+- On NVIDIA, pass `--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --disable-vulkan-surface
+  --use-angle=vulkan`. Without `--use-vulkan=native` WebGPU silently gets the software adapter (SwiftShader) while the
+  page still reports 60 fps. Always read the adapter in `StatsAsync()` before trusting a number.
+- On servers without a display, a page screenshot of the WebGPU canvas can be black although the GPU drew correctly.
+  Read the pixels on the GPU instead; the library repository has `tools/bench/gpu-capture.mjs` for this.
+- Without a GPU, SwiftShader works for correctness checks but runs at a few frames per second: never judge performance
+  on it.
 
 ## Before saying it works
 
@@ -206,5 +241,5 @@ must show no WGSL or validation errors, and the "WebGPU missing" case must show 
 3. The page was also opened without WebGPU (or `ProbeAsync` was exercised) and shows the message.
 4. Clicking and any scene change the feature needs were tried, not assumed.
 
-If a needed capability is missing (a second UV set, sheen textures, cube KTX2 files, GPU release of unused
-resources), say so and point to the plan in the repository instead of working around it silently.
+If a needed capability is missing (cube or array KTX2 files, GPU release of unused resources, shadows from transparent
+objects), say so and point to the plan in the repository instead of working around it silently.

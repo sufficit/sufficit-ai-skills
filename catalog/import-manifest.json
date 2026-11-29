@@ -2253,7 +2253,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "35ad940874983cd4b13b54bf3be73343ce49105b699df60195ded60f14ccc97e",
+      "contentSha256": "decb578215ac6062f4d3e1b3f9bf7d9f65fcc54a0a66072000758d75a3e08fe6",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-graphics",
       "path": "skills/sufficit/sufficit-graphics"
     }
