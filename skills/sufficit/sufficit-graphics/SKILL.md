@@ -1,0 +1,210 @@
+---
+name: sufficit-graphics
+description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics."
+metadata:
+  author: "Sufficit"
+  version: "1.0.0"
+---
+
+# Sufficit.Graphics
+
+`Sufficit.Graphics` is a Blazor 3D visualisation component written in C#: the scene lives in .NET, and a WebGPU
+renderer draws it with physically based rendering. Source, plan and live viewer:
+<https://github.com/sufficit/sufficit-graphics>. Packages are on nuget.org as `1.0.<build>`; reference them with
+`1.*`.
+
+The API can still change between builds. Before writing code against it, read the public members in the installed
+package or in the repository, and prefer them over this text when they differ.
+
+## When to use it, and when not
+
+Use it for product viewers, configurators, digital twins and 3D dashboards inside a Blazor application, and for
+reading, writing or inspecting glTF in .NET without a GPU (servers, tests, tools).
+
+Do not use it as a game engine. It has no editor, no physics world, no scripting runtime and no asset pipeline. Rain,
+water, wind and volumetric fog exist but are frozen. There is one renderer: a browser without WebGPU gets a message,
+not a fallback.
+
+## Packages
+
+| Package | Use |
+|---|---|
+| `Sufficit.Graphics` | Scene model: `Scene`, `Node`, `Mesh`, `Material`, lights, cameras, skins, animation, `MeshBuilder`, ray casting. No GPU. |
+| `Sufficit.Graphics.Formats.Gltf` | `GltfReader` (glTF, GLB) and `GltfWriter` (GLB). |
+| `Sufficit.Graphics.Formats.Obj` | `ObjReader` (OBJ, MTL). |
+| `Sufficit.Graphics.WebGpu` | `<WebGpuView>` and `WebGpuRenderer` for Blazor. |
+| `Sufficit.Graphics.Physics` | Character balance helpers. Game oriented; not needed for visualisation. |
+
+Conventions: right-handed, +Y up, metres, `System.Numerics` types, glTF light units (lux for directional lights,
+candela for point and spot lights).
+
+## Show a model
+
+```razor
+@using Sufficit.Graphics
+@using Sufficit.Graphics.Formats.Gltf
+@using Sufficit.Graphics.WebGpu
+@inject HttpClient Http
+
+<div style="height:480px">
+    <WebGpuView Scene="_scene" OnReady="r => _renderer = r" />
+</div>
+
+@code {
+    private Scene? _scene;
+    private WebGpuRenderer? _renderer;
+
+    protected override async Task OnInitializedAsync() =>
+        _scene = GltfReader.Read(await Http.GetByteArrayAsync("models/chair.glb"));
+}
+```
+
+- The view fills its parent, so give the parent a height.
+- The script and the shaders ship inside the package (`_content/Sufficit.Graphics.WebGpu`); add nothing to
+  `index.html`.
+- A `.gltf` with external files needs `GltfReadOptions.ResolveUri` to return the bytes of each URI. Prefer GLB.
+- The page must be served over HTTPS or from localhost, or the browser hides WebGPU.
+
+## Build or change a scene in code
+
+```csharp
+var paint = new Material { Name = "paint", BaseColorFactor = new(.8f, .1f, .1f, 1), MetallicFactor = 0, RoughnessFactor = .4f };
+var scene = new Scene();
+var box = scene.Add(new Node("box") { Translation = new(0, .5f, 0), Mesh = MeshBuilder.ToMesh("box", MeshBuilder.Box(new(1, 1, 1), paint)) });
+var lamp = scene.Add(new Node("lamp") { Translation = new(2, 3, 2), Light = new Light { Kind = LightKind.Point, Intensity = 800 } });
+```
+
+The scene is live. After it is displayed, any of these is drawn on the next frame, and only new resources are
+uploaded:
+
+- Add or remove nodes (`scene.Add`, `scene.Nodes.Remove`, `node.AddChild`, `node.RemoveChild`), or set `node.Visible`.
+- Move nodes: `Translation`, `Rotation`, `Scale`.
+- Replace `node.Mesh`, or a primitive's `Material`.
+- Edit a material in place: `paint.BaseColorFactor = new(0, .4f, 1, 1);`
+- Add, remove or edit lights.
+
+Limits to respect:
+
+- Changing the arrays of an existing `MeshPrimitive` is not detected. Assign a new primitive or mesh instead.
+- Resources that are no longer used stay on the GPU until a new `Scene` instance is assigned to the view. For an
+  application that swaps many large models, assign a new scene when switching products.
+- Nodes that share the same mesh and material are drawn in one instanced call. Reuse the `Mesh` and `Material`
+  objects for repeated parts instead of loading copies.
+
+## Animate
+
+```razor
+<WebGpuView Scene="_scene" OnFrame="Frame" />
+
+@code {
+    private readonly AnimationPlayer _player = new();   // Sufficit.Graphics.Animation
+
+    private void Start() => _player.Play(_scene!.FindAnimation("Open")!, fadeSeconds: .25f);
+
+    private ValueTask Frame(double seconds)
+    {
+        _player.Update((float)seconds);
+        return ValueTask.CompletedTask;
+    }
+}
+```
+
+Keep `OnFrame` synchronous: return `ValueTask.CompletedTask` and do not `await` in it. A frame whose callback
+completes synchronously is built and drawn without an asynchronous round trip; one that awaits takes a slower path.
+Do not call `StateHasChanged` every frame; update the page a few times per second at most.
+
+## Pick objects
+
+```razor
+<WebGpuView Scene="_scene" OnPick="Picked" />
+
+@code {
+    private void Picked(PointerPick pick)
+    {
+        if (pick.Hit is not { } hit) return;                       // the click missed every mesh
+        // hit.Node, hit.Primitive, hit.Triangle, hit.Point (world), hit.Normal (world), hit.Distance (metres)
+        hit.Primitive.Material!.EmissiveFactor = new(1, .6f, .1f);
+    }
+}
+```
+
+A press released without dragging counts as a click. For hover or custom input, call
+`renderer.Pick(x, y)` with the position as fractions of the canvas (0 to 1 from the top left), or
+`scene.Raycast(ray)` with your own ray. Materials are shared between nodes that use the same asset: to highlight one
+node, give it its own material first.
+
+## Camera, lighting and look
+
+`WebGpuRenderer` (from `OnReady`) exposes:
+
+- `Camera`: an orbit camera (`Target`, `Radius`, `Alpha`, `Beta`, `FieldOfView`). `FrameScene()` fits the scene. Set
+  `FrameCamera="false"` on the view to keep your own framing, and `Options` with `Interactive = false` to stop the
+  user orbiting.
+- `Lighting`: `Environment` (a neutral studio by default; `EnvironmentMap.FromRadianceHdr(bytes)` loads a `.hdr`),
+  `EnvironmentIntensity`, `ShowEnvironment`, `Background`, `Exposure`, `ToneMapping`, `Shadows`, `Bloom`,
+  `AmbientOcclusion`, and the default sun used when the scene has no lights (`SunDirection`, `SunIntensity`).
+- `WebGpuViewOptions` (read once, on first render): `Ground` (a plane under the content), `SampleCount`,
+  `ShadowMapSize`, `ClearColor`, `Interactive`.
+
+For product shots keep the default neutral environment and tone mapping; they were calibrated against the Khronos
+render fidelity scenes. Change one thing at a time and look at the result.
+
+## When WebGPU is missing
+
+The view shows a short message and a hint in place of the canvas. To show your own content:
+
+```razor
+<WebGpuView Scene="_scene">
+    <Unavailable Context="gpu">
+        <p>@gpu.Message @gpu.Hint</p>
+    </Unavailable>
+</WebGpuView>
+```
+
+`gpu.Reason` is `InsecureContext`, `NotSupported`, `NoAdapter` or `Failed`. `WebGpuRenderer.ProbeAsync(js)` gives the
+same answer before the view exists, for example to offer a static image instead. Never promise the user a 3D view
+without handling this case: Chrome on Linux has no WebGPU adapter by default.
+
+## Prepare assets
+
+- Ask for GLB with metallic-roughness materials. FBX and USD must be converted to glTF first (Blender).
+- Compress geometry and animation with `gltfpack -cc`: `EXT_meshopt_compression` is decoded in C#.
+- Compress textures to KTX2 (`gltfpack -tc`, native build): they are transcoded to the GPU's compressed format and
+  use a quarter of the video memory. The transcoder is downloaded by the browser only when a KTX2 texture appears.
+- Draco needs a decoder supplied through `GltfReadOptions.DracoDecoder`; prefer meshopt.
+- Inspect before shipping: `dotnet run --project tools/Sufficit.Graphics.Cli -- inspect <file or directory>` in the
+  library repository loads the asset and reports what it contains.
+
+## Performance
+
+- Publish with ahead-of-time compilation (`<RunAOTCompilation>true</RunAOTCompilation>`, `wasm-tools` workload) when
+  a scene has thousands of nodes. Measured on an integrated GPU: 4,000 moving nodes cost about 5 ms of C# per frame
+  with AOT and about 15 ms interpreted. Small scenes do not need it.
+- Fog with many shadowed lights is limited by the GPU on integrated graphics; reduce `Lighting.PointShadows`,
+  `SpotShadows` and the shadow map sizes there.
+- `await renderer.StatsAsync()` returns the adapter, frames per second, draws, instances and the C# and JavaScript
+  time per frame. Read it before optimising.
+
+## Test without a browser
+
+The scene model has no GPU dependency, so logic is unit tested directly:
+
+```csharp
+var scene = GltfReader.Load("chair.glb");
+Assert.NotNull(scene.FindNode("Seat"));
+var hit = scene.Raycast(new Ray(new(0, 5, 0), -Vector3.UnitY));   // Sufficit.Graphics.Geometry
+Assert.Equal("Seat", hit?.Node.Name);
+```
+
+The view itself needs a real browser. Check it with a browser automation tool: the canvas must draw, the console
+must show no WGSL or validation errors, and the "WebGPU missing" case must show the message.
+
+## Before saying it works
+
+1. The page was opened in a browser with WebGPU and the model is visible, lit and correctly scaled.
+2. The browser console has no errors.
+3. The page was also opened without WebGPU (or `ProbeAsync` was exercised) and shows the message.
+4. Clicking and any scene change the feature needs were tried, not assumed.
+
+If a needed capability is missing (a second UV set, sheen textures, cube KTX2 files, GPU release of unused
+resources), say so and point to the plan in the repository instead of working around it silently.

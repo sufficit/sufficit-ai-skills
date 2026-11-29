@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 216 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 217 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -17,7 +17,7 @@ conteúdo importado.
 | Matt Pocock | 1 | `mattpocock/skills`, MIT |
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
-| Sufficit | 24 | Sufficit, MIT-0 |
+| Sufficit | 25 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |
@@ -219,5 +219,10 @@ Delivery: [YouTube runtime plugin](docs/activities/202611161915-youtube-runtime-
 The [game character clothing skill](skills/sufficit/game-character-clothing/SKILL.md)
 covers garment fit, fabric materials, secondary motion, and in-game review.
 [Activity record](docs/activities/202611291856-game-character-clothing-skill.md).
+
+The [Sufficit.Graphics skill](skills/sufficit/sufficit-graphics/SKILL.md) shows how to build Blazor 3D views with
+the `Sufficit.Graphics` library: loading glTF, live scene changes, animation, picking, lighting, compressed assets
+and the case of a browser without WebGPU.
+[Activity record](docs/activities/202611292010-sufficit-graphics-skill.md).
 
 [Clothing motion guidance update](docs/activities/202611291925-clothing-motion-guidance.md).
