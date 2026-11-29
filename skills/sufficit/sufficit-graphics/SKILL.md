@@ -3,7 +3,7 @@ name: sufficit-graphics
 description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics."
 metadata:
   author: "Sufficit"
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Sufficit.Graphics
@@ -90,8 +90,9 @@ uploaded:
 Limits to respect:
 
 - Changing the arrays of an existing `MeshPrimitive` is not detected. Assign a new primitive or mesh instead.
-- Resources that are no longer used stay on the GPU until a new `Scene` instance is assigned to the view. For an
-  application that swaps many large models, assign a new scene when switching products.
+- Meshes, materials and textures that nothing references any more are released from the GPU on the next frame. To
+  take something off screen for a while and bring it back, set `node.Visible = false` instead of removing it: hidden
+  nodes keep their resources, removed ones are uploaded again when they return.
 - Nodes that share the same mesh and material are drawn in one instanced call. Reuse the `Mesh` and `Material`
   objects for repeated parts instead of loading copies.
 
@@ -187,11 +188,13 @@ without handling this case: Chrome on Linux has no WebGPU adapter by default.
 - Publish with ahead-of-time compilation (`<RunAOTCompilation>true</RunAOTCompilation>`, `wasm-tools` workload) when
   a scene has thousands of nodes. 4,000 nodes cost about 5 to 6 ms of C# per frame with AOT and about 15 ms interpreted,
   on any GPU: that work is per node, so a faster graphics card does not reduce it. Small scenes do not need AOT.
-- Measured on 2026-11-29 at 1280x720: every demo scene holds 60 fps on a discrete NVIDIA RTX 3050. On an integrated AMD
-  GPU everything holds 60 fps except fog with several shadowed lights (23 to 25 fps). For integrated graphics, reduce
-  `Lighting.PointShadows`, `SpotShadows` and the shadow map sizes.
-- `await renderer.StatsAsync()` returns the adapter, frames per second, draws, instances and the C# and JavaScript
-  time per frame. Read it before optimising.
+- Measured on 2026-11-29 at 1280x720: every demo scene holds 60 fps on a discrete NVIDIA RTX 3050 and on an integrated
+  AMD GPU. The exception on the integrated GPU is hundreds of moving lights (260 lights: 18 fps). Volumetric fog is the
+  most expensive effect; shadows, bloom and MSAA cost little.
+- KTX2 textures are transcoded in background workers, so large compressed textures do not freeze the page.
+- `await renderer.StatsAsync()` returns the adapter, frames per second, draws, instances, the C# and JavaScript time per
+  frame, and `Resident` and `Released` (GPU resources held, and freed since the load). Read it before optimising; a
+  `Resident` count that keeps growing means the page is creating new materials or meshes instead of reusing them.
 
 ## Test without a browser
 
@@ -241,5 +244,4 @@ Headless Chrome traps:
 3. The page was also opened without WebGPU (or `ProbeAsync` was exercised) and shows the message.
 4. Clicking and any scene change the feature needs were tried, not assumed.
 
-If a needed capability is missing (cube or array KTX2 files, GPU release of unused resources, shadows from transparent
-objects), say so and point to the plan in the repository instead of working around it silently.
+If a needed capability is missing (cube or array KTX2 files, shadows from transparent objects), say so and point to the plan in the repository instead of working around it silently.

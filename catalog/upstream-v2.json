@@ -3431,7 +3431,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "decb578215ac6062f4d3e1b3f9bf7d9f65fcc54a0a66072000758d75a3e08fe6",
+      "contentSha256": "a035c4011f3915a8e95873622a00b67fd2cb4fe17539427e41c09c0318654896",
       "description": "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-graphics",
       "tags": [
@@ -3441,7 +3441,7 @@
         "webgpu",
         "gltf"
       ],
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ],
   "catalogEntries": 217
