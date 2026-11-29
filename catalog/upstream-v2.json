@@ -3039,6 +3039,23 @@
       "version": "1.1.0"
     },
     {
+      "id": "sufficit-company-cash-book",
+      "name": "sufficit-company-cash-book",
+      "description": "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-company-cash-book",
+      "tags": [
+        "finance",
+        "cash-book",
+        "expenses",
+        "api"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "6149c3cdbe94af4bd467c636d6457a8f24f589aa7513e6ff3a8b9073782b9cd6",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-financial-records",
       "description": "Write, review and query the text of Sufficit financial ledger records (customer statement lines in fina_financial_records): the description shown to people and the machine document. Applies the house convention of correct Portuguese with fixed delimiters (: ; [competência] {referência} (ORIGEM) · Rótulo: valor) so lines stay readable and can be filtered with regex. Use when creating or correcting a credit, debit, bonus, transfer, refund or commission line, when designing a new ledger producer in code, when a description is vague (\"Pagamento de comissões: 1 período(s)\"), and when searching the statement by origin, competence or reference. Use for descricao de lancamento, extrato financeiro, registro financeiro, padrao de descricao, filtrar extrato, regex no extrato.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-financial-records",

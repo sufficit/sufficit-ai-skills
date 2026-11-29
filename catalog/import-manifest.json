@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 217,
+  "catalogEntries": 218,
   "sources": [
     {
       "id": "android",
@@ -2036,6 +2036,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-campaigns",
       "path": "skills/sufficit/sufficit-campaigns",
       "contentSha256": "44b8e1b595f955432dff2de227cb666a85651bfbc09e3c28884e9f8d519599d0"
+    },
+    {
+      "id": "sufficit-company-cash-book",
+      "name": "sufficit-company-cash-book",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-company-cash-book",
+      "path": "skills/sufficit/sufficit-company-cash-book",
+      "contentSha256": "6149c3cdbe94af4bd467c636d6457a8f24f589aa7513e6ff3a8b9073782b9cd6"
     },
     {
       "id": "sufficit-financial-records",
