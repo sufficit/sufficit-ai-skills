@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 215,
+  "catalogEntries": 216,
   "sources": [
     {
       "id": "android",
@@ -2216,6 +2216,16 @@
       "contentSha256": "9b5fd96919ede7ef7f925fe871781ea0592416088f8f509e4889e1b1123e67bb",
       "path": "skills/sufficit/fleet/sufficit-fleet-agent-training",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/fleet/sufficit-fleet-agent-training"
+    },
+    {
+      "id": "game-character-clothing",
+      "name": "game-character-clothing",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "contentSha256": "249d01e4d77f1d3b00705329ed5b097c1d31d45a17ea8235dfed7c0f999d04a9",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-clothing",
+      "path": "skills/sufficit/game-character-clothing"
     }
   ]
 }
