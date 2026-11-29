@@ -219,3 +219,5 @@ Delivery: [YouTube runtime plugin](docs/activities/202611161915-youtube-runtime-
 The [game character clothing skill](skills/sufficit/game-character-clothing/SKILL.md)
 covers garment fit, fabric materials, secondary motion, and in-game review.
 [Activity record](docs/activities/202611291856-game-character-clothing-skill.md).
+
+[Clothing motion guidance update](docs/activities/202611291925-clothing-motion-guidance.md).

@@ -3380,8 +3380,8 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "249d01e4d77f1d3b00705329ed5b097c1d31d45a17ea8235dfed7c0f999d04a9",
-      "description": "Create, fit, animate, and review separate 3D clothing meshes for game characters, including garment drape, fabric materials, rigging, and in-engine validation.",
+      "contentSha256": "cea29336b4c1f440240ff3b2185680ba94652828286216861472d7d8a8ebad0f",
+      "description": "Create and fit 3D game-character clothing. Tune fabric materials and garment reactions to movement, wind, jumps, and contact, then verify them in the engine.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-clothing",
       "tags": [
         "game-development",
@@ -3389,8 +3389,8 @@
         "clothing",
         "animation"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
-  "catalogEntries": 215
+  "catalogEntries": 216
 }

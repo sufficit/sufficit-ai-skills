@@ -1,9 +1,9 @@
 ---
 name: game-character-clothing
-description: "Create, fit, animate, and review separate 3D clothing meshes for game characters, including garment drape, fabric materials, rigging, and in-engine validation."
+description: "Create and fit 3D game-character clothing. Tune fabric materials and garment reactions to movement, wind, jumps, and contact, then verify them in the engine."
 metadata:
   author: "Sufficit"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Game character clothing
@@ -46,24 +46,45 @@ body, and garment motion before changing the material.
   highlights. Treat shader settings and mesh density from sample scenes as
   examples tied to their renderer and camera. [MengTo cloth material study](https://github.com/MengTo/Skills/blob/main/agent-skills/3d/3d-cloth-material/SKILL.md)
 
-## Runtime motion and acceptance
+## Runtime motion
 
 - Bind the garment to the avatar rig for the main pose. Check transferred
-  weights near joints and preserve the intended drape in the bind pose. For
-  low-cost secondary motion, drive localized blend shapes or secondary bones
-  with damped springs fed by velocity, turns, stride, and wind. Leave the
-  anchor areas stable and let loose sections lag on direction changes and
-  settle after stopping. Use contact poses to reduce sway or blend a
-  compression shape. For pieces that need large folds or contact, evaluate
-  baked cloth or runtime cloth with collision against the target frame budget.
+  weights near joints and preserve the intended drape in the bind pose.
+  For low-cost secondary motion, apply bounded damped springs to localized
+  blend shapes or secondary bones. Keep shoulders, waistbands and other
+  supports stable. Tune drag, stiffness and damping by garment so a cuff
+  can settle sooner than a loose hood.
+- Drive sway from actual travel velocity, turn rate and stride. Project
+  environmental airflow into the avatar's local frame and allow gusts to
+  move free edges while the avatar is idle. Source wind from the environment
+  and account for shelter when the world provides it. Check that the hem
+  trails a turn or stop and returns to its resting shape in calm air.
+- Use the movement controller's signed vertical velocity and contact state.
+  At takeoff, loose cloth hangs back as the body rises. During descent,
+  relative airflow can lift free edges. At touchdown, carry the downward
+  momentum through a short drop and damped rebound. Scale the impulse with
+  impact speed and apply it once on contact. Clear spring state on teleport
+  or respawn. Blend compression or reduce motion in seated and grounded
+  poses. For large folds or sustained contact, evaluate baked or runtime
+  cloth collision within the target frame budget.
+
+## In-engine acceptance
+
 - Reopen the export and verify scale, skin weights, normals, material alpha,
-  and deformation targets before importing into the game. Test the old and
-  new outfit on the same avatar in idle, walking, turning, jumping, landing,
-  and relevant seated or ground poses. Check for clipping, silhouette growth,
-  delayed motion, and settling. Check rendering cost on the target hardware
-  when adding simulation, geometry, or shader passes. [Blender glTF capabilities](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html)
-- In Ultima, use the existing C# garment motion and GLB tooling when fitting
-  a compatible garment. The runtime springs drive authored deformation
-  targets while the garment follows the avatar's rig. The existing bake
-  command processes an authored mesh, so make silhouette and topology
-  changes in the editable source. [Ultima garment motion record](https://github.com/sufficit/sufficit-game-ultima/blob/main/docs/activities/202611291110-independent-garment-motion.md) · [Ultima asset tools](https://github.com/sufficit/sufficit-game-ultima/blob/a3df01e1975b341dd79b13fcbd7070f9e4f74121/tools/Ultima.Tools/GarmentBake.cs)
+  and deformation targets before importing into the game. Compare the old
+  and new garment in motion with the same avatar, camera and lighting.
+  Exercise idle in calm air and crosswind, walking, turning, stopping,
+  takeoff, descent, touchdown and relevant seated or ground poses. Inspect
+  the free edges for lag, clipping and return to the original silhouette.
+  [Blender glTF capabilities](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html)
+- Test direction, one-time impact and damping in the simulation. In the
+  renderer, verify the relevant targets activate in both directions during
+  a real jump. Review footage at gameplay distance and check rendering cost
+  on target hardware. On frame-limited renderers, verify that takeoff and
+  touchdown remain visible within the draw budget.
+- In Ultima, reuse the C# controller and GLB bake. The controller supplies
+  separate horizontal and vertical offsets for the shirt, trousers and hood.
+  The bake keeps the bind geometry and ground-compression target and adds
+  distinct lift and drop targets. Use the editable mesh for silhouette or
+  topology changes. Run the outfit scenarios on both the main-thread and
+  worker renderers when changing the browser contract. [Ultima garment reaction record](https://github.com/sufficit/sufficit-game-ultima/blob/bc1402b/docs/activities/202611291922-garment-reactions.md)
