@@ -228,3 +228,8 @@ and the case of a browser without WebGPU.
 [Activity record](docs/activities/202611292010-sufficit-graphics-skill.md).
 
 [Clothing motion guidance update](docs/activities/202611291925-clothing-motion-guidance.md).
+
+The [game character locomotion skill](skills/sufficit/game-character-locomotion/SKILL.md)
+covers movement response, jump phases, controller and touch input, licensed
+pose sources, and validation on a fixed simulation step.
+[Activity record](docs/activities/202611292041-game-character-locomotion-skill.md).

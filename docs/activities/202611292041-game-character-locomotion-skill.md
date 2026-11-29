@@ -1,0 +1,32 @@
+# Game character locomotion skill
+
+## Investigation
+
+The maintainer asked for the Ultima movement, jump, controller and pose work
+to be documented as skills and for pose libraries to be researched. Ultima
+had tuned its controller in C#: steered turns, a shorter pivot, a stick pace
+curve, a 1.75 m/s walk on a longer stride, a jump with takeoff, flight and
+landing phases, and jump buttons on gamepad and touch. Its browser tests
+had measured wall time under software rendering, which distorted speeds.
+
+The pose research compared CC0 animation packs, motion-capture databases and
+commercial libraries by licence, format and content. The free Quaternius
+Universal Animation Library Standard packs contain crouch, sit, kneel, dance,
+idle gesture and garden clips on Unreal mannequin bone names.
+
+## Changes
+
+- Added the [game character locomotion skill](../../skills/sufficit/game-character-locomotion/SKILL.md)
+  at version 1.0.0. It covers pace and cadence, steering, pivots, stick pace,
+  jump phases, multi-device jump input, pose sources with their licences,
+  pose application and validation on a fixed simulation step.
+- Added the skill to both catalog files and to the skill index.
+- The game-specific workflow lives in the Ultima repository as the
+  ultima-player-motion skill.
+
+## Validation and delivery
+
+The package validator, skill index check, catalog version check, Markdown
+coverage and unit tests ran before the commit. Licence statements come from
+the publishers' pages read on 2026-11-29. The CMU FAQ page could not be
+fetched, so its terms are cited from the BVH conversion's release notes.

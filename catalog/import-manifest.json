@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 218,
+  "catalogEntries": 219,
   "sources": [
     {
       "id": "android",
@@ -2236,6 +2236,16 @@
       "contentSha256": "cea29336b4c1f440240ff3b2185680ba94652828286216861472d7d8a8ebad0f",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-clothing",
       "path": "skills/sufficit/game-character-clothing"
+    },
+    {
+      "id": "game-character-locomotion",
+      "name": "game-character-locomotion",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "contentSha256": "6c74adda6186b6dcacac9f67208ecf09253e48b209342d414d3881a960ea64f2",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-locomotion",
+      "path": "skills/sufficit/game-character-locomotion"
     },
     {
       "id": "sufficit-graphics",
