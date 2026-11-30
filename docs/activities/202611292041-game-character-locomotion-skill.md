@@ -39,3 +39,12 @@ the actor-space delta method, the rest-clip identity check, compact
 hash-checked export, continuous rendering while a pose animates, and
 world-space contact measurement. The package validator, index and version
 checks, Markdown coverage and unit tests ran before the commit.
+
+## Version 1.2.0
+
+Ultima's crouch showed that a longer neck on the avatar folds the head
+lower than the source clip, and that a renderer path can keep running an
+older engine build. Version 1.2.0 adds the forward-kinematics comparison,
+torso scaling, depth matching for crouch and seat, and a check that each
+renderer path loads the rebuilt code. The package validator, index and
+version checks, Markdown coverage and unit tests ran before the commit.

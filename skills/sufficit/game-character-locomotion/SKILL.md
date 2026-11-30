@@ -3,7 +3,7 @@ name: game-character-locomotion
 description: "Tune a 3D game character's movement, jump and poses: pace, stride and cadence, turning, takeoff and landing, gamepad and touch controls, and licensed animation sources for crouch, sit, lie, kneel and dance. Validate on a fixed simulation step."
 metadata:
   author: "Sufficit"
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Game character locomotion
@@ -80,6 +80,12 @@ and file hash for every adaptation.
 - Store sampled deltas compactly, such as 16-bit quaternion components at
   15 Hz, generate the data with a tool that checks the source file hash,
   and regenerate instead of hand-editing.
+- Compare the posed result with the source by forward kinematics, such as
+  head height over pelvis height. Different spine or neck lengths magnify
+  the same rotations. Scale the torso joints toward rest when the avatar's
+  proportions exaggerate a pose, and keep the limbs' own deltas.
+- Match the controller's crouch or seat depth to the clip's pelvis drop,
+  scaled by body height. Keep jump flexion on its own depth.
 - Keep contacts in the controller or IK: soles on the ground, knees for a
   kneel, pelvis for a seat. Blend enter, hold and exit clips by a posture
   weight instead of switching instantly.
@@ -100,7 +106,9 @@ and file hash for every adaptation.
   display rate, which shortens simulated time inside a wall-clock wait and
   distorts speeds measured from frame times.
 - Check the controls on keyboard, gamepad and touch, and on every renderer
-  path the game ships.
+  path the game ships. Confirm that each path actually loads the rebuilt
+  code, for example by reading the pose data the engine sends, before
+  tuning values. Separate renderer paths can load separate builds.
 - Capture side views of takeoff, flight and landing and of each pose.
   Report that a person still has to judge the feel.
 

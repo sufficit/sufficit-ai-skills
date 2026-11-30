@@ -2243,7 +2243,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "0266068b724b362063897f1859b66d96f5871175b69b9fe8fb708e559839fe86",
+      "contentSha256": "0f55aed03e61fb3cf2144de61d223a94fe4fc38802c0356db99e9e8688455c8e",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-locomotion",
       "path": "skills/sufficit/game-character-locomotion"
     },
