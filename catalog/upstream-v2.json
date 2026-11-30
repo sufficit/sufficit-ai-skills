@@ -3052,7 +3052,23 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "6149c3cdbe94af4bd467c636d6457a8f24f589aa7513e6ff3a8b9073782b9cd6",
+      "contentSha256": "2ced189cfbb3db829aa18cd9b52edfada4736529bbcb3786ced864d70ef60e2c",
+      "version": "1.1.0"
+    },
+    {
+      "id": "sufficit-document-ocr",
+      "name": "sufficit-document-ocr",
+      "description": "Read PDFs and images through the Sufficit AI document_ocr tool, the single path for document reading at Sufficit: bank statements, card invoices, supplier bills, receipts, invoices (NFS-e), contracts and scanned pages. Covers modes (auto, extract, ocr), page selection, language, limits, output formats and how to turn the text into verified figures. Use whenever a user attaches or forwards a PDF or image and asks what it says, to extract values, or to record its contents in a system. Use for ler PDF, extrair texto, OCR, fatura em PDF, comprovante, boleto em PDF, nota fiscal em PDF.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-document-ocr",
+      "tags": [
+        "ocr",
+        "pdf",
+        "documents"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "b7fc80c1e5879cf8b82d660a6c2c667d1ce676edc35186b71c53603fe4111833",
       "version": "1.0.0"
     },
     {

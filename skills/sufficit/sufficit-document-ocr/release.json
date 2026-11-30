@@ -1,0 +1,7 @@
+{
+  "name": "sufficit-document-ocr",
+  "version": "1.0.0",
+  "repository": "https://github.com/sufficit/sufficit-ai-skills",
+  "path": "skills/sufficit/sufficit-document-ocr",
+  "license": "MIT-0"
+}

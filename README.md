@@ -131,6 +131,8 @@ The [campaigns skill](skills/sufficit/sufficit-campaigns/SKILL.md) operates outr
 
 The [company cash book skill](skills/sufficit/sufficit-company-cash-book/SKILL.md) keeps every receipt and expense of the company money (partners' personal expenses included), recurring bills and bank statement imports through the corporate API, which has no screen yet.
 
+The [document OCR skill](skills/sufficit/sufficit-document-ocr/SKILL.md) is the single path for reading PDFs and images (statements, card invoices, bills) through the Sufficit AI `document_ocr` tool, with mandatory reconciliation against the document's own totals.
+
 The [support skill](skills/sufficit/sufficit-support/SKILL.md) is the two-way channel between a customer company and Sufficit (issues, improvements, questions and Sufficit's requests); every customer skill points to it.
 
 The [wiki skill](skills/sufficit/sufficit-wiki/SKILL.md) searches the public

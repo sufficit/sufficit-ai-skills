@@ -2,7 +2,7 @@
 name: sufficit-company-cash-book
 description: "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sufficit company cash book
@@ -41,6 +41,15 @@ when statements were not imported yet (`GET Imports`).
 duplicated and without suggestion; after confirmation send again with `dryRun=false`. Then classify the rest:
 `GET Entries?importId=…&uncategorized=true` and `POST Entries/Categorize`. Accepted: OFX (any bank), Nubank account CSV,
 Nubank card CSV.
+
+**Card invoice in PDF (Nubank "Extrato da fatura" without OFX):** read it with `document_ocr` (skill
+`sufficit-document-ocr`, `mode: auto`). Each purchase becomes an entry on the card account: negative amount, the
+merchant as `description` and `counterparty`, the card's last four digits in `notes` (`Cartão •••• 9976`), currency
+conversion in `notes`; the IOF line is a separate entry (category Impostos e taxas). "Pagamento em …" lines are the
+bill payment (transfer, never an expense) and are left to `Transfers`. Before writing, the sum of the purchases and
+IOF must equal the invoice's "Total de compras" plus IOF; otherwise stop. Send them with `POST Entries/Batch` using
+`externalId` = `nubank-pdf:<due yyyy-MM>:<yyyy-MM-dd>:<amount>:<last4>:<n>` (n = 1, 2… for equal lines), so the same
+PDF never enters twice. Use one source per card account and month: either the PDF or the OFX, not both.
 
 **Bills of the month:** `GET Bills/Month?month=2026-11` lists each bill with due date, expected, paid and situation
 (`open`, `partial`, `paid`, `overdue`). Link a payment to its bill with `billId` so it counts as paid.
