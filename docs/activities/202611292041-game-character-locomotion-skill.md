@@ -30,3 +30,12 @@ The package validator, skill index check, catalog version check, Markdown
 coverage and unit tests ran before the commit. Licence statements come from
 the publishers' pages read on 2026-11-29. The CMU FAQ page could not be
 fetched, so its terms are cited from the BVH conversion's release notes.
+
+## Version 1.1.0
+
+Ultima's first authored poses showed that two rigs with Unreal mannequin
+bone names can differ by up to 140° in bind orientation. Version 1.1.0 adds
+the actor-space delta method, the rest-clip identity check, compact
+hash-checked export, continuous rendering while a pose animates, and
+world-space contact measurement. The package validator, index and version
+checks, Markdown coverage and unit tests ran before the commit.

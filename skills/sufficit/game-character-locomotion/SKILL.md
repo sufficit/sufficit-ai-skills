@@ -3,7 +3,7 @@ name: game-character-locomotion
 description: "Tune a 3D game character's movement, jump and poses: pace, stride and cadence, turning, takeoff and landing, gamepad and touch controls, and licensed animation sources for crouch, sit, lie, kneel and dance. Validate on a fixed simulation step."
 metadata:
   author: "Sufficit"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Game character locomotion
@@ -67,14 +67,28 @@ and file hash for every adaptation.
 
 ## Applying poses
 
-- Retarget by bone name when the source and the avatar share a naming
-  scheme, and compare rest poses before copying rotations. Store rotations
-  relative to the source rest pose so the avatar's proportions stay intact.
+- Match joints by name, then compare the bind orientations of both rigs
+  before copying anything. Shared names do not imply shared local axes: two
+  rigs with Unreal mannequin names can differ by more than 90° per joint.
+  When they differ, store each joint's delta in the character's own space:
+  the animated world rotation times the inverse of the rest world rotation.
+  Apply it after the target's bind rotation. Convert the delta into the
+  engine's handedness, which for a glTF import into a left-handed engine is
+  usually a mirror of one axis.
+- Verify the export with a rest clip such as the pack's T or A pose. Every
+  delta should be identity.
+- Store sampled deltas compactly, such as 16-bit quaternion components at
+  15 Hz, generate the data with a tool that checks the source file hash,
+  and regenerate instead of hand-editing.
 - Keep contacts in the controller or IK: soles on the ground, knees for a
   kneel, pelvis for a seat. Blend enter, hold and exit clips by a posture
   weight instead of switching instantly.
 - Centre looping curves and check the seam. Stop gestures and dances when
-  the player moves.
+  the player moves, and keep rendering while a pose animates if the game
+  skips frames for an idle scene.
+- Measure posed contacts on the rendered skeleton in world space. A crouch
+  lowers the character root, so foot heights relative to the root change
+  even when the soles stay on the ground.
 
 ## Validation
 

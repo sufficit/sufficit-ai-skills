@@ -3414,7 +3414,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "6c74adda6186b6dcacac9f67208ecf09253e48b209342d414d3881a960ea64f2",
+      "contentSha256": "0266068b724b362063897f1859b66d96f5871175b69b9fe8fb708e559839fe86",
       "description": "Tune a 3D game character's movement, jump and poses: pace, stride and cadence, turning, takeoff and landing, gamepad and touch controls, and licensed animation sources for crouch, sit, lie, kneel and dance. Validate on a fixed simulation step.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-locomotion",
       "tags": [
@@ -3423,7 +3423,7 @@
         "animation",
         "input"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "sufficit-graphics",
