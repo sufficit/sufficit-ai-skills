@@ -3312,8 +3312,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "deb261c85e85edf05f24cff8cd20b7bf6b88f301340e67776e7d4bad2d903dcb",
-      "version": "0.10.10"
+      "contentSha256": "41908397ebc6614a1154c2d5f847e1e3b00aff2b28abdd3a462536885cd8bd4a",
+      "version": "0.10.11"
     },
     {
       "id": "sufficit-telephony-reports",

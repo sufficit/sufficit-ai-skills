@@ -2,7 +2,7 @@
 name: sufficit-telephony-extensions
 description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Also covers device auto-provisioning by MAC (provisioning server, TFTP/HTTP/HTTPS, Intelbras TIP 125i, Grandstream, Cisco, Linphone QR). Use when a request mentions ramais, provisioning de ramal, provisionamento de aparelho, MAC, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.10.10"
+  version: "0.10.11"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -13,6 +13,32 @@ and formats; this skill adds the flow and the business semantics of extension
 (ramal) management. Routes change between releases: never assume a method, path
 or parameter from memory.
 
+
+## Which carrier carried the call? (por qual operadora saiu?)
+
+- For a diagnostic call originated by the agent, reopen `voice.status` with the
+  original request ID. Read `telephony.execution.destinationChannelPrefixes`
+  for attempted SIP/PJSIP peers and `answeredDestinationChannelPrefixes` for
+  the legs marked ANSWERED. Acceptance and signaling do not establish audio.
+- For a call made by a customer's extension, obtain the verified customer
+  context, extension and time window. Find matching calls with
+  `POST /Telephony/Call/Search`. Take the returned call `key` as the exact
+  `linkedid` for `GET /Telephony/Call/Records?contextid={contextId}&linkedid={key}`.
+  Inspect `dstchannel`, `start`, disposition and billing seconds per leg,
+  including fallback legs. A summary showing only the source extension is a
+  reason to read the detailed records through the authenticated API helper.
+- Map SIP/PJSIP peer prefixes using trusted trunk inventory. Use the time of
+  the peer leg and name the time zone. The destination number and
+  `trunk_service` alone cannot identify the carrier. Separate attempted peers
+  from the leg that answered. Treat blank results as missing evidence for the
+  stated filter and report actual HTTP errors with the path and status.
+- For a carrier case, return the verified observations privately to the
+  requesting coordinator (for example Marina), with case reference and
+  intervals, outbound peer, BINA when confirmed, and the observed symptom.
+  Treat CDR `lastdata` as the PBX dial string. Attribute the INVITE fields,
+  SIP Call-ID, direction of CANCEL, cause codes or the source of an audible
+  announcement only with correlated signaling evidence or carrier confirmation.
+  Continue diagnosis by reading existing evidence unless another call is authorized.
 
 ## Who changed a resource? (quem fez a alteração?)
 
