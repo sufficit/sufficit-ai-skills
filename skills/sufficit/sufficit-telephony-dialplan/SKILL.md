@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Design and manage Sufficit Telephony call routing: attendance flows, applications and destinations, queues and members, voicemail as a destination, inbound DID numbers, carrier SIP line onboarding, SIP REGISTER tests and outbound trunk selection, through the live corporate API and the product semantics. Use when a request mentions fluxo de atendimento, aplicacoes e destinos, filas, URA, IVR, tronco, testar registro SIP, DID, numero de entrada, horario de atendimento or caixa postal como destino. Not for editing raw Asterisk extensions.conf."
 metadata:
-  version: "0.8.12"
+  version: "0.8.13"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -119,11 +119,17 @@ Use the [EndPoints queue catalog](references/queues-dids-trunks.md#queue-operati
 with conditional creation and updates. The queue ingress is
 `sufficit-app-queue,<queueId:N>,1`. The queue's own destination is its fallback.
 
+## Customer-scoped requests for support agents
+
+A support agent restricted to one customer uses the requests in
+[customer-scoped requests](references/customer-scoped-requests.md) (DIDs, destinations, queues, members, time
+conditions, hold music), discovered through the Endpoints MCP catalog. No Fleet or per-action tool replaces them.
+
 ## Hold music supplied as an attachment
 
 For an authorized request to add music sent in chat, use the original attachment,
-not its transcription. Read [original audio and additive uploads](references/hold-music-attachments.md)
-when an attachment path exists. Preserve current tracks for “adicionar”; do not
+not its transcription. Read [original audio and additive uploads](references/hold-music-attachments.md);
+the track is added by reference to the attachment's signed URL. Preserve current tracks for “adicionar”; do not
 invent a recording-catalog approval or ask for a second portal upload. Existing
 queue-to-class mappings determine scope; an audio upload alone is not live playback.
 

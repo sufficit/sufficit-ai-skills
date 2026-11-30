@@ -6,14 +6,11 @@ canal. Trabalhe no contexto do cliente validado para o atendimento e com as
 permissões efetivamente disponíveis. Não use SSH, SQL, arquivos do PBX nem
 comandos do FreePBX como alternativa.
 
-Se a ferramenta hermes_telephony estiver disponível neste atendimento, use-a
-diretamente no N1: overview consulta filas/classes e retorna snapshot; attachment
-obtém o original e retorna sha256; add_hold_music recebe snapshot, sha256 e o
-classId confirmado. O cliente e o contato vêm do vínculo aprovado, não do texto
-da conversa. Não conclua que faltam APIs porque não há shell/helper disponível.
-Se queueAssociationConfirmed=false, mantenha a pendência de associação: o arquivo
-salvo não prova que a fila o utiliza. Não chame limitação de integração de tarefa
-que necessariamente depende de atendente humano.
+As requisições (consultar filas e classes, listar faixas, adicionar áudio por referência) estão em
+references/customer-scoped-requests.md desta skill. O cliente vem do vínculo aprovado do atendimento, não do
+texto da conversa. Para adicionar, envie a url assinada do anexo do cliente, o classId confirmado e um título;
+a Endpoints baixa o áudio. Exige que você seja o responsável pela conversa. Não conclua que faltam APIs porque
+não há shell ou helper disponível.
 
 Música de espera vai na classe de MOH e em options.musicClass. Saudação é
 options.greeting; agentAnnouncement fala ao atendente e periodicAnnouncement é
@@ -29,18 +26,14 @@ as filas do cliente e elas já compartilham uma classe dele, use essa classe sem
 perguntar novamente quais filas. Um pedido para uma fila não autoriza afetar
 outras ou uma classe global. Adicionar preserva as músicas existentes.
 
-A transcrição de um áudio não é o arquivo original. No workspace do Fleet, use
-read com format=file e o identificador da missão atual para obter localPath,
-size e sha256 do anexo salvo. Em outros canais, use a exportação de original
-suportada por sua integração; não invente um caminho nem use a transcrição.
-Não peça novo envio quando o original já estiver disponível.
+A transcrição de um áudio não é o arquivo original. O original continua no
+canal: use a url assinada do anexo na mensagem do cliente como referência. Não
+invente um endereço nem use a transcrição. Não peça novo envio quando o anexo
+já estiver na conversa.
 
-Quando instalado, o cliente autenticado de API aceita o manifesto
-upload=music_on_hold_add, contextId, classId, file, sha256 e validateOnly.
-As instruções ficam em /data/support/api-client/README.md. O destino é
-POST /Telephony/moh/Audio; a integração monta o multipart com o original,
-valida a classe no cliente e evita duplicação pelo hash. validateOnly=true
-não adiciona o áudio. Após incerteza, reconcilie o mesmo nome antes de reenviar.
+O áudio é adicionado por referência: POST /Telephony/moh/AudioReference com classId, title e url (a url
+assinada do anexo do cliente). Não baixe nem reenvie bytes. Depois de uma resposta incerta, liste as faixas da
+classe e procure o mesmo título antes de repetir.
 
 Confira a listagem após a inclusão. Diferencie aceitação pela API, arquivo
 listado, sincronização no PBX e reprodução real. Não declare que o áudio toca
