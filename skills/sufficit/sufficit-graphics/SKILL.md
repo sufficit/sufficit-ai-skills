@@ -3,7 +3,7 @@ name: sufficit-graphics
 description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics."
 metadata:
   author: "Sufficit"
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Sufficit.Graphics
@@ -186,8 +186,10 @@ without handling this case: Chrome on Linux has no WebGPU adapter by default.
 ## Performance
 
 - Publish with ahead-of-time compilation (`<RunAOTCompilation>true</RunAOTCompilation>`, `wasm-tools` workload) when
-  a scene has thousands of nodes. 4,000 nodes cost about 5 to 6 ms of C# per frame with AOT and about 15 ms interpreted,
-  on any GPU: that work is per node, so a faster graphics card does not reduce it. Small scenes do not need AOT.
+  a scene has thousands of nodes. 4,000 static parts cost about 8 ms of C# per frame interpreted (less with AOT), on
+  any GPU: that work is per node, so a faster graphics card does not reduce it. Small scenes do not need AOT.
+- Parts that do not move cost almost nothing per frame; moving nodes, skinned meshes and morph targets are what the
+  frame pays for. Keep static scenery static instead of rewriting its transforms every frame.
 - Measured on 2026-11-29 at 1280x720: every demo scene holds 60 fps on a discrete NVIDIA RTX 3050 and on an integrated
   AMD GPU. The exception on the integrated GPU is hundreds of moving lights (260 lights: 18 fps). Volumetric fog is the
   most expensive effect; shadows, bloom and MSAA cost little.
