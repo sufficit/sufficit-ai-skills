@@ -184,7 +184,7 @@ Delivery: [customer preferred due-day guidance](docs/activities/202611091706-cus
 Delivery: [customer preference without checkout](docs/activities/202611091743-independent-customer-payment-preference.md).
 
 Training: [customer telephony onboarding](skills/sufficit/sufficit-telephony-extensions/references/customer-onboarding.md).
-The [N2 call route evidence plan](docs/PLAN-N2-CALL-ROUTE-EVIDENCE.md) tracks training and executor validation.
+Delivery: [N2 call route evidence and executor validation](docs/activities/202611301412-n2-call-route-evidence.md).
 
 Delivery: [telephony onboarding and domain access](docs/activities/202611101100-telephony-onboarding-access.md).
 
