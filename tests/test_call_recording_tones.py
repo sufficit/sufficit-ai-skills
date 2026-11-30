@@ -41,6 +41,14 @@ class CallRecordingTonesTests(unittest.TestCase):
         self.assertIn("ringback-440-480", found)
         self.assertNotIn("ringback-425", found)
 
+    def test_short_bursts_are_reported_as_unmatched_with_their_period(self):
+        report = tones.analyse(signal((0.4, 4.9), [425], 11))
+        unmatched = [p for p in report["patterns"] if p["plan"] == "unmatched"]
+        self.assertEqual(1, len(unmatched))
+        self.assertEqual([425], unmatched[0]["freqs"])
+        self.assertEqual([5.3], unmatched[0]["period_seconds"])
+        self.assertNotIn("ringback-425", [p["plan"] for p in report["patterns"]])
+
     def test_noise_is_non_tonal_audio(self):
         random.seed(1)
         noise = array.array("h", (random.randint(-8000, 8000) for _ in range(tones.RATE * 2)))

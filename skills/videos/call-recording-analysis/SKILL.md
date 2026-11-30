@@ -2,7 +2,7 @@
 name: call-recording-analysis
 description: Analyse a phone-call audio or screen recording (MP4, WAV, MP3, OGG) as telecom evidence — call-progress tones and cadence, announcements, silence and on-screen call state — with ffmpeg and a local tone detector. Use when a carrier, customer or test sends a recording of a call ("ring falso", busy, announcement, no audio).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sufficit"
   source: "https://github.com/sufficit/sufficit-ai-skills"
 ---
@@ -54,8 +54,10 @@ plans with published cadences:
 | `busy-480-620` | 480+620 Hz, 0.5 s on, 0.5 s off: North American busy |
 | `sit` | Three rising tones (913.8, 1370.6, 1776.7 Hz) before a network announcement |
 
-A tone outside these plans is reported with its measured frequency and cadence. Quote
-the measurement; do not assign a meaning that no plan supports. Use `--start` and
+A tone outside these plans appears as `unmatched`, with its frequency, burst length and
+period. Quote the measurement; do not assign a meaning that no plan supports. A recording
+made by holding a phone near a microphone shortens tone edges by about 0.1 s and adds
+room noise; prefer the period, which stays exact, over the burst length. Use `--start` and
 `--duration` to analyse one passage.
 
 ## 3. Listen to what is not a tone

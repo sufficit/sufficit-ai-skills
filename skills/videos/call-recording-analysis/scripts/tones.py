@@ -151,6 +151,19 @@ def cadences(items: list[dict]) -> list[dict]:
             found.append({"plan": plan["id"], "label": plan["label"], "cycles": len(ok_on),
                           "first": tones[0]["start"], "last": tones[-1]["end"],
                           "on_seconds": sorted(set(round(x, 2) for x in ons)), "off_seconds": sorted(set(round(x, 2) for x in offs))})
+    matched = {f["plan"] for f in found}
+    groups: dict[tuple, list[dict]] = {}
+    for s in items:
+        if s["kind"] == "tone":
+            groups.setdefault(tuple(round(f / 25) * 25 for f in s["freqs"]), []).append(s)
+    for key, tones in groups.items():
+        if any(matches(list(key), p) for p in PLANS if p["id"] in matched):
+            continue
+        starts = [t["start"] for t in tones]
+        found.append({"plan": "unmatched", "label": "Tone with a cadence outside the known plans; report the measurement only",
+                      "freqs": list(key), "bursts": len(tones), "first": starts[0],
+                      "on_seconds": sorted(set(t["duration"] for t in tones)),
+                      "period_seconds": sorted(set(round(b - a, 2) for a, b in zip(starts, starts[1:])))})
     sit = [s for s in items if s["kind"] == "tone" and any(abs(s["freqs"][0] - f) <= 25 for f in (913.8, 1370.6, 1776.7))]
     for a, b, c in zip(sit, sit[1:], sit[2:]):
         if a["freqs"][0] < b["freqs"][0] < c["freqs"][0] and c["start"] - a["start"] < 1.5:
