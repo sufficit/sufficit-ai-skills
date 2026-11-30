@@ -73,6 +73,8 @@ The [`instagram-video-download`](skills/meta/instagram/instagram-video-download/
 videos locally with yt-dlp and verifies the resulting media streams. The
 [`video-transcribe`](skills/videos/video-transcribe/SKILL.md) skill turns local videos or audio into a
 Markdown transcript with Whisper and ffmpeg. The
+[`call-recording-analysis`](skills/videos/call-recording-analysis/SKILL.md) skill turns a call recording
+(audio or screen video) into telecom evidence: tone frequency and cadence, announcements and on-screen call state. The
 [`instagram-profile-setup`](skills/meta/instagram/instagram-profile-setup/SKILL.md) skill audits and writes
 searchable, converting Instagram business profiles and covers a new account's first steps;
 [`instagram-profile-manage`](skills/meta/instagram/instagram-profile-manage/SKILL.md) reads the live profile and

@@ -310,5 +310,6 @@ inside the repository's documentation hierarchy.
 
 | Skill | Card | Source | Description |
 | --- | --- | --- | --- |
+| [call-recording-analysis](../skills/videos/call-recording-analysis/SKILL.md) |  | Sufficit | Analyse a phone-call audio or screen recording (MP4, WAV, MP3, OGG) as telecom evidence — call-progress tones and cadence, announcements, silence and on-scre... |
 | [video-transcribe](../skills/videos/video-transcribe/SKILL.md) |  | Sufficit | Transcribe the speech of a local video or audio file into a Markdown document with Whisper and ffmpeg. Use when the user asks to transcribe a video, Reel or... |
 | [youtube-video-understand](../skills/videos/youtube-video-understand/SKILL.md) |  | Sufficit | Understand YouTube or local videos using full timestamped transcripts and visual inspection at specific times. Use for learning from a video, explaining demo... |

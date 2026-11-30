@@ -65,7 +65,7 @@
       "license": "CC-BY-4.0"
     }
   ],
-  "updatedAt": "2026-11-23T00:00:00Z",
+  "updatedAt": "2026-11-30T17:54:10.643625+00:00",
   "skills": [
     {
       "id": "android-adaptive",
@@ -3513,7 +3513,26 @@
         "customers"
       ],
       "version": "1.1.0"
+    },
+    {
+      "id": "call-recording-analysis",
+      "name": "call-recording-analysis",
+      "description": "Analyse a phone-call audio or screen recording (MP4, WAV, MP3, OGG) as telecom evidence — call-progress tones and cadence, announcements, silence and on-screen call state — with ffmpeg and a local tone detector. Use when a carrier, customer or test sends a recording of a call (\"ring falso\", busy, announcement, no audio).",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/videos/call-recording-analysis",
+      "tags": [
+        "sufficit",
+        "telecom",
+        "audio",
+        "video",
+        "ffmpeg",
+        "evidence"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "a8e11ff9006bed57bd14155e0e0dddaa2f1868cd827e508c13323560d0389fc7",
+      "version": "1.0.0"
     }
   ],
-  "catalogEntries": 217
+  "catalogEntries": 218
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 223,
+  "catalogEntries": 224,
   "sources": [
     {
       "id": "android",
@@ -2296,6 +2296,16 @@
       "contentSha256": "a9ddf752362197c6a4985de97b7e27db3a9ef3c01b2a9edd4648939e1a110f91",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki",
       "path": "skills/sufficit/sufficit-wiki"
+    },
+    {
+      "id": "call-recording-analysis",
+      "name": "call-recording-analysis",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/videos/call-recording-analysis",
+      "path": "skills/videos/call-recording-analysis",
+      "contentSha256": "a8e11ff9006bed57bd14155e0e0dddaa2f1868cd827e508c13323560d0389fc7"
     }
   ]
 }
