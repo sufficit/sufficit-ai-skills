@@ -3122,8 +3122,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "c306ef1a11bfe5ccae83f1e8befdaf9fbb2811f86ee982888aa2d0ada5fcc6f6",
-      "version": "1.2.0"
+      "contentSha256": "4dad1267cdb5ea3aab53b52363a7d257a605c44c5ec60d8f6c269286e8372e54",
+      "version": "1.2.1"
     },
     {
       "id": "sufficit-fiscal-invoices",

@@ -2,7 +2,7 @@
 name: sufficit-identity-temporary-token
 description: "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the filled-in link it returns, and use the token the user pastes back in the chat. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Also covers a token of the current user with a specific OAuth scope their stored key lacks (device authorization): use the user_token_request and user_token_poll tools instead of running the device flow with curl. Use for token temporário de gestão, device auth, device flow, token do usuário com escopo, escopo roles, directives, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Temporary Identity management token
@@ -68,8 +68,10 @@ management capability. Do not run `/connect/deviceauthorization` with curl.
    ```
 
    Use `roles` (never `role`) when the API checks manager/administrator roles.
-   If it answers that no client is configured, pass
-   `"clientId": "sufficit-vscode-symposium"`. An unknown scope comes back with
+   The default client is `sufficit-vscode-symposium` (openid, profile, email,
+   roles, directives, entitlements, identity.mcp, offline_access). For
+   `fleet.api`, `ai.bridge`, `identity.vault` or `genius.executor.delegate`
+   pass `"clientId": "sufficit-ai-genius"`. An unknown scope comes back with
    the list the client may request: pick from it.
 2. Send the returned `url` as a clickable link, with one sentence saying why.
 3. When the user says they approved, call `user_token_poll` with `requestId`.
