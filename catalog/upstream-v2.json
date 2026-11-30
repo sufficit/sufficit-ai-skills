@@ -3089,6 +3089,23 @@
       "version": "1.0.0"
     },
     {
+      "id": "sufficit-identity-temporary-token",
+      "name": "sufficit-identity-temporary-token",
+      "description": "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the two links it returns in order (token form, then personal Vault entry), and read the token back with vault_resolve. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-identity-temporary-token",
+      "tags": [
+        "sufficit",
+        "identity",
+        "tokens",
+        "vault"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "ec97cd0b9509a0d3f426cde0c7a349edc463c615cd678a33ea37f77576d4b1ba",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-fiscal-invoices",
       "description": "Issue and consult service invoices (NFS-e) for Sufficit customers through the Sufficit API, without opening the Asaas panel: list a customer's received payments split by invoice type, see which invoices are pending, processing, issued or failed (with the provider reason), issue an invoice bound to the received payment, cancel an issued invoice, check the taker registration (address and e-mail copied from the CRM) and reprocess invoices after fixing the CRM. Use for emitir nota fiscal, NFS-e de cliente, notas a emitir, consolidacao fiscal, consultar nota, cancelar nota, notas a decidir, nao emitir nota, nota falhou, nota nao importou. Internal managers only.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-fiscal-invoices",

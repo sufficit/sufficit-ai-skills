@@ -1,0 +1,7 @@
+{
+  "name": "sufficit-identity-temporary-token",
+  "version": "1.0.0",
+  "repository": "https://github.com/sufficit/sufficit-ai-skills",
+  "path": "skills/sufficit/sufficit-identity-temporary-token",
+  "license": "MIT-0"
+}

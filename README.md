@@ -17,7 +17,7 @@ conteúdo importado.
 | Matt Pocock | 1 | `mattpocock/skills`, MIT |
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
-| Sufficit | 25 | Sufficit, MIT-0 |
+| Sufficit | 26 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |
@@ -132,6 +132,8 @@ The [campaigns skill](skills/sufficit/sufficit-campaigns/SKILL.md) operates outr
 The [company cash book skill](skills/sufficit/sufficit-company-cash-book/SKILL.md) keeps every receipt and expense of the company money (partners' personal expenses included), recurring bills and bank statement imports through the corporate API, which has no screen yet.
 
 The [document OCR skill](skills/sufficit/sufficit-document-ocr/SKILL.md) is the single path for reading PDFs and images (statements, card invoices, bills) through the Sufficit AI `document_ocr` tool, with mandatory reconciliation against the document's own totals.
+
+The [Identity temporary token skill](skills/sufficit/sufficit-identity-temporary-token/SKILL.md) gets a short-lived Identity management token through the `management_token_link` MCP tool: a pre-filled confirmation link plus a personal Vault entry, so the token never passes through chat.
 
 The [support skill](skills/sufficit/sufficit-support/SKILL.md) is the two-way channel between a customer company and Sufficit (issues, improvements, questions and Sufficit's requests); every customer skill points to it.
 
