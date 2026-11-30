@@ -6,7 +6,7 @@ Operating rules for `device_ui` when an action fails, the screen changes faster 
 
 A failed or ineffective action is an open incident, not a one-off. It is not closed by the next attempt. It is closed only by a later action whose effect you confirmed with `read_screen` or `wait_for_element`.
 
-- Keep count of consecutive failures on the same target: errors, "element not found", or a click that was accepted but changed nothing on the screen.
+- Keep count of consecutive failures on the same target: errors, "element not found", or a click that was accepted but changed nothing on the screen. When a `device_ui` receipt carries `screen_changed=false`, that is the tool telling you the screen did not react: count it as a failure. `screen_changed=true` only means something changed; still confirm it is the change you wanted.
 - After the **second** consecutive failure on the same target, change strategy instead of repeating the call:
   1. `read_screen` alone, without acting, to refresh the accessibility tree.
   2. Rebuild the selector from what that reading shows (`description=`/`role=`/`id=` instead of guessed `text=`).
@@ -43,9 +43,10 @@ When `device_ui` is missing, returns errors, or reads an empty tree, check befor
    - **You can run it**: a local, non-destructive check or action you can perform yourself, such as `status`, `open_settings`, or a fresh `read_screen`. Do it.
    - **Only the user can do it**: unlock the phone, enable the Accessibility service, allow restricted settings, accept a permission prompt. Relay one short, concrete instruction in plain language and wait. Never ask the user for logs or files; collect the evidence yourself.
    - **Reference**: a link or explanation. Mention it only when it helps the user act.
-3. Fix things in dependency order: tool available → Accessibility enabled → screen unlocked → correct app in the foreground → element visible. A problem downstream is not worth investigating while an upstream one is open.
-4. Do not re-run the whole task by trial and error to "see if it works now". Re-check `status` after the user acts, then resume from the step that failed.
-5. If the failure is a defect you worked around (a tool error that should not happen), say so in the final report so it can become an issue. Do not hide it.
+3. A screen that turns off mid-task removes the other app's interface. Recent Genius versions keep the screen on while working (option "Manter a tela acesa enquanto o Genius trabalha" in Device control, on by default). If the person turned it off and the screen slept, ask them to wake and unlock it; do not turn the option back on yourself.
+4. Fix things in dependency order: tool available → Accessibility enabled → screen unlocked → correct app in the foreground → element visible. A problem downstream is not worth investigating while an upstream one is open.
+5. Do not re-run the whole task by trial and error to "see if it works now". Re-check `status` after the user acts, then resume from the step that failed.
+6. If the failure is a defect you worked around (a tool error that should not happen), say so in the final report so it can become an issue. Do not hide it.
 
 ## Choosing locators
 

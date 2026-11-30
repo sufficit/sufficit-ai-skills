@@ -525,7 +525,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/device-ui-android",
       "path": "skills/sufficit/device-ui-android",
-      "contentSha256": "7bfd03db2049a86d884808318c36e968e17b391ff789bb7e86c074eb89e04da7"
+      "contentSha256": "440856db1e9de68e31aaab5f58d7508e4693faa31c6d0cd34f8582232851fdde"
     },
     {
       "id": "dotnet-csharp",
