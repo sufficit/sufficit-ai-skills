@@ -3,7 +3,7 @@ name: sufficit-wiki
 description: "Search and cite the public Sufficit wiki (wiki.sufficit.com.br), the canonical public explanation of how Sufficit products behave: telephony, voicemail, queues, sales and renewal, integrations, Sufficit AI, Genius and Fleet. Use before answering a customer or user question about Sufficit product rules or availability, when you need a public link to send, or to check whether a topic is already documented. Not for private operations, customer data or infrastructure."
 metadata:
   author: "Sufficit"
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Sufficit wiki search
@@ -36,10 +36,12 @@ finds "renovação"). Use one of these routes, in this order:
    ```bash
    node scripts/search.mjs "caixa postal"
    node scripts/search.mjs "renovacao" --limit 3 --json
+   node scripts/search.mjs "fila" --namespace Sufficit.Telephony
    ```
 
-   It prints, per page, the title, the absolute URL, an excerpt and up to three
-   matching sections with anchor links. Exit code 2 means bad arguments; 1 means
+   It prints, per page, the title, the namespace, the absolute URL, an excerpt
+   and up to three matching sections with anchor links. `--namespace` keeps only
+   pages of one namespace (exact value, such as `Sufficit.Telephony.Outbound`). Exit code 2 means bad arguments; 1 means
    the index could not be fetched.
 
 2. **Browser tools** (for example Genius `web_open` + `web_eval`) — open
@@ -69,7 +71,10 @@ GitHub CLI, `gh search code --repo sufficit/sufficit-wiki "<terms>"` also works.
 
 - Read the page itself before answering; an excerpt is not enough to state a rule.
 - Respect the availability line. "Em validação" or "planejado" means the feature
-  is not promised to the customer; say so.
+  is not promised to the customer; say so. The
+  [pending page](https://wiki.sufficit.com.br/pendencias.html) lists every item
+  the wiki declares as planned, in validation or limited, with links to the
+  explaining section; it is not in the search index, so open it directly.
 - Cite the page URL (an anchor URL from the search output is better when the rule
   sits in one section). Answer in the user's language even though the page is in
   Portuguese.
