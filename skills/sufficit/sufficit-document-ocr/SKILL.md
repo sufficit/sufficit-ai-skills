@@ -2,7 +2,7 @@
 name: sufficit-document-ocr
 description: "Read PDFs and images through the Sufficit AI document_ocr tool, the single path for document reading at Sufficit: bank statements, card invoices, supplier bills, receipts, invoices (NFS-e), contracts and scanned pages. Covers modes (auto, extract, ocr), page selection, language, limits, output formats and how to turn the text into verified figures. Use whenever a user attaches or forwards a PDF or image and asks what it says, to extract values, or to record its contents in a system. Use for ler PDF, extrair texto, OCR, fatura em PDF, comprovante, boleto em PDF, nota fiscal em PDF."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Reading documents with document_ocr
@@ -20,14 +20,16 @@ a thumbnail. The tool needs a user allowed to use Sufficit AI.
   visibly a scan; `extract` forces the text layer.
 - `pages`: select pages (`3-4`) for long documents. Limits: 15 MB and 25 pages per call.
 - `language`: `por+eng` for Brazilian documents with foreign words; default is the server's.
-- `outputFormat`: `markdown` (default, keeps headings and page markers `<!-- page:N -->`) or `text`.
+- `outputFormat`: **`layout` for statements, invoices, bills and any table** (keeps the page layout: one row per
+  line, amounts in their column); `markdown` (default) for prose, contracts and letters; `text` for plain reading
+  order. All keep page markers `<!-- page:N -->`.
 - Check the result: `ocrPages` (which pages were OCR), `warnings`, `truncated`. Truncated output means select
   fewer pages and call again.
 
 ## Turning text into figures
 
-The text keeps the reading order of the page, not its columns. Two rows of a table can end up on one line and a
-value can come before or after its description. So:
+In `markdown` and `text` the reading order can join two table rows on one line or put a value before its
+description; `layout` avoids that on digital PDFs, but scanned pages are still OCR text. In every case:
 
 1. Rebuild each item from its pieces: date, description, amount (and extra lines such as currency conversion or
    installment "Parcela 3/12").

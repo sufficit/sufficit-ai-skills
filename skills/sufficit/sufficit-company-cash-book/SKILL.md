@@ -2,7 +2,7 @@
 name: sufficit-company-cash-book
 description: "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Sufficit company cash book
@@ -43,7 +43,7 @@ duplicated and without suggestion; after confirmation send again with `dryRun=fa
 Nubank card CSV.
 
 **Card invoice in PDF (Nubank "Extrato da fatura" without OFX):** read it with `document_ocr` (skill
-`sufficit-document-ocr`, `mode: auto`). Each purchase becomes an entry on the card account: negative amount, the
+`sufficit-document-ocr`, `mode: auto`, `outputFormat: layout`). Each purchase becomes an entry on the card account: negative amount, the
 merchant as `description` and `counterparty`, the card's last four digits in `notes` (`Cartão •••• 9976`), currency
 conversion in `notes`; the IOF line is a separate entry (category Impostos e taxas). "Pagamento em …" lines are the
 bill payment (transfer, never an expense) and are left to `Transfers`. Before writing, the sum of the purchases and
