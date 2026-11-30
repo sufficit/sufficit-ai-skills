@@ -2,7 +2,7 @@
 name: call-recording-analysis
 description: Analyse a phone-call audio or screen recording (MP4, WAV, MP3, OGG) as telecom evidence — call-progress tones and cadence, announcements, silence and on-screen call state — with ffmpeg and a local tone detector. Use when a carrier, customer or test sends a recording of a call ("ring falso", busy, announcement, no audio).
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Sufficit"
   source: "https://github.com/sufficit/sufficit-ai-skills"
 ---
@@ -23,8 +23,11 @@ pass paths as arguments and never commit media into a repository.
 - **Local file or chat attachment:** copy it into the scratch directory.
 
 Check the tools with `command -v ffmpeg ffprobe python3`. NumPy is optional; it only
-makes the detector faster. If ffmpeg is missing, report it as the blocker; do not
-describe audio you could not decode.
+makes the detector faster. Without ffmpeg (agent executors run without root and do not
+ship it), run `export PATH="$(python3 <skill-dir>/scripts/ensure_ffmpeg.py):$PATH"`.
+It downloads a pinned static ffmpeg 6.0.1 for Linux x86-64, checks its SHA-256 and
+keeps it under `~/.cache`, so later runs reuse it. If that fails, report the blocker;
+do not describe audio you could not decode.
 
 ## 1. Inventory the media
 
