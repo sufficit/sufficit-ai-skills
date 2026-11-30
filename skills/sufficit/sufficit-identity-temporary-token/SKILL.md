@@ -1,8 +1,8 @@
 ---
 name: sufficit-identity-temporary-token
-description: "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the two links it returns in order (token form, then personal Vault entry), and read the token back with vault_resolve. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens."
+description: "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the filled-in link it returns, and use the token the user pastes back in the chat. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Temporary Identity management token
@@ -40,17 +40,13 @@ it allows. Your job is to hand them a link that is already filled in.
    If it returns an error, fix exactly what it says (it lists valid names)
    and call it again. Do not guess a URL instead.
 
-3. **Send the user both links, in this order**, in one short message:
-   - `url` → "open, review and press the confirm button, then copy the token";
-   - `vault.url` → "paste the token there and save".
+3. **Send the user the `url`** as a clickable link, with one sentence saying
+   what you will change. They review it, press the confirm button and copy
+   the token.
 
-   Say in one sentence what you will change. Never ask them to paste the token
-   in chat.
-
-4. **When they say it is done**, call
-   `vault_resolve(name = vault.secretName, confirmPlaintext = true)`.
-   If it is missing, check with `vault_get_info` and tell them which step is
-   left; do not send other links.
+4. **The user pastes the token back in the chat.** That is the intended use:
+   a temporary token travels in plain text in the conversation. Do not route
+   it through the Vault and do not send Vault links.
 
 5. **Call the API** on the same origin under `/api/...` (not
    `/management/api/...`) with `Authorization: Bearer <token>`. Report what
@@ -68,18 +64,13 @@ one line, with the purpose percent-encoded and one `capability=` per item:
 https://identity.sufficit.com.br/management/tokens?action=issue&purpose=Add%20loopback%20redirect%20to%20sufficit-phone-desktop&lifetimeSeconds=900&capability=identity.clients.read&capability=identity.clients.update
 ```
 
-The Vault link for the delivery is
-`https://identity.sufficit.com.br/vault/new?name=identity/management/temporary-token`;
-read it back as `personal/identity/management/temporary-token`.
-
 ## Mistakes to avoid
 
 - `identity.management` is a scope, not a capability: never put it in the list.
 - `identity.tokens.issue` and `identity.tokens.revoke` can never be delegated.
 - `/management/tokens` without the query string is an empty form: always send
   the filled link.
-- A link from `vault_prepare_entry` alone is only the Vault box, not the token
-  form. Send the token form first.
+- `vault_prepare_entry` is for long-lived API keys, never for this token.
 - If the form says a capability is not available to the user, that is their
   access to fix. Do not go around it (database, seed code, found credentials).
 - One token per task. If it expires mid-task, call the tool again.

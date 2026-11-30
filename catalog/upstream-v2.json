@@ -3109,7 +3109,7 @@
     {
       "id": "sufficit-identity-temporary-token",
       "name": "sufficit-identity-temporary-token",
-      "description": "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the two links it returns in order (token form, then personal Vault entry), and read the token back with vault_resolve. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens.",
+      "description": "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the filled-in link it returns, and use the token the user pastes back in the chat. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-identity-temporary-token",
       "tags": [
         "sufficit",
@@ -3120,8 +3120,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "ec97cd0b9509a0d3f426cde0c7a349edc463c615cd678a33ea37f77576d4b1ba",
-      "version": "1.0.0"
+      "contentSha256": "049569f7ee8328aad82dd294323d9676c8269848e3c829610a902d6773e29bd6",
+      "version": "1.1.0"
     },
     {
       "id": "sufficit-fiscal-invoices",
