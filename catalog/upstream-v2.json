@@ -3109,19 +3109,21 @@
     {
       "id": "sufficit-identity-temporary-token",
       "name": "sufficit-identity-temporary-token",
-      "description": "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the filled-in link it returns, and use the token the user pastes back in the chat. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Use for token temporário de gestão, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens.",
+      "description": "Get a short-lived Sufficit Identity management token from the user with one pre-filled link: call the Identity MCP tool management_token_link, send the filled-in link it returns, and use the token the user pastes back in the chat. Use whenever a task needs the Identity management API (OAuth clients, scopes, redirect URIs, users, claims, sessions, authorizations, secrets, provisioning) and you have no token. Also covers a token of the current user with a specific OAuth scope their stored key lacks (device authorization): use the user_token_request and user_token_poll tools instead of running the device flow with curl. Use for token temporário de gestão, device auth, device flow, token do usuário com escopo, escopo roles, directives, token de gestão do Identity, link do token já preenchido, liberar token temporário, operator token, management token, identity.sufficit.com.br/management/tokens.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-identity-temporary-token",
       "tags": [
-        "sufficit",
+        "device-flow",
         "identity",
+        "oauth",
+        "sufficit",
         "tokens",
         "vault"
       ],
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "049569f7ee8328aad82dd294323d9676c8269848e3c829610a902d6773e29bd6",
-      "version": "1.1.0"
+      "contentSha256": "c306ef1a11bfe5ccae83f1e8befdaf9fbb2811f86ee982888aa2d0ada5fcc6f6",
+      "version": "1.2.0"
     },
     {
       "id": "sufficit-fiscal-invoices",

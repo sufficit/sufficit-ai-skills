@@ -2085,7 +2085,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-identity-temporary-token",
       "path": "skills/sufficit/sufficit-identity-temporary-token",
-      "contentSha256": "049569f7ee8328aad82dd294323d9676c8269848e3c829610a902d6773e29bd6"
+      "contentSha256": "c306ef1a11bfe5ccae83f1e8befdaf9fbb2811f86ee982888aa2d0ada5fcc6f6"
     },
     {
       "id": "sufficit-fiscal-invoices",

@@ -133,7 +133,7 @@ The [company cash book skill](skills/sufficit/sufficit-company-cash-book/SKILL.m
 
 The [document OCR skill](skills/sufficit/sufficit-document-ocr/SKILL.md) is the single path for reading PDFs and images (statements, card invoices, bills) through the Sufficit AI `document_ocr` tool, with mandatory reconciliation against the document's own totals.
 
-The [Identity temporary token skill](skills/sufficit/sufficit-identity-temporary-token/SKILL.md) gets a short-lived Identity management token through the `management_token_link` MCP tool: one pre-filled confirmation link, and the user pastes the token back in the chat.
+The [Identity temporary token skill](skills/sufficit/sufficit-identity-temporary-token/SKILL.md) gets a short-lived Identity management token through the `management_token_link` MCP tool: one pre-filled confirmation link, and the user pastes the token back in the chat. It also covers user tokens with a specific scope through `user_token_request` / `user_token_poll` (device authorization run by Identity).
 
 The [support skill](skills/sufficit/sufficit-support/SKILL.md) is the two-way channel between a customer company and Sufficit (issues, improvements, questions and Sufficit's requests); every customer skill points to it.
 
