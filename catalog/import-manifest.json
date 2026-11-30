@@ -2263,7 +2263,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "637b6130d33fa48d8a8f9f963360895e3a66f8f6ec26348c9eb3a4a04e97beb0",
+      "contentSha256": "de58283ddfa501c6a469da084ef0b6f33083f1e68fd18b244e65dbd2a1b47f02",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki",
       "path": "skills/sufficit/sufficit-wiki"
     }

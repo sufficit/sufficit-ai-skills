@@ -3,7 +3,7 @@ name: sufficit-wiki
 description: "Search and cite the public Sufficit wiki (wiki.sufficit.com.br), the canonical public explanation of how Sufficit products behave: telephony, voicemail, queues, sales and renewal, integrations, Sufficit AI, Genius and Fleet. Use before answering a customer or user question about Sufficit product rules or availability, when you need a public link to send, or to check whether a topic is already documented. Not for private operations, customer data or infrastructure."
 metadata:
   author: "Sufficit"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Sufficit wiki search

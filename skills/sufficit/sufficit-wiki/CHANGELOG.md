@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.0.1 — 2026-11-30
+
+- Script header names the wiki files it depends on and the wiki smoke job that
+  runs it after every publication. No behavior change.
+
 ## 1.0.0 — 2026-11-30
 
 - Search the public wiki through its Pagefind index (bundled `scripts/search.mjs`,

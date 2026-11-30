@@ -2,6 +2,12 @@
 // Purpose: full-text search of the public Sufficit wiki through its Pagefind index.
 // Usage: node search.mjs "<terms>" [--limit N] [--json]
 //        SUFFICIT_WIKI_URL overrides the site (default https://wiki.sufficit.com.br).
+// Depends on: sufficit-wiki publishing (.github/workflows/pages.yml pins the
+//             Pagefind version; _layouts/default.html sets data-pagefind-body
+//             and the title meta). That workflow's smoke job runs this script
+//             against the live site, so keep its arguments and --json shape
+//             stable or update the job in the same delivery. Consumer list:
+//             "Quem depende da wiki" in sufficit-wiki AGENTS.md.
 // Last modified: 2026-11-30
 const SITE = (process.env.SUFFICIT_WIKI_URL || 'https://wiki.sufficit.com.br').replace(/\/+$/, '');
 

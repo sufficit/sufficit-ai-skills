@@ -138,6 +138,9 @@ Sufficit wiki through its Pagefind index (bundled Node script, browser evaluatio
 or web search) so agents read and cite the canonical public page before
 explaining a product rule.
 [Activity record](docs/activities/202611301100-sufficit-wiki-skill.md).
+Its script depends on the wiki's Pagefind publishing; the wiki lists every
+consumer in [Quem depende da wiki](https://github.com/sufficit/sufficit-wiki/blob/main/AGENTS.md#quem-depende-da-wiki)
+and runs the script after each publication.
 
 The [voice agents skill](skills/sufficit/sufficit-voice-agents/SKILL.md) lets a customer company build and operate its own Sufficit voice agents through the APIs (ElevenLabs agent, SIP number, virtual extension, training publication, test calls), including how to check for and apply updates of the skill itself.
 

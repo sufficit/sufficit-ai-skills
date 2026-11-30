@@ -3449,7 +3449,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "637b6130d33fa48d8a8f9f963360895e3a66f8f6ec26348c9eb3a4a04e97beb0",
+      "contentSha256": "de58283ddfa501c6a469da084ef0b6f33083f1e68fd18b244e65dbd2a1b47f02",
       "description": "Search and cite the public Sufficit wiki (wiki.sufficit.com.br), the canonical public explanation of how Sufficit products behave: telephony, voicemail, queues, sales and renewal, integrations, Sufficit AI, Genius and Fleet. Use before answering a customer or user question about Sufficit product rules or availability, when you need a public link to send, or to check whether a topic is already documented. Not for private operations, customer data or infrastructure.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki",
       "tags": [
@@ -3459,7 +3459,7 @@
         "support",
         "customers"
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ],
   "catalogEntries": 217
