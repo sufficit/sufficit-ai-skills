@@ -36,6 +36,18 @@ Genius. A origem e o digest de cada pacote estão em
   `anti-slop-polish.md` e `before-after-video.md` do `sufficit-frontend` são uma
   adaptação resumida do método, com crédito e link para a origem.
 
+## ARTEMIS
+
+- Autor: Google LLC
+- Origem: <https://github.com/google/artemis>
+- Revisão consultada: `351ca84`
+- Licença: [Apache License 2.0](licenses/google-skills-Apache-2.0.txt) (mesmo texto)
+- Nenhum arquivo espelhado. A referência `recovery-and-timing.md` do
+  `device-ui-android` adapta, com texto próprio, as regras de teste do
+  `mcp_server/rules.md` (incidente aberto até um sucesso, interface transitória,
+  latência do modelo nas esperas, diagnóstico em ordem de dependência), com
+  crédito e link para a origem.
+
 ## MikroTik RouterOS Skills
 
 - Autor: tikoci; adaptação e ampliação por Sufficit

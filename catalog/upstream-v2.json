@@ -757,7 +757,7 @@
     {
       "id": "device-ui-android",
       "name": "device-ui-android",
-      "description": "Use the built-in browser_* tools for Android websites and device_ui for native apps or the user's signed-in Chrome session. Operate Sufficit AI Genius Android accessibility controls with read_screen, click_element, and set_text rather than desktop shortcuts or raw coordinates. Use for Android interaction, device_ui/android_device_control, printing, saving PDFs, sharing, or ineffective key actions. Discover description=/role= selectors for unlabeled icons and verify the final effect of every Save/Download/Send action. Version 0.3.1.",
+      "description": "Use the built-in browser_* tools for Android websites and device_ui for native apps or the user's signed-in Chrome session. Operate Sufficit AI Genius Android accessibility controls with read_screen, click_element, and set_text rather than desktop shortcuts or raw coordinates. Use for Android interaction, device_ui/android_device_control, printing, saving PDFs, sharing, or ineffective key actions. Discover description=/role= selectors for unlabeled icons and verify the final effect of every Save/Download/Send action. Version 0.4.0.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/device-ui-android",
       "tags": [
         "android",
@@ -770,7 +770,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "427e57166fce10d3478671f8e89deb4c7ec30b5d3967a73c9fc47c6886949505"
+      "contentSha256": "33f2b6fe9d6d25f986f8adb7c4aef9aad8533c135891c890874d46be9e70245e"
     },
     {
       "id": "dotnet-csharp",

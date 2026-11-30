@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 221,
+  "catalogEntries": 222,
   "sources": [
     {
       "id": "android",
@@ -515,7 +515,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/device-ui-android",
       "path": "skills/sufficit/device-ui-android",
-      "contentSha256": "427e57166fce10d3478671f8e89deb4c7ec30b5d3967a73c9fc47c6886949505"
+      "contentSha256": "33f2b6fe9d6d25f986f8adb7c4aef9aad8533c135891c890874d46be9e70245e"
     },
     {
       "id": "dotnet-csharp",
@@ -2066,6 +2066,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-financial-records",
       "path": "skills/sufficit/sufficit-financial-records",
       "contentSha256": "8507f584866b76efd4c0aa12c9d4baca262129c1fda6c150e8e8238dc304cb40"
+    },
+    {
+      "id": "sufficit-identity-temporary-token",
+      "name": "sufficit-identity-temporary-token",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-identity-temporary-token",
+      "path": "skills/sufficit/sufficit-identity-temporary-token",
+      "contentSha256": "ec97cd0b9509a0d3f426cde0c7a349edc463c615cd678a33ea37f77576d4b1ba"
     },
     {
       "id": "sufficit-fiscal-invoices",
