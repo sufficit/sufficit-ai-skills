@@ -288,6 +288,7 @@ inside the repository's documentation hierarchy.
 | [sufficit-telephony-extensions](../skills/sufficit/sufficit-telephony-extensions/SKILL.md) | [card](../skills/sufficit/sufficit-telephony-extensions/skill-card.md) | Sufficit | Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a ne... |
 | [sufficit-telephony-reports](../skills/sufficit/sufficit-telephony-reports/SKILL.md) |  | Sufficit | Direct customers to Sufficit portal telephony reports with customer and period prefilled, and generate reports through the corporate API. Use for ligacoes ta... |
 | [sufficit-voice-agents](../skills/sufficit/sufficit-voice-agents/SKILL.md) |  | Sufficit | Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, ElevenLabs voice agent, SIP n... |
+| [sufficit-wiki](../skills/sufficit/sufficit-wiki/SKILL.md) |  | Sufficit | Search and cite the public Sufficit wiki (wiki.sufficit.com.br), the canonical public explanation of how Sufficit products behave: telephony, voicemail, queu... |
 
 ## sufficit/fleet
 

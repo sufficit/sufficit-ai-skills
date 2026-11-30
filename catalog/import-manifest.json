@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 219,
+  "catalogEntries": 220,
   "sources": [
     {
       "id": "android",
@@ -2256,6 +2256,16 @@
       "contentSha256": "ffb2e54b2efc525190af85419270de624316358f2cb46800c0a9ee78ae845e5a",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-graphics",
       "path": "skills/sufficit/sufficit-graphics"
+    },
+    {
+      "id": "sufficit-wiki",
+      "name": "sufficit-wiki",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "contentSha256": "637b6130d33fa48d8a8f9f963360895e3a66f8f6ec26348c9eb3a4a04e97beb0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki",
+      "path": "skills/sufficit/sufficit-wiki"
     }
   ]
 }

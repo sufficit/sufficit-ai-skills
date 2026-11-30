@@ -133,6 +133,12 @@ The [company cash book skill](skills/sufficit/sufficit-company-cash-book/SKILL.m
 
 The [support skill](skills/sufficit/sufficit-support/SKILL.md) is the two-way channel between a customer company and Sufficit (issues, improvements, questions and Sufficit's requests); every customer skill points to it.
 
+The [wiki skill](skills/sufficit/sufficit-wiki/SKILL.md) searches the public
+Sufficit wiki through its Pagefind index (bundled Node script, browser evaluation
+or web search) so agents read and cite the canonical public page before
+explaining a product rule.
+[Activity record](docs/activities/202611301100-sufficit-wiki-skill.md).
+
 The [voice agents skill](skills/sufficit/sufficit-voice-agents/SKILL.md) lets a customer company build and operate its own Sufficit voice agents through the APIs (ElevenLabs agent, SIP number, virtual extension, training publication, test calls), including how to check for and apply updates of the skill itself.
 
 The [telephony low-balance alert workflow](skills/sufficit/sufficit-api/references/low-balance-alerts.md)
