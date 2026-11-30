@@ -1,0 +1,7 @@
+{
+  "name": "android-device-testing",
+  "version": "0.1.0",
+  "repository": "https://github.com/sufficit/sufficit-ai-skills",
+  "path": "skills/sufficit/android-device-testing",
+  "license": "MIT-0"
+}

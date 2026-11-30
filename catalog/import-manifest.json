@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 222,
+  "catalogEntries": 223,
   "sources": [
     {
       "id": "android",
@@ -508,6 +508,16 @@
       "contentSha256": "3bf4b19bc706b5fb0f08cbf824d6ea17a74e1906c590dd5739d877a6c0226630"
     },
     {
+      "id": "android-device-testing",
+      "name": "android-device-testing",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/android-device-testing",
+      "path": "skills/sufficit/android-device-testing",
+      "contentSha256": "5340404b90b7558d7240d0f8e5a26334de8d4dccbd85598f697cc58775ee6bdb"
+    },
+    {
       "id": "device-ui-android",
       "name": "device-ui-android",
       "sourceId": "sufficit-genius",
@@ -515,7 +525,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/device-ui-android",
       "path": "skills/sufficit/device-ui-android",
-      "contentSha256": "33f2b6fe9d6d25f986f8adb7c4aef9aad8533c135891c890874d46be9e70245e"
+      "contentSha256": "7bfd03db2049a86d884808318c36e968e17b391ff789bb7e86c074eb89e04da7"
     },
     {
       "id": "dotnet-csharp",

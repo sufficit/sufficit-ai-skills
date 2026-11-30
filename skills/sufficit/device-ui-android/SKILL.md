@@ -47,8 +47,8 @@ There is no desktop print shortcut or direct PDF export button on the mobile Chr
 ## Failures, transient UI, and waits
 
 - A failed or ineffective action stays open until a later action's effect is confirmed. After two consecutive failures on the same target, refresh with `read_screen` and change the selector or route; do not repeat the same call. After about five without progress, stop and report.
-- Toasts, video controls, and snackbars vanish faster than a read-think-act cycle. If you know the selector, act right after revealing the element; confirm toasts with `wait_for_element`.
+- Toasts, video controls, and snackbars vanish faster than a read-think-act cycle. If you know the selectors, use `click_sequence` (when listed) to click them all in one call, or act right after revealing the element; confirm toasts with `wait_for_element`.
 - Wait with `wait_for_element` (`present`/`absent`, `timeout_ms` up to 30000), not repeated `read_screen`. Model turns already take seconds, so subtract them from fixed delays.
-- When `device_ui` misbehaves, check `android_device_control` `action=status` first. Fix in dependency order, and ask the user only for steps only they can do (unlock, enable Accessibility, accept a prompt). Never ask them for logs.
+- When `device_ui` misbehaves, call `android_device_control` `action=diagnose` (or `status` on older versions) first. Fix in dependency order, and ask the user only for steps only they can do (unlock, enable Accessibility, accept a prompt). Never ask them for logs.
 
 See [references/recovery-and-timing.md](references/recovery-and-timing.md) for the full rules, and [references/android-touch-patterns.md](references/android-touch-patterns.md) for typing, virtual-keyboard, and foreground-app pitfalls.

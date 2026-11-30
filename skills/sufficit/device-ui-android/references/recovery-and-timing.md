@@ -20,7 +20,8 @@ A failed or ineffective action is an open incident, not a one-off. It is not clo
 
 Toasts, video control bars, snackbars with "Undo", and auto-hiding toolbars can vanish between two tool calls. A `read_screen` → think → `click_element` cycle takes several seconds, often longer than the element lives.
 
-- When you already know the selector (from an earlier reading or from this skill), call `click_element` right after the action that reveals the element. Do not take a `read_screen` in between.
+- When `device_ui` lists `click_sequence`, pass the known selectors in order (`selectors`, up to 8, optional `interval_ms`) so every click happens inside one call. It stops at the first selector that does not match and reports `failed_index`; take a `read_screen` before retrying.
+- Without `click_sequence`, call `click_element` right after the action that reveals the element, using a selector you already know from an earlier reading or from this skill. Do not take a `read_screen` in between.
 - Video player controls: one tap on the video area reveals them, and the next call must act on them. Reveal and act again if you missed them; do not just read the screen again.
 - A toast cannot be clicked and is gone quickly. To confirm a toast message, call `wait_for_element` with `element_state=present` and a `text=` selector right after the action, instead of a later `read_screen`.
 - Prefer stable routes over transient ones: the app's own menu instead of a snackbar action, the notification shade instead of a heads-up popup.
@@ -37,7 +38,7 @@ Each model turn adds seconds of its own, so tool calls are not precise clocks.
 
 When `device_ui` is missing, returns errors, or reads an empty tree, check before retrying the same task:
 
-1. Call `android_device_control` with `action=status`. This is the source of truth for whether Accessibility is enabled and bound.
+1. Call `android_device_control` with `action=diagnose` when it is listed, or `action=status` otherwise. `diagnose` checks the setup in dependency order (enabled → connected → screen on → unlocked → foreground window readable), silently restores a grant the system dropped, and returns `verdict` (`ready`, `degraded`, `blocked`) plus `next_steps` already split into `kind=run` (do it yourself) and `kind=user` (relay to the person).
 2. Classify every fix you find into one of three kinds and handle each one differently:
    - **You can run it**: a local, non-destructive check or action you can perform yourself, such as `status`, `open_settings`, or a fresh `read_screen`. Do it.
    - **Only the user can do it**: unlock the phone, enable the Accessibility service, allow restricted settings, accept a permission prompt. Relay one short, concrete instruction in plain language and wait. Never ask the user for logs or files; collect the evidence yourself.

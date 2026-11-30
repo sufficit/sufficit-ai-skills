@@ -46,7 +46,9 @@ Genius. A origem e o digest de cada pacote estão em
   `device-ui-android` adapta, com texto próprio, as regras de teste do
   `mcp_server/rules.md` (incidente aberto até um sucesso, interface transitória,
   latência do modelo nas esperas, diagnóstico em ordem de dependência), com
-  crédito e link para a origem.
+  crédito e link para a origem. O `android-device-testing` adapta, também com
+  texto próprio, a exploração antes de escrever o teste, a escolha de aparelho e
+  o padrão de localizador semântico com coordenada de reserva.
 
 ## MikroTik RouterOS Skills
 
