@@ -48,9 +48,10 @@ integration. No SSH, SQL, direct PBX files or FreePBX commands belong to this
 procedure. The same recipe applies to N1 and N2 agents; their actual customer
 scope, audience and permissions remain distinct.
 
-The [N1 agent briefing](../agents/n1-hold-music.md) is a compact Portuguese
-training payload for customer-facing agents. Install it through managed training;
-a public package update does not replace an already-pinned executor version.
+The N1 agent briefing is its own package,
+[sufficit-telephony-n1-support](../../sufficit-telephony-n1-support/SKILL.md), a compact Portuguese payload for
+customer-facing agents. A Fleet private skill follows it from this repository (catalog path), so the stored copy
+never drifts.
 
 If API synchronization or playback cannot be verified with available API tools,
 report the exact pending evidence and use the configured private specialist

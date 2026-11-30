@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 224,
+  "catalogEntries": 225,
   "sources": [
     {
       "id": "android",
@@ -2175,7 +2175,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "4671ceb7de609c07f24432c9c6f52a3a6870ce2224cec646ede522c5ea07cd34"
+      "contentSha256": "c2372396bd95eb8b5388da754dc6c3c89d761cee54add956a8ddb6ae0454b987"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -2306,6 +2306,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/videos/call-recording-analysis",
       "path": "skills/videos/call-recording-analysis",
       "contentSha256": "934f5e0bcc16f31af0bc038c7d414fb16004556b8abbf8ecc2203e0104629de8"
+    },
+    {
+      "id": "sufficit-telephony-n1-support",
+      "name": "sufficit-telephony-n1-support",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
+      "path": "skills/sufficit/sufficit-telephony-n1-support",
+      "contentSha256": "b0f8634b78738a01717de2ccedc6455789b2ac446689aef726ec131e20327a1a"
     }
   ]
 }
