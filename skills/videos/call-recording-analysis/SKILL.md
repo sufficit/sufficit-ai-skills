@@ -2,7 +2,7 @@
 name: call-recording-analysis
 description: Analyse a phone-call audio or screen recording (MP4, WAV, MP3, OGG) as telecom evidence — call-progress tones and cadence, announcements, silence and on-screen call state — with ffmpeg and a local tone detector. Use when a carrier, customer or test sends a recording of a call ("ring falso", busy, announcement, no audio).
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Sufficit"
   source: "https://github.com/sufficit/sufficit-ai-skills"
 ---
@@ -65,9 +65,21 @@ room noise; prefer the period, which stays exact, over the burst length. Use `--
 
 ## 3. Listen to what is not a tone
 
-`nonTonalAudio` lists intervals with voice, music or noise. Transcribe them with the
-desktop workflow of [youtube-video-understand](../youtube-video-understand/SKILL.md)
-(`video.py transcribe`) or with [video-transcribe](../video-transcribe/SKILL.md). Quote
+`nonTonalAudio` lists intervals with voice, music or noise. First check their level in
+`segments`: room noise around -40 to -45 dBFS is not speech. Transcribe intervals that
+sound like speech, in this order:
+
+1. **The deployment's authenticated transcription service, when your instructions
+   provide one.** At Sufficit this is the OpenAI-compatible
+   `POST /gateway/openai/v1/audio/transcriptions` on the endpoints API, called with
+   your own authenticated helper. Never call a Whisper node directly.
+2. **Local ASR:** the desktop workflow of
+   [youtube-video-understand](../youtube-video-understand/SKILL.md) (`video.py
+   transcribe`) or [video-transcribe](../video-transcribe/SKILL.md). Install its pinned
+   requirements; an unpinned PyAV breaks faster-whisper.
+
+If neither works, say "transcription unavailable" and report the levels only. Do not
+claim there was no voice. Quote
 network announcements word for word, with their times. ASR can mishear numbers and
 names, so mark them as recognised, not verified.
 
@@ -76,7 +88,8 @@ names, so mark them as recognised, not verified.
 For a screen recording of a phone or softphone, extract frames at the moments the
 tones change and at the start and end with `video.py frame` from
 [youtube-video-understand](../youtube-video-understand/SKILL.md). Then open the PNG
-files with your image tool. Look for:
+files with your image tool and read them yourself. Do not run OCR on the frames: it is
+slow, times out on phone screenshots and misreads them. Look for:
 
 - the dialled number;
 - the call state ("Chamando", "Discando", timer running);
@@ -114,3 +127,5 @@ Write a short report in the language of the case, with absolute times when known
 6. What to ask the carrier for: the signalling evidence still missing.
 
 Separate observation from inference, and state which intervals you did not analyse.
+Keep working files in the scratch directory and deliver the report in your answer or
+mission result; a workspace write may be refused. Delete the media when you finish.
