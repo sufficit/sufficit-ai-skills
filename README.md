@@ -17,7 +17,7 @@ conteúdo importado.
 | Matt Pocock | 1 | `mattpocock/skills`, MIT |
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
-| Sufficit | 26 | Sufficit, MIT-0 |
+| Sufficit | 27 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |
@@ -68,6 +68,11 @@ A skill [`clear-technical-writing`](skills/sufficit/clear-technical-writing/SKIL
 clara, com adaptação em português e distinção entre revisão editorial e conformidade
 com o padrão inglês. É uma adaptação independente da Sufficit.
 Delivery: [support chat readability](docs/activities/20261030-chat-readability.md).
+
+A skill [`sufficit-chat-writing`](skills/sufficit/sufficit-chat-writing/SKILL.md) é a fonte única do
+tamanho, do layout e da marcação das mensagens de chat (WhatsApp, Instagram, Telegram, chat do site,
+grupos do Fleet e respostas pelo Hermes, que converte Markdown para cada canal).
+Entrega: [skill de escrita para chat](docs/activities/202611302130-sufficit-chat-writing.md).
 
 The [`instagram-video-download`](skills/meta/instagram/instagram-video-download/SKILL.md) skill saves Instagram
 videos locally with yt-dlp and verifies the resulting media streams. The

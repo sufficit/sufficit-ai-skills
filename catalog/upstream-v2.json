@@ -719,7 +719,7 @@
     {
       "id": "clear-technical-writing",
       "name": "clear-technical-writing",
-      "description": "Write and revise documentation, procedures, support chat replies, operational notifications and technical explanations with clear language inspired by ASD-STE100. Use for requests involving STE, simplified technical English, or clearer technical prose; supports adaptation into Portuguese without claiming compliance with the English standard. Use for ongoing support conversations when explicitly assigned to the agent; do not impose this style on creative writing.",
+      "description": "Write and revise documentation, procedures, operational notifications and technical explanations with clear language inspired by ASD-STE100. Use for requests involving STE, simplified technical English, or clearer technical prose; supports adaptation into Portuguese without claiming compliance with the English standard. Chat message length and markup live in sufficit-chat-writing. Do not impose this style on creative writing.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/clear-technical-writing",
       "tags": [
         "sufficit",
@@ -732,8 +732,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "49d899c8f5fafbd8ba0995d55e65a022b1dc585954c9519c65964516b0355bb0",
-      "version": "1.2.5"
+      "contentSha256": "29648482ab67686966c5ec905e98b0982bc94b906268f80d576d28fe3302426e",
+      "version": "1.3.0"
     },
     {
       "id": "customer-equipment-access",
@@ -3057,6 +3057,25 @@
       "version": "1.1.0"
     },
     {
+      "id": "sufficit-chat-writing",
+      "name": "sufficit-chat-writing",
+      "description": "Write the replies people read in chat channels: WhatsApp (QuePasa or Meta), Instagram, Messenger, Telegram, the website chat widget and Fleet WhatsApp groups, sent directly or through Hermes. Covers the short default, when a longer reply is allowed, laying out data one item or group per line with bold labels, and the markup each channel really renders, including the Hermes Markdown conversion (**bold** becomes WhatsApp *bold*). Use for every customer or team chat reply, Hermes result.reply and Hermes private notes. Not for email, documentation or reports. Version 1.0.0.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-chat-writing",
+      "tags": [
+        "sufficit",
+        "writing",
+        "chat",
+        "whatsapp",
+        "hermes",
+        "support"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "3e6433848191f09465382abaff588a9b1e121c9e35147fdbd02033ead2a5b3ef",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-company-cash-book",
       "name": "sufficit-company-cash-book",
       "description": "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão.",
@@ -3553,5 +3572,5 @@
       "version": "1.0.0"
     }
   ],
-  "catalogEntries": 218
+  "catalogEntries": 226
 }

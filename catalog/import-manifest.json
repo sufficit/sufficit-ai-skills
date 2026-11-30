@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 225,
+  "catalogEntries": 226,
   "sources": [
     {
       "id": "android",
@@ -495,7 +495,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/clear-technical-writing",
       "path": "skills/sufficit/clear-technical-writing",
-      "contentSha256": "3c25db6771cffa60f932f8100ca3063e0037dbc29c958b6fb79b8be0a6347c29"
+      "contentSha256": "29648482ab67686966c5ec905e98b0982bc94b906268f80d576d28fe3302426e"
     },
     {
       "id": "customer-equipment-access",
@@ -2046,6 +2046,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-campaigns",
       "path": "skills/sufficit/sufficit-campaigns",
       "contentSha256": "44b8e1b595f955432dff2de227cb666a85651bfbc09e3c28884e9f8d519599d0"
+    },
+    {
+      "id": "sufficit-chat-writing",
+      "name": "sufficit-chat-writing",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-chat-writing",
+      "path": "skills/sufficit/sufficit-chat-writing",
+      "contentSha256": "3e6433848191f09465382abaff588a9b1e121c9e35147fdbd02033ead2a5b3ef"
     },
     {
       "id": "sufficit-company-cash-book",

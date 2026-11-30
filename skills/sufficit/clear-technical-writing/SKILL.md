@@ -1,8 +1,8 @@
 ---
 name: clear-technical-writing
-description: "Write and revise documentation, procedures, support chat replies, operational notifications and technical explanations with clear language inspired by ASD-STE100. Use for requests involving STE, simplified technical English, or clearer technical prose; supports adaptation into Portuguese without claiming compliance with the English standard. Use for ongoing support conversations when explicitly assigned to the agent; do not impose this style on creative writing."
+description: "Write and revise documentation, procedures, operational notifications and technical explanations with clear language inspired by ASD-STE100. Use for requests involving STE, simplified technical English, or clearer technical prose; supports adaptation into Portuguese without claiming compliance with the English standard. Chat message length and markup live in sufficit-chat-writing. Do not impose this style on creative writing."
 metadata:
-  version: "1.2.5"
+  version: "1.3.0"
   author: "Sufficit"
 ---
 
@@ -24,7 +24,7 @@ Produce instructions that are easy to follow and understand, preserving technica
 5. Replace vague pronouns with the correct component or responsible party. Do not guess what an ambiguous pronoun refers to; identify the ambiguity or ask for context.
 6. Compare the result with the original to detect loss of requirements, change of obligation or certainty and changes in the described behavior.
 
-Use the structure that facilitates the reader's task. Apply the channel-specific length rule below to chat messages; do not impose it on documentation or email.
+Use the structure that facilitates the reader's task. Chat messages follow the chat skill linked below; its length rule does not apply to documentation or email.
 
 ## Technical Invariants
 
@@ -41,23 +41,9 @@ Use the structure that facilitates the reader's task. Apply the channel-specific
 - A successful event before a reported failure does not disprove the later symptom or show recovery. Evidence from another number, endpoint or interval does not validate the affected path. State what the observed interval supports and what remains untested.
 - Before finalizing, audit each temporal or causal claim against its cited observations. Delete or qualify conclusions that outrun the evidence. Different registration IPs do not by themselves establish different physical devices, and SIP registration does not prove call delivery.
 
-## Readable support chat replies
+## Chat replies
 
-Apply these rules when drafting or sending messages in WhatsApp and other chat apps:
-
-- By default, use **at most two short text lines and about 30 words total per message**. Longer messages are appropriate only when the user explicitly requests a technical assessment or a more detailed explanation. Multiple findings or an internal diagnosis do not by themselves create that exception.
-- Lead with the current answer or verified conclusion, then include only the next useful action or question. Preserve uncertainty and the essential identifier; keep detailed logs and secondary findings out of the ordinary chat reply.
-- Do not split a long answer into several messages to evade the limit, or compress a report into two oversized lines. Line wrapping depends on the app and screen; keep the text short as well as limiting deliberate line breaks.
-- When a technical assessment or a more detailed explanation is explicitly requested, separate findings, evidence limits and necessary next actions with short paragraphs or simple bullets. Keep identifiers, dates and confidence attached to the findings they qualify; registration success is not proof that calls work.
-- In WhatsApp, use single-asterisk emphasis sparingly and real newlines; avoid tables, HTML and Markdown # headings. Serialize newlines correctly in JSON, without visible backslash-n sequences. Other chat apps use their supported formatting. Do not repeat a signature supplied by the channel.
-- Before sending, check the exact text for the two-line/about-30-word default, or verify that a technical assessment or a more detailed explanation was explicitly requested. Do not append a generic offer or question that does not advance the current request. This writing skill does not authorize an external send or resend.
-
-Example (fictional ordinary chat reply, not a live diagnostic):
-
-```text
-Identificamos quedas após o atendimento no ramal 1002; a causa ainda precisa de confirmação.
-Qual equipamento está usando nesse ramal? Precisamos acompanhar uma chamada com falha.
-```
+Length, layout and markup of chat messages (WhatsApp, Instagram, Telegram, website chat, Fleet groups, Hermes replies and notes) are defined in the [`sufficit-chat-writing`](../sufficit-chat-writing/SKILL.md) skill. Apply it to every chat message; the clarity rules above still apply to the words.
 
 ## Closing a support diagnosis
 
@@ -69,7 +55,7 @@ Before repeating a blocker from meeting notes or a handover, retrieve the latest
 
 ## Notifications for people
 
-For incident notices, support messages and status updates sent by WhatsApp or email, read [notification writing and channel formatting](references/notifications.md). Lead with the recipient’s task and keep detailed diagnostic evidence separate. For chat, retain the two-line/about-30-word default unless a technical assessment or a more detailed explanation was explicitly requested; use longer sections when appropriate for email or the requested detail.
+For incident notices, support messages and status updates sent by WhatsApp or email, read [notification writing and channel formatting](references/notifications.md). Lead with the recipient’s task and keep detailed diagnostic evidence separate. A notice sent by chat also follows [`sufficit-chat-writing`](../sufficit-chat-writing/SKILL.md); email uses longer sections when appropriate.
 
 ## Delivery
 
