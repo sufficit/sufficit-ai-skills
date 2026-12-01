@@ -3,7 +3,7 @@ name: game-character-clothing
 description: "Create and fit 3D game-character clothing. Tune fabric materials and garment reactions to movement, wind, jumps, and contact, then verify them in the engine."
 metadata:
   author: "Sufficit"
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Game character clothing
@@ -88,3 +88,10 @@ body, and garment motion before changing the material.
   distinct lift and drop targets. Use the editable mesh for silhouette or
   topology changes. Run the outfit scenarios on both the main-thread and
   worker renderers when changing the browser contract. [Ultima garment reaction record](https://github.com/sufficit/sufficit-game-ultima/blob/bc1402b/docs/activities/202611291922-garment-reactions.md)
+
+## Related skills
+
+- `game-development`: order of work for a game and which skill to load.
+- `create-game-assets`: art direction and provenance records for assets.
+- `performance-optimization`: frame budget when garments add draw calls.
+- `game-character-locomotion`: movement and poses of the same avatar.

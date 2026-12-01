@@ -50,6 +50,17 @@ Genius. A origem e o digest de cada pacote estão em
   texto próprio, a exploração antes de escrever o teste, a escolha de aparelho e
   o padrão de localizador semântico com coordenada de reserva.
 
+## Awesome Gamedev Agent Skills
+
+- Autor: Abhishek Barali e colaboradores do awesome-gamedev-agent-skills
+- Origem: <https://github.com/gamedev-skills/awesome-gamedev-agent-skills>
+- Revisão importada: `93d39af1870675611f2542b4aa417cd42b2314a0`
+- Licença: [Apache License 2.0](licenses/gamedev-skills-Apache-2.0.txt); [NOTICE](licenses/gamedev-skills-NOTICE.txt)
+- 26 pacotes espelhados sem alterar os arquivos dos autores, em `skills/gamedev`:
+  as 15 disciplinas, os 9 gêneros e os fluxos `prototype-fast` e `game-docs`.
+  Os pacotes de motores (Godot, Unity, Unreal, Roblox, web e outros), o roteador
+  e os fluxos de publicação em lojas não foram importados.
+
 ## MikroTik RouterOS Skills
 
 - Autor: tikoci; adaptação e ampliação por Sufficit

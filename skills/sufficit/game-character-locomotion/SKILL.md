@@ -3,7 +3,7 @@ name: game-character-locomotion
 description: "Tune a 3D game character's movement, jump and poses: pace, stride and cadence, turning, takeoff and landing, gamepad and touch controls, and licensed animation sources for crouch, sit, lie, kneel and dance. Validate on a fixed simulation step."
 metadata:
   author: "Sufficit"
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Game character locomotion
@@ -114,3 +114,12 @@ and file hash for every adaptation.
 
 The Ultima open-source game applies this workflow in C#, with Babylon.js
 rendering. [Ultima player motion skill](https://github.com/sufficit/sufficit-game-ultima/blob/main/.agents/skills/ultima-player-motion/SKILL.md)
+
+## Related skills
+
+- `game-development`: order of work for a game and which skill to load.
+- `input-systems`: buffering, rebinding and accessibility of the inputs.
+- `camera-systems`: follow and framing around the character.
+- `physics-tuning`: fixed timestep and tunnelling.
+- `game-feel`: landing and impact feedback on top of a working controller.
+- `game-character-clothing`: clothes on the same avatar.

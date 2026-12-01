@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 226,
+  "catalogEntries": 253,
   "sources": [
     {
       "id": "android",
@@ -64,6 +64,13 @@
       "revision": "620163eedb3529d9cd23a3994ed8d287d06f760d",
       "author": "Damir Sokolovsky",
       "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gamedev",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "revision": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0"
     }
   ],
   "skills": [
@@ -2273,7 +2280,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "cea29336b4c1f440240ff3b2185680ba94652828286216861472d7d8a8ebad0f",
+      "contentSha256": "acdb460dc65beb8d726cffd82b0ec99a1bb1e8237c42a8159972864dec90fc95",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-clothing",
       "path": "skills/sufficit/game-character-clothing"
     },
@@ -2283,7 +2290,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "0f55aed03e61fb3cf2144de61d223a94fe4fc38802c0356db99e9e8688455c8e",
+      "contentSha256": "263d438b1119789f9f3a0a40eb05843f37794218b7a28924bda8098fcb668f48",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-locomotion",
       "path": "skills/sufficit/game-character-locomotion"
     },
@@ -2326,6 +2333,276 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
       "contentSha256": "b0f8634b78738a01717de2ccedc6455789b2ac446689aef726ec131e20327a1a"
+    },
+    {
+      "id": "gamedev-ai-behavior-trees-utility-ai",
+      "name": "ai-behavior-trees-utility-ai",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
+      "path": "skills/gamedev/disciplines/ai-behavior-trees-utility-ai",
+      "contentSha256": "7a940c8f99145e2a5873b03d22d2cd446ec8448c32fff985a21d1ef4c1fd1b36"
+    },
+    {
+      "id": "gamedev-audio-design",
+      "name": "audio-design",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/audio-design",
+      "path": "skills/gamedev/disciplines/audio-design",
+      "contentSha256": "1c8b679d34bf9092f2eeb4b45cd2a14dafef674c18ff87dee69644d811be18d5"
+    },
+    {
+      "id": "gamedev-camera-systems",
+      "name": "camera-systems",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/camera-systems",
+      "path": "skills/gamedev/disciplines/camera-systems",
+      "contentSha256": "86e6cd495321e1d38c866a500c3e66fa31d2d593bfa38f624fad04944510b9d2"
+    },
+    {
+      "id": "gamedev-create-game-assets",
+      "name": "create-game-assets",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/create-game-assets",
+      "path": "skills/gamedev/disciplines/create-game-assets",
+      "contentSha256": "184d617328da10527bb30a7775c1adcf4d92cdf3b7e3b119370d0a244236be23"
+    },
+    {
+      "id": "gamedev-dialogue-systems",
+      "name": "dialogue-systems",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/dialogue-systems",
+      "path": "skills/gamedev/disciplines/dialogue-systems",
+      "contentSha256": "d5bc114185b5408f77c42cbab0c7b5cb0df617a6467ac8f5d3535823d6a7b179"
+    },
+    {
+      "id": "gamedev-game-ai",
+      "name": "game-ai",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-ai",
+      "path": "skills/gamedev/disciplines/game-ai",
+      "contentSha256": "4723bcdfb4057b2c0c00f49e8d412fbfe433fe2a7d06ef28a06334a2eb3fd9e4"
+    },
+    {
+      "id": "gamedev-game-feel",
+      "name": "game-feel",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-feel",
+      "path": "skills/gamedev/disciplines/game-feel",
+      "contentSha256": "1569f5eb329e766fce8df65c8a60e6cf2a9cce4b328fcd135299c88c58b0b58f"
+    },
+    {
+      "id": "gamedev-game-ui-ux",
+      "name": "game-ui-ux",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-ui-ux",
+      "path": "skills/gamedev/disciplines/game-ui-ux",
+      "contentSha256": "b7464c72e1fa98a55f40820e47ff5722fc51e460ba38f39c35d2a86ed2120b91"
+    },
+    {
+      "id": "gamedev-input-systems",
+      "name": "input-systems",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/input-systems",
+      "path": "skills/gamedev/disciplines/input-systems",
+      "contentSha256": "a7d06b1c7b6f8e9de3cc10c5d94bba18f62735e2afc2bfd0e5c17c2169ea14bc"
+    },
+    {
+      "id": "gamedev-level-design",
+      "name": "level-design",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/level-design",
+      "path": "skills/gamedev/disciplines/level-design",
+      "contentSha256": "3f282d8d2ee88827810ac33cc689c88f32f80085a8445cb82968ea99a7f61e78"
+    },
+    {
+      "id": "gamedev-performance-optimization",
+      "name": "performance-optimization",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/performance-optimization",
+      "path": "skills/gamedev/disciplines/performance-optimization",
+      "contentSha256": "9dd52e30b2fa76b057e4d4fd675c851ac1a98b9a43325fbc6df66d710a38bbc8"
+    },
+    {
+      "id": "gamedev-physics-tuning",
+      "name": "physics-tuning",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/physics-tuning",
+      "path": "skills/gamedev/disciplines/physics-tuning",
+      "contentSha256": "00ee560a26c3d0498c18f7909d865d19880a814c29422783756b5cddb18fd3ca"
+    },
+    {
+      "id": "gamedev-procedural-gen",
+      "name": "procedural-gen",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/procedural-gen",
+      "path": "skills/gamedev/disciplines/procedural-gen",
+      "contentSha256": "d90d11e2483be3754a41d6809354e9a1ea1c58202b3560d1fcd3189f8832312f"
+    },
+    {
+      "id": "gamedev-save-systems",
+      "name": "save-systems",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/save-systems",
+      "path": "skills/gamedev/disciplines/save-systems",
+      "contentSha256": "dbaeb3844ab3c88c16cc860773f0959de9f94f81a738b255f2f1822a0a6ad150"
+    },
+    {
+      "id": "gamedev-shader-programming",
+      "name": "shader-programming",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/shader-programming",
+      "path": "skills/gamedev/disciplines/shader-programming",
+      "contentSha256": "50d8ed00cbac0ddde13883b63b921e4f3de0c587cd345d316fa9a15d0493ee68"
+    },
+    {
+      "id": "gamedev-card-game",
+      "name": "card-game",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/card-game",
+      "path": "skills/gamedev/genres/card-game",
+      "contentSha256": "5a1ba1cca343b137f02094d0be047196286245d5e5ab2e1484cfba8e3b46a4f0"
+    },
+    {
+      "id": "gamedev-fps-shooter",
+      "name": "fps-shooter",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/fps-shooter",
+      "path": "skills/gamedev/genres/fps-shooter",
+      "contentSha256": "ccefba749a4178c6d4808bf1989a9bf9c3cb7acdebd1fc35707d683721c7e6b4"
+    },
+    {
+      "id": "gamedev-platformer",
+      "name": "platformer",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/platformer",
+      "path": "skills/gamedev/genres/platformer",
+      "contentSha256": "ba9a8f12011c3a8bf200dfa641c71da900abd1f5f65c7a6cafcbba51a1e4a17d"
+    },
+    {
+      "id": "gamedev-puzzle",
+      "name": "puzzle",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/puzzle",
+      "path": "skills/gamedev/genres/puzzle",
+      "contentSha256": "fe8e2162f930aa9ca8087a4df5d96f1ce5d177c688643ccd43f81cef0511171b"
+    },
+    {
+      "id": "gamedev-roguelike",
+      "name": "roguelike",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/roguelike",
+      "path": "skills/gamedev/genres/roguelike",
+      "contentSha256": "8c976ae1b5bad6d8211a024d4d81bb37c7c23015d82ca3dbf0206719e7a3059d"
+    },
+    {
+      "id": "gamedev-rpg",
+      "name": "rpg",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/rpg",
+      "path": "skills/gamedev/genres/rpg",
+      "contentSha256": "5f44d5ae9615041b6ef5e092d2dffe4c49997276fcd837f84fe084157d979388"
+    },
+    {
+      "id": "gamedev-survival-crafting",
+      "name": "survival-crafting",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/survival-crafting",
+      "path": "skills/gamedev/genres/survival-crafting",
+      "contentSha256": "f7458851506db7eefa1971ce6d5dab0c69a4514097fc2f438a6f5f22e0e53fb2"
+    },
+    {
+      "id": "gamedev-tower-defense",
+      "name": "tower-defense",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/tower-defense",
+      "path": "skills/gamedev/genres/tower-defense",
+      "contentSha256": "bb9a1a8013b6101835b4398ad0644c40d68d8dade96de8af86f565605e83cf89"
+    },
+    {
+      "id": "gamedev-visual-novel",
+      "name": "visual-novel",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/visual-novel",
+      "path": "skills/gamedev/genres/visual-novel",
+      "contentSha256": "1b917d94c283fa6ba379ac95934b65f784cad3fd9334edd4f9ecdd9743c7df02"
+    },
+    {
+      "id": "gamedev-prototype-fast",
+      "name": "prototype-fast",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/workflows/prototype-fast",
+      "path": "skills/gamedev/workflows/prototype-fast",
+      "contentSha256": "60d967ba960ec2a01dca8f1d94b6be729ac1346f3a49d60acb6817c8309039b6"
+    },
+    {
+      "id": "gamedev-game-docs",
+      "name": "game-docs",
+      "sourceId": "gamedev",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "upstreamSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/workflows/game-docs",
+      "path": "skills/gamedev/workflows/game-docs",
+      "contentSha256": "f45fb97f4d6ed22db89c46985c7e0adb8a549067fa28af1323ee4499e01fa548"
+    },
+    {
+      "id": "game-development",
+      "name": "game-development",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-development",
+      "path": "skills/sufficit/game-development",
+      "contentSha256": "c0051a2d8f38cb07992a9f21b2580139d2ee387b41ff375f4f952e759d205dfe"
     }
   ]
 }

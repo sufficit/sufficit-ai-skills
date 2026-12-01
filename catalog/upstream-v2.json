@@ -63,9 +63,16 @@
       "revision": "620163eedb3529d9cd23a3994ed8d287d06f760d",
       "author": "Damir Sokolovsky",
       "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gamedev",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "revision": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0"
     }
   ],
-  "updatedAt": "2026-11-30T17:54:10.643625+00:00",
+  "updatedAt": "2026-12-01T00:23:52.754730+00:00",
   "skills": [
     {
       "id": "android-adaptive",
@@ -3469,7 +3476,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "cea29336b4c1f440240ff3b2185680ba94652828286216861472d7d8a8ebad0f",
+      "contentSha256": "acdb460dc65beb8d726cffd82b0ec99a1bb1e8237c42a8159972864dec90fc95",
       "description": "Create and fit 3D game-character clothing. Tune fabric materials and garment reactions to movement, wind, jumps, and contact, then verify them in the engine.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-clothing",
       "tags": [
@@ -3478,7 +3485,7 @@
         "clothing",
         "animation"
       ],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "id": "game-character-locomotion",
@@ -3486,7 +3493,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "0f55aed03e61fb3cf2144de61d223a94fe4fc38802c0356db99e9e8688455c8e",
+      "contentSha256": "263d438b1119789f9f3a0a40eb05843f37794218b7a28924bda8098fcb668f48",
       "description": "Tune a 3D game character's movement, jump and poses: pace, stride and cadence, turning, takeoff and landing, gamepad and touch controls, and licensed animation sources for crouch, sit, lie, kneel and dance. Validate on a fixed simulation step.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-character-locomotion",
       "tags": [
@@ -3495,7 +3502,7 @@
         "animation",
         "input"
       ],
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "id": "sufficit-graphics",
@@ -3570,7 +3577,396 @@
       "sourceId": "sufficit-genius",
       "contentSha256": "b0f8634b78738a01717de2ccedc6455789b2ac446689aef726ec131e20327a1a",
       "version": "1.0.0"
+    },
+    {
+      "id": "gamedev-ai-behavior-trees-utility-ai",
+      "name": "ai-behavior-trees-utility-ai",
+      "description": "Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, decorators and response-curve scoring. Use when an enemy keeps chasing after losing sight, restarts its action every frame or flip-flops between choices. Not for FSMs, steering or pathfinding (`game-ai`) or Unreal BT, EQS and StateTree (`unreal-behavior-trees`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
+      "tags": [
+        "game-development",
+        "discipline",
+        "behavior",
+        "trees",
+        "utility"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-audio-design",
+      "name": "audio-design",
+      "description": "Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dialogue, adaptive music and SFX variation, with Godot, Unity and FMOD/Wwise mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or beat sync, or a mix that clips or pumps. Not for the Godot audio API (`godot-audio`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/audio-design",
+      "tags": [
+        "game-development",
+        "discipline",
+        "audio"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-camera-systems",
+      "name": "camera-systems",
+      "description": "Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when the camera lags, jitters while following, shows past the level edge, clips through walls or changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/camera-systems",
+      "tags": [
+        "game-development",
+        "discipline",
+        "camera"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-create-game-assets",
+      "name": "create-game-assets",
+      "description": "Plans, generates or sources, and validates consistent game art: style guides, sprites, pixel art, tilesets, icons and textures, with QA and licence records. Use when making or AI-generating game art, fixing fake transparency, or checking Steam AI disclosure. Not for engine import (`godot-tilemap`, `godot-animation`, `unity-tilemap-2d`), UI layout (`game-ui-ux`) or sound (`audio-design`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/create-game-assets",
+      "tags": [
+        "game-development",
+        "discipline",
+        "create",
+        "assets"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-dialogue-systems",
+      "name": "dialogue-systems",
+      "description": "Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runner: lines, choices, conditions, variables and localization IDs. Use for NPC conversations, dialogue trees, barks, .ink or .yarn files, or dialogue that dead-ends. Not for visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`godot-ui-control`, `game-ui-ux`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/dialogue-systems",
+      "tags": [
+        "game-development",
+        "discipline",
+        "dialogue"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-game-ai",
+      "name": "game-ai",
+      "description": "Designs engine-neutral enemy and NPC AI: picks FSM, behavior tree, utility or GOAP, and builds perception, steering and A* pathfinding. Use for patrol and chase, \"find a path to the player\", agents stuck on corners or AI that sees through walls. Not for BT or utility code (`ai-behavior-trees-utility-ai`), Unreal AI (`unreal-behavior-trees`) or Unity NavMesh (`unity-navmesh`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-ai",
+      "tags": [
+        "game-development",
+        "discipline"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-game-feel",
+      "name": "game-feel",
+      "description": "Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased tweens, squash and stretch, and knockback. Use when the game feels flat, weightless or not punchy, or hits and jumps should feel satisfying. Not for coyote time (`platformer`), input buffering (`input-systems`), camera follow (`camera-systems`) or HUD layout (`game-ui-ux`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-feel",
+      "tags": [
+        "game-development",
+        "discipline",
+        "feel"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-game-ui-ux",
+      "name": "game-ui-ux",
+      "description": "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with `godot-ui-control` or `roblox-ui`. Not for button juice (`game-feel`) or rebinding (`input-systems`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/game-ui-ux",
+      "tags": [
+        "game-development",
+        "discipline"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-input-systems",
+      "name": "input-systems",
+      "description": "Engine-neutral input architecture with Godot InputMap code: named actions, stick deadzones, buffered presses and rebinding with conflict checks. Use for controller support or a rebind menu, or a drifting stick, WASD on AZERTY, or a dropped press. Not for coyote time (`platformer`) or Unity and Unreal input assets (`unity-input-system`, `unreal-enhanced-input`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/input-systems",
+      "tags": [
+        "game-development",
+        "discipline",
+        "input"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-level-design",
+      "name": "level-design",
+      "description": "Engine-neutral level design with Godot checks: player metrics from the real controller, key and ability gating with a soft-lock check, and pacing. Use when laying out a level or metroidvania gates, or players get lost or a key sits behind its own door. Not for generation (`procedural-gen`), painting tiles (`godot-tilemap`, `unity-tilemap-2d`) or jump tuning (`platformer`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/level-design",
+      "tags": [
+        "game-development",
+        "discipline",
+        "level"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-performance-optimization",
+      "name": "performance-optimization",
+      "description": "Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU- vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes). Use for low FPS, stutter, a first-use hitch, or requests to optimize or profile. Not for build size (`unity-build-size`), physics jitter (`physics-tuning`) or network lag (`roblox-networking`, `godot-multiplayer`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/performance-optimization",
+      "tags": [
+        "game-development",
+        "discipline",
+        "performance",
+        "optimization"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-physics-tuning",
+      "name": "physics-tuning",
+      "description": "Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and collision layer matrices. Use when bodies jitter, fast objects pass through walls or physics feels floaty or wrong. Not for engine physics APIs (`godot-physics`, `unity-physics`, `roblox-physics`, `phaser-arcade-physics`) or jump feel (`platformer`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/physics-tuning",
+      "tags": [
+        "game-development",
+        "discipline",
+        "physics",
+        "tuning"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-procedural-gen",
+      "name": "procedural-gen",
+      "description": "Engine-neutral procedural generation in Python with Godot and Unity mappings: seeded RNG, dungeon layouts, wave function collapse, noise terrain and loot tables. Use for a dungeon generator, WFC or Perlin terrain, or seeds that give different maps. Not for roguelike run structure (`roguelike`), deckbuilders (`card-game`) or painting tiles (`godot-tilemap`, `unity-tilemap-2d`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/procedural-gen",
+      "tags": [
+        "game-development",
+        "discipline",
+        "procedural"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-save-systems",
+      "name": "save-systems",
+      "description": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/save-systems",
+      "tags": [
+        "game-development",
+        "discipline",
+        "save"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-shader-programming",
+      "name": "shader-programming",
+      "description": "Engine-neutral shader technique in GLSL with HLSL equivalents: how dissolve, outline, fresnel rim and post effects work, and porting GLSL to HLSL. Use when the math of an effect is the question, or for specks or mobile shimmer. To write a shader in one engine, its skill alone is enough (`godot-shaders`, `threejs-materials-lighting`, `pixijs-rendering`). Not for particles (`unreal-niagara`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/shader-programming",
+      "tags": [
+        "game-development",
+        "discipline",
+        "shader",
+        "programming"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-card-game",
+      "name": "card-game",
+      "description": "Designs card games and deckbuilders in any engine: cards as data with one effect interpreter, deck zones, a trigger stack and seeded shuffles. Use for a Slay the Spire- or Balatro-like or a TCG, or cards that duplicate or streaky shuffles. Pair with the engine skill for card data and hand UI (`godot-resources`, `godot-ui-control`, `unity-scriptableobjects`). Not for grid crawlers (`roguelike`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/card-game",
+      "tags": [
+        "game-development",
+        "genre",
+        "card"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-fps-shooter",
+      "name": "fps-shooter",
+      "description": "Designs first-person shooter combat in any engine: hitscan vs projectiles, time-to-kill, damage falloff, recoil patterns, ADS sensitivity and lag-compensated hits. Use for a Doom- or Counter-Strike-like, or guns that feel weak or shots that do not register. Not for the camera rig (`camera-systems`), shake and hit-stop (`game-feel`) or raycast APIs (`godot-physics`, `unity-physics`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/fps-shooter",
+      "tags": [
+        "game-development",
+        "genre",
+        "fps",
+        "shooter"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-platformer",
+      "name": "platformer",
+      "description": "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the engine skill (`godot-2d-movement`, `phaser-arcade-physics`). Not for generic input buffering (`input-systems`) or juice (`game-feel`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/platformer",
+      "tags": [
+        "game-development",
+        "genre",
+        "platformer"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-puzzle",
+      "name": "puzzle",
+      "description": "Designs grid and logic puzzle games in any engine: match-3 cascades, Sokoban pushing, unique-solution grids (nonogram, Sudoku), exact undo and solver-checked levels. Use for a Candy Crush-like, Sokoban or Picross, or broken cascades, drifting undo or unsolvable levels. Not for physics puzzlers (`platformer`, `physics-tuning`) or card games (`card-game`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/puzzle",
+      "tags": [
+        "game-development",
+        "genre",
+        "puzzle"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-roguelike",
+      "name": "roguelike",
+      "description": "Designs run-based roguelikes and roguelites in any engine: run structure, permadeath, meta-progression, seeded and daily runs, turn order and symmetric field of view. Use for NetHack- or Hades-style games, or runs that feel cheap. Pair with `procedural-gen` for dungeon generation and `save-systems` for run vs meta saves. Not for roguelike deckbuilders (`card-game`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/roguelike",
+      "tags": [
+        "game-development",
+        "genre",
+        "roguelike"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-rpg",
+      "name": "rpg",
+      "description": "Designs RPG progression and combat numbers in any engine: stats with a modifier stack, XP curves, damage formulas, items and equipment (slots, rarity, affixes) and quests. Use for a JRPG or Diablo-style looter, or stats wrong after unequipping. Pair with `save-systems` to save characters and inventory. Not for crafting and carry weight (`survival-crafting`) or dialogue (`dialogue-systems`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/rpg",
+      "tags": [
+        "game-development",
+        "genre",
+        "rpg"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-survival-crafting",
+      "name": "survival-crafting",
+      "description": "Designs survival-crafting loops in any engine: gathering, recipes and tech trees, carry weight, spoilage, hunger and temperature, and base building. Use for a Minecraft-, Valheim- or Don't Starve-like, or crafting that eats materials or needs that feel like chores. Not for RPG equipment stats (`rpg`), terrain generation (`procedural-gen`) or save files (`save-systems`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/survival-crafting",
+      "tags": [
+        "game-development",
+        "genre",
+        "survival",
+        "crafting"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-tower-defense",
+      "name": "tower-defense",
+      "description": "Designs tower defense games in any engine: lane and maze pathing, wave pacing, targeting priorities, armoured and flying counters, and the gold economy, with a wave-curve checker. Use for a Bloons- or Kingdom Rush-like, or late waves that are impossible or trivial or a dominant tower. Not for pathfinding (`game-ai`) or survival base building (`survival-crafting`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/tower-defense",
+      "tags": [
+        "game-development",
+        "genre",
+        "tower",
+        "defense"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-visual-novel",
+      "name": "visual-novel",
+      "description": "Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings, save-anywhere, backlog, skip-read-only and typewriter text. Use for a VN or dating sim, or loads at the wrong line, skip running through unread text or an unreachable ending. Not for dialogue in a larger game or Ink and Yarn (`dialogue-systems`) or text box widgets (`godot-ui-control`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/genres/visual-novel",
+      "tags": [
+        "game-development",
+        "genre",
+        "visual",
+        "novel"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-prototype-fast",
+      "name": "prototype-fast",
+      "description": "Builds a throwaway playable prototype in about an hour to answer one question, usually \"is this mechanic fun?\": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or retune call. Use for \"prototype this\", \"just get something playable\" or whether to keep prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/workflows/prototype-fast",
+      "tags": [
+        "game-development",
+        "workflow",
+        "prototype"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "gamedev-game-docs",
+      "name": "game-docs",
+      "description": "Writes and maintains a game's design docs: a one-page GDD with a feature index and short feature notes, kept true to the code by a link and status checker. Use for \"draft a GDD\", \"spec out this mechanic\", or updating docs after a playtest or code change. Not for building a game when no docs were asked for (`prototype-fast`, `game-jam`), READMEs or level layouts (`level-design`).",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/workflows/game-docs",
+      "tags": [
+        "game-development",
+        "workflow",
+        "docs"
+      ],
+      "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+      "license": "Apache-2.0",
+      "sourceId": "gamedev"
+    },
+    {
+      "id": "game-development",
+      "name": "game-development",
+      "description": "Entry point for building or improving a game: scope a playable first build, pick the matching genre and discipline skills from the catalog, translate their engine examples to the project's stack, and validate on a fixed simulation step before a person judges the feel. Use when asked to create a game, add a mechanic, make a game feel better, or decide which game skill to load.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-development",
+      "tags": [
+        "game-development",
+        "workflow",
+        "prototype",
+        "sufficit"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "c0051a2d8f38cb07992a9f21b2580139d2ee387b41ff375f4f952e759d205dfe",
+      "version": "1.0.0"
     }
   ],
-  "catalogEntries": 226
+  "catalogEntries": 253
 }

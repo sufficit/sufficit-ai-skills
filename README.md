@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 217 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 253 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -17,6 +17,7 @@ conteúdo importado.
 | Matt Pocock | 1 | `mattpocock/skills`, MIT |
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
+| Game development | 26 | `gamedev-skills/awesome-gamedev-agent-skills`, Apache-2.0 |
 | Sufficit | 27 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
@@ -254,3 +255,8 @@ The [game character locomotion skill](skills/sufficit/game-character-locomotion/
 covers movement response, jump phases, controller and touch input, licensed
 pose sources, and validation on a fixed simulation step.
 [Activity record](docs/activities/202611292041-game-character-locomotion-skill.md).
+
+The [game development skill](skills/sufficit/game-development/SKILL.md) is the entry point for game
+work: it sets the order of work and points to the 26 genre, discipline and workflow skills mirrored
+unchanged from `gamedev-skills/awesome-gamedev-agent-skills` under [`skills/gamedev`](skills/gamedev).
+[Activity record](docs/activities/202611302200-game-development-skills.md).
