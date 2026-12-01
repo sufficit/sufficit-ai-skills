@@ -2072,7 +2072,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-company-cash-book",
       "path": "skills/sufficit/sufficit-company-cash-book",
-      "contentSha256": "e153d83194c024c21e10778394690dba53ca2cb5031fedd1b66adbe40cab71cd"
+      "contentSha256": "7073d4031be677ceadcf31341fb069f0d01d227671fc11762c1c1040b0d21b4a"
     },
     {
       "id": "sufficit-document-ocr",

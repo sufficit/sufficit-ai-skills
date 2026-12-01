@@ -2,7 +2,7 @@
 name: sufficit-company-cash-book
 description: "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Sufficit company cash book
@@ -27,6 +27,11 @@ partners. Customer statements and balances are a different system (`fina_financi
 - **Planned vs done:** a bill not yet paid is `planned`, never `done`. Reports count only `done` unless asked.
 - **Revisions:** to change or delete, read first and send the `revision` read. A 409 means someone changed it: read again.
 - Confirm with the user before deleting entries or importing (committing) a statement.
+- **Who decides what:** what a movement or a bill *means* (who a name is, which bill a payment belongs to, whether an
+  expected amount changed, whether a new recurring expense should become a bill) is decided by the person responsible
+  for the finances. Ask that person directly, a few short questions at a time, and record the answer; never guess and
+  never send the doubt to the developers. Developers only change the system: when the API lacks a function, a filter or
+  a report, or behaves wrongly, say so and file it through the internal report of this app instead of working around it.
 
 ## Common tasks
 
@@ -53,6 +58,16 @@ PDF never enters twice. Use one source per card account and month: either the PD
 
 **Bills of the month:** `GET Bills/Month?month=2026-11` lists each bill with due date, expected, paid and situation
 (`open`, `partial`, `paid`, `overdue`). Link a payment to its bill with `billId` so it counts as paid.
+
+**Keep the recurring bills complete:** a bill only helps when it has `categoryId`, `accountId` and its payments linked.
+For each bill of `GET Bills` missing any of them: look for its payments in the history (`GET Entries?text=…&direction=out`;
+names differ between the bill and the statement, so also compare the amount and the day of the month), then
+`PUT Bills` with the category and account most used by those payments, and `POST Entries/Categorize` with `billId` to
+link them, in one call per category already on the entries so no payment changes category. One bill may be paid by
+several movements (a partner's withdrawal in two instalments). When the match is only by amount, when two bills share
+one description, when the expected amount no longer matches the last payments, when a bill has no payment at all, or
+when something is paid every month without a bill, ask before writing. The card bill itself is a reminder with a due
+day and no category: its payment is a transfer.
 
 **Find movements:** `GET Entries` with `from`, `to`, `accountId`, `categoryId`, `group`, `text`, `direction=in|out`.
 
