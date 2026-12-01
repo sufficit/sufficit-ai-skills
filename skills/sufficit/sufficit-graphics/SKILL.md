@@ -1,9 +1,9 @@
 ---
 name: sufficit-graphics
-description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin or 3D dashboard in .NET, or to work on code that references Sufficit.Graphics."
+description: "Build 3D views in Blazor with the Sufficit.Graphics C# library: load glTF, build and edit scenes, animate, pick objects and light them with the WebGPU renderer. Use when asked for a product viewer, configurator, digital twin, 3D dashboard or game rendering in .NET, or to work on code that references Sufficit.Graphics."
 metadata:
   author: "Sufficit"
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Sufficit.Graphics
@@ -21,9 +21,11 @@ package or in the repository, and prefer them over this text when they differ.
 Use it for product viewers, configurators, digital twins and 3D dashboards inside a Blazor application, and for
 reading, writing or inspecting glTF in .NET without a GPU (servers, tests, tools).
 
-Do not use it as a game engine. It has no editor, no physics world, no scripting runtime and no asset pipeline. Rain,
-water, wind and volumetric fog exist but are frozen. There is one renderer: a browser without WebGPU gets a message,
-not a fallback.
+It draws games too: the open-source game [Ultima](https://github.com/sufficit/sufficit-game-ultima) is moving its
+scene to this renderer. The library is the renderer, not the whole engine: it has no editor, no physics world, no
+scripting runtime and no asset pipeline, so the game layer (input, movement, camera, rules) comes from the game. For
+a game, load `game-development` first. Rain, water, wind and volumetric fog exist but are frozen. There is one
+renderer: a browser without WebGPU gets a message, not a fallback.
 
 ## Packages
 

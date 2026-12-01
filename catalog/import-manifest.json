@@ -2300,7 +2300,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "ffb2e54b2efc525190af85419270de624316358f2cb46800c0a9ee78ae845e5a",
+      "contentSha256": "0a69c29dc7d787378bd3eeb668a9ccbbf28930f34cc85582e8346a55c64a0ac3",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-graphics",
       "path": "skills/sufficit/sufficit-graphics"
     },
@@ -2602,7 +2602,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-development",
       "path": "skills/sufficit/game-development",
-      "contentSha256": "c0051a2d8f38cb07992a9f21b2580139d2ee387b41ff375f4f952e759d205dfe"
+      "contentSha256": "aa37cf4beaa011a496f1462d931c3ffcdc19fa1d08479f2040258c5d491cb0a4"
     }
   ]
 }

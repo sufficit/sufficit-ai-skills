@@ -37,6 +37,18 @@ games are being built with Genius.
 - Licence and NOTICE copied to `licenses/`; `THIRD_PARTY_NOTICES.md` and the
   README updated. The README total was stale (217) and now matches the catalog (253).
 
+## Preferred stack (owner decision, same day)
+
+The owner asked that the development skill prefer Sufficit.Graphics and the Ultima
+game engine. `game-development` 1.1.0 gained a "Preferred stack" section: C# on
+Blazor WebAssembly, `Sufficit.Graphics*` for rendering and fixed stepping, and
+Ultima's `engine/Ultima.Terrain` as the game layer, with the facts checked in the
+Ultima repository (the engine is source under MIT, not a package; the Graphics
+renderer is still behind `?renderer=graphics` with Babylon.js as default). It also
+states when not to force the stack. `sufficit-graphics` 1.4.0 no longer says "do
+not use it as a game engine": it is the renderer, and the game layer comes from
+the game.
+
 ## Validation and delivery
 
 `scripts/validate.py` (253 packages), `build_skill_index.py --check`,
