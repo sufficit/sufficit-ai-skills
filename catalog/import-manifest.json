@@ -1832,7 +1832,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/hermes/api",
       "path": "skills/hermes/api",
-      "contentSha256": "d03a6fe39303c9dc05eb5a143940a2d646e06578f4bd320661228421cf96551a"
+      "contentSha256": "cc2921bd8201ab4ef1272095058405ae2f6e2efab144d0774405b949a7c5440e"
     },
     {
       "id": "hermes-triage",
@@ -2192,7 +2192,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "c2372396bd95eb8b5388da754dc6c3c89d761cee54add956a8ddb6ae0454b987"
+      "contentSha256": "de3eae4e5f6b50898aa8be14e3f8b4d2891874a5e2a272e2e6aa73e97e97bdb0"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -2332,7 +2332,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "cb261f738f63454db2103270f2e670de51ed40eb0b26f19a216919e801f89af4"
+      "contentSha256": "e40f11f9d9a803f4edb26992d00e9c3da18f50a73e780862d105fcc8fbe187e8"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

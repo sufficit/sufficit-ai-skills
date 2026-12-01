@@ -44,8 +44,9 @@ conflict on a DID answers 409: re-read the snapshot. Never retry a write blindly
 
 ## Hold music from a chat attachment
 
-The customer's audio stays where it arrived. Take the attachment's signed `data_url` from the conversation message
-(Hermes API or the conversation tool of the session) and send it as `url`; Endpoints downloads it itself from the
+The customer's audio stays where it arrived. Take the attachment's `proxy_url` from the Hermes MCP request
+`messages.attachments` (see the `hermes-api` skill, `references/mcp-conversation-requests.md`) and send it as `url`.
+Do not send `data_url`: it redirects to the storage provider on another host and is refused. Endpoints downloads it itself from the
 allowed Hermes host, keeps redirects on that host, accepts only audio up to 16 MB and requires the write grant on
 the class owner. `title` becomes the stored track name; adding preserves existing tracks. Then list the class tracks
 and keep acceptance, listing, PBX synchronization and playback as separate evidence (see

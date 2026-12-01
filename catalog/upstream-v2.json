@@ -2638,8 +2638,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "d03a6fe39303c9dc05eb5a143940a2d646e06578f4bd320661228421cf96551a",
-      "version": "0.5.2"
+      "contentSha256": "cc2921bd8201ab4ef1272095058405ae2f6e2efab144d0774405b949a7c5440e",
+      "version": "0.6.0"
     },
     {
       "id": "hermes-triage",
@@ -3318,8 +3318,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "c2372396bd95eb8b5388da754dc6c3c89d761cee54add956a8ddb6ae0454b987",
-      "version": "0.8.14"
+      "contentSha256": "de3eae4e5f6b50898aa8be14e3f8b4d2891874a5e2a272e2e6aa73e97e97bdb0",
+      "version": "0.8.15"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -3575,8 +3575,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "b0f8634b78738a01717de2ccedc6455789b2ac446689aef726ec131e20327a1a",
-      "version": "1.1.0"
+      "contentSha256": "e40f11f9d9a803f4edb26992d00e9c3da18f50a73e780862d105fcc8fbe187e8",
+      "version": "1.1.1"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

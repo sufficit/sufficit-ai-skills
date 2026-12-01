@@ -67,7 +67,7 @@ permit affecting unrelated queues or a global default class.
 
 A transcription or recognition such as “[música suave]” is not the audio and does not
 mean the attachment is missing. The original stays on the chat platform: use the
-attachment's signed `data_url` from the conversation message as the reference. Do not
+attachment's `proxy_url` (Hermes MCP `messages.attachments`) as the reference. Do not
 copy bytes to the agent's workspace to upload them again.
 
 Add the track by reference: send the attachment's signed `url` with the confirmed `classId` and a `title` to

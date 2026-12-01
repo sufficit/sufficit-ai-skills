@@ -2,7 +2,7 @@
 name: hermes-api
 description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
 metadata:
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Hermes API
@@ -234,6 +234,10 @@ instance:
   Report success only after this check, per instance.
 
 ## Conversations and notes
+
+A support agent bound to one conversation uses the contact-scoped Hermes MCP requests in
+[MCP conversation requests](references/mcp-conversation-requests.md) (history, earlier conversations, attachments,
+search); it does not call the REST routes below.
 
 - List and read: `GET /api/v1/accounts/{account_id}/conversations` (filters `status`,
   `assignee_type`, `inbox_id`, `page`) and `…/conversations/{id}/messages`. Big accounts
