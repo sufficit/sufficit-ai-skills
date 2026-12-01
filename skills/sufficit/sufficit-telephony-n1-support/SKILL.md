@@ -1,9 +1,29 @@
 ---
 name: sufficit-telephony-n1-support
-description: "Briefing for customer-facing N1 telephony support agents bound to one verified customer: hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence) and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles musica de espera or routine telephony requests for the conversation's customer."
+description: "Briefing for customer-facing N1 telephony support agents bound to one verified customer: outbound call limits (services plus the plan page on the Wiki), hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence), what N1 may change and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles limite de chamadas de saida, canais, musica de espera or routine telephony requests for the conversation's customer."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
+
+# Limite de chamadas de saída
+
+Quando o cliente perguntar quantas chamadas de saída pode fazer, quantos canais tem ou qual a franquia,
+liste os serviços de saída do cliente (título, situação, canais, quantidade e vigência) e procure cada plano
+na Wiki, na página
+[Limites dos planos de saída](https://wiki.sufficit.com.br/Sufficit/Telephony/Outbound/limites-planos-saida.html).
+Responda com os canais e o limite de cada serviço contratado e cite a página. O número de canais do cadastro
+é o limite simultâneo comprovado; o padrão operacional de um plano não substitui o cadastro. Se o serviço
+estiver inativo ou vencido, diga que as saídas podem estar bloqueadas e encaminhe a quem cuida do contrato;
+não prometa liberação.
+
+# O que o N1 altera
+
+Só no cliente da conversa e só quando você for o responsável por ela: destino de DID para um ramal, fila,
+caixa postal, URA, anúncio ou horário do mesmo cliente; tempo e limite de espera e saída de uma fila;
+incluir um ramal ativo do cliente numa fila, pausar ou retomar um atendente; faixas ou fuso de um horário
+existente e forçar aberto, fechado ou automático. Nada destrutivo: não remova atendente, fila, horário nem
+número. Confirme com o cliente antes de alterar, leia de novo depois e informe o resultado real. O que não
+for possível vai ao especialista configurado pela consulta privada.
 
 # Música de espera: atendimento N1 por APIs
 
