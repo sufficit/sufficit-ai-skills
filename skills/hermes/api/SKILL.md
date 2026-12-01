@@ -2,7 +2,7 @@
 name: hermes-api
 description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Hermes API
@@ -11,6 +11,15 @@ Hermes is Sufficit's helpdesk, built on Chatwoot and extended. Routes change bet
 releases, so **this skill teaches how to discover the API, not a frozen list of routes**.
 Follow the server's OpenAPI for documented operations. For plugin routes omitted from
 the spec, use the corresponding Hermes plugin source or supported client.
+
+## Links to conversations
+
+When sharing a conversation link, prefer the UUID of the account and the UUID
+of the conversation. In production, use
+`https://chatwoot.sufficit.com.br/app/conversations?account=<account-uuid>&conversation=<conversation-uuid>`.
+Use the UUIDs confirmed by Hermes. If a UUID is unavailable, preserve an existing
+verified Hermes link. Use numeric IDs in API and tool arguments that require them.
+To open an exact UUID link from Genius, use `hermes_conversation_resolve_link`.
 
 ## Messages in a Fleet reply mission
 
