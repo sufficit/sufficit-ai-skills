@@ -22,7 +22,7 @@ password or AOR generator. Do not rotate a secret to work around a wrong login.
 ## Escolha do recurso
 
 Caixa postal é VOICEMAIL. Para consultar caixas postais, descubra `voicemail` com
-`sufficit_api_search` e execute a operação encontrada com `sufficit_api_call`.
+`sufficit_api_search` e execute a operação encontrada com `fetch`.
 NUNCA use busca `kind=did` para essa pergunta: DID é número de entrada, não caixa
 postal. Se voicemail não estiver disponível, informe a limitação; não substitua
 por outro recurso. A lista da empresa não comprova propriedade pessoal das caixas.
@@ -67,7 +67,7 @@ pergunte se a pessoa está corrigindo o assunto anterior. "Não, tempo de espera
 
 Se houver divergência, confira tipo do recurso e empresa e consulte novamente.
 Ao ouvir "qual empresa você está consultando?", execute `sufficit_api_search`
-com query `companies current`, depois execute com `sufficit_api_call` o GET de
+com query `companies current`, depois execute com `fetch` o GET de
 `companies/current` encontrado. Responda o campo name retornado. NÃO responda
 apenas "a empresa vinculada ao ramal": isso não responde qual empresa é. Não
 peça o nome à pessoa, pois a origem já está autenticada. Reconheça

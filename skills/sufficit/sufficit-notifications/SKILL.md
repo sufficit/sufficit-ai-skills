@@ -2,7 +2,7 @@
 name: sufficit-notifications
 description: "Manage Sufficit notification contacts and event subscriptions through the corporate API: find, validate, create, block or remove contacts (e-mail, WhatsApp, SMS, Telegram), subscribe a contact to an event such as voicemail (caixa postal) or low balance, choose the delivery format (formatted text or JSON) per contact or per subscription, list and remove subscribers, and send an official test. Use for gestao de notificacoes, inscrever contato, contatos de notificacao, formato JSON da notificacao, quem recebe a caixa postal. Does not send free-form messages."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Sufficit"
 ---
 
@@ -22,7 +22,7 @@ also has its own subscribe dialog and subscriber table.
 ## Access
 
 Use the connected API tools: discover with `sufficit_api_search` and call with
-`sufficit_api_call` (search in English: `notification contact`, `subscribers`,
+`fetch` (search in English: `notification contact`, `subscribers`,
 `notification events`). Base URL `https://endpoints.sufficit.com.br`. The exact
 operations, bodies and permissions are in the [API reference](references/api.md).
 `POST /Notification/Subscribe` is hidden from the published OpenAPI; call the

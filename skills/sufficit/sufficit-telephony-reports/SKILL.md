@@ -2,7 +2,7 @@
 name: sufficit-telephony-reports
 description: "Direct customers to Sufficit portal telephony reports with customer and period prefilled, and generate reports through the corporate API. Use for ligacoes tarifadas, gasto desde a ultima recarga de tarifado ou 0800, restricted report spreadsheets, and Excel exports."
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   author: "Sufficit"
 ---
 
@@ -39,7 +39,7 @@ combinado, use a última recarga efetivada até o momento da consulta.
 1. Reaproveite o registro da última recarga quando a conversa já confirmar
    a empresa e o instante do crédito. Se faltar essa informação, descubra
    `GET /Telephony/Billing/Recharges` com `sufficit_api_search` e consulte
-   o histórico autorizado para o `contextId` com `sufficit_api_call`.
+   o histórico autorizado para o `contextId` com `fetch`.
 2. Use o `timestamp` da compra de crédito mais recente efetivada até a hora
    atual para aquele contexto. Desconsidere recargas futuras ou pendentes,
    a validade do crédito e as datas da fatura ou do pagamento. O histórico
@@ -80,7 +80,7 @@ ou a análise pedida. O motor funciona sem sessão ou processo do site WebForms.
 ## Descoberta e acesso
 
 Prefira as ferramentas conectadas da API. No Genius, descubra operações com
-`sufficit_api_search` e execute com `sufficit_api_call`; pesquise também em inglês
+`sufficit_api_search` e execute com `fetch`; pesquise também em inglês
 (`telephony reports`, `billed calls`, `catalog`). Use o esquema da ferramenta
 para os argumentos, sem inventar um nome de tool a partir de uma rota HTTP.
 

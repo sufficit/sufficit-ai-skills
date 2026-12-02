@@ -2,12 +2,12 @@
 name: sufficit-campaigns
 description: "Create, inspect and run Sufficit outreach campaigns through the corporate API: objective, script, targets, contact window, attempts, results and CRM review. Use when asked to prepare a campaign, import targets, check progress or read what a campaign collected. Activating a voice campaign places real phone calls."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Sufficit campaigns
 
-Campaigns exist only as an API. There is no management screen, so this skill is how an agent works with them. Use `sufficit_api_search` to confirm each operation in the live OpenAPI, then `sufficit_api_call` to run it. The deployed API is the authority on paths and fields. The connected user's credentials are attached outside the prompt.
+Campaigns exist only as an API. There is no management screen, so this skill is how an agent works with them. Use `sufficit_api_search` to confirm each operation in the live OpenAPI, then `fetch` to run it. The deployed API is the authority on paths and fields. The connected user's credentials are attached outside the prompt.
 
 A campaign knows nothing about telephony: it holds an objective, targets and attempts. An executor claims a due target, tries it and reports the outcome. Today the only executor is the Fleet voice agent, on channel `voice`.
 

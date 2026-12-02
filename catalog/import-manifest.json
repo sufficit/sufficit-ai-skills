@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 254,
+  "catalogEntries": 253,
   "sources": [
     {
       "id": "android",
@@ -2042,17 +2042,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "747615cf76679926637b5d77f8dcceece597caef5529d6a9f96bab1697b117fe"
-    },
-    {
-      "id": "sufficit-ai-admin",
-      "name": "sufficit-ai-admin",
-      "sourceId": "sufficit-genius",
-      "author": "Sufficit",
-      "license": "MIT-0",
-      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-admin",
-      "path": "skills/sufficit/sufficit-ai-admin",
-      "contentSha256": "8ae29f747da8371116c683d8825ea567acfa5f27ab516b10ffa890d26dc29308"
+      "contentSha256": "7757c095df293c47c20de838698731aabec718c1dd0955cccd70459815b8c6e0"
     },
     {
       "id": "sufficit-campaigns",
@@ -2062,7 +2052,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-campaigns",
       "path": "skills/sufficit/sufficit-campaigns",
-      "contentSha256": "44b8e1b595f955432dff2de227cb666a85651bfbc09e3c28884e9f8d519599d0"
+      "contentSha256": "d1964df111d8bc8ab018edbf7c2ea927256635ff00e00e850006b2eb6f160d40"
     },
     {
       "id": "sufficit-chat-writing",
@@ -2082,7 +2072,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-company-cash-book",
       "path": "skills/sufficit/sufficit-company-cash-book",
-      "contentSha256": "7073d4031be677ceadcf31341fb069f0d01d227671fc11762c1c1040b0d21b4a"
+      "contentSha256": "28153451f1564fdc2e224b571855f7be11efb8b7168c2e4d75e294bcaf42f3d1"
     },
     {
       "id": "sufficit-document-ocr",
@@ -2122,7 +2112,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-fiscal-invoices",
       "path": "skills/sufficit/sufficit-fiscal-invoices",
-      "contentSha256": "7458562805701ef46820a5a84a7591d02f0a731deb92d07e1ecc2fffd5527c53"
+      "contentSha256": "8b22352b6c4c1f9a339a850b1cec13eab3cd9fd4a3bc85a60915498314c3b9f2"
     },
     {
       "id": "sufficit-frontend",
@@ -2152,7 +2142,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-hermes-agents",
       "path": "skills/sufficit/sufficit-hermes-agents",
-      "contentSha256": "d9f06d96a20543b8980ead94899412c1cbf9b4c9ad6430d0f1df1500ff1933cb"
+      "contentSha256": "ec546af9c4165e36055668c4d09b61eab6e1c8753e6b0080aa9ae59315bf9386"
     },
     {
       "id": "sufficit-notifications",
@@ -2162,7 +2152,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-notifications",
       "path": "skills/sufficit/sufficit-notifications",
-      "contentSha256": "eb4a0464fd8600038ff8606addf2ea7044d4f48ca381e55197cc3e8a98147b70"
+      "contentSha256": "5f9a0655dfe6327e619de1e2dc7f849fbc7c5803b59aa83d21ab526bec1d67a9"
     },
     {
       "id": "sufficit-prospect-qualify",
@@ -2192,7 +2182,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-support",
       "path": "skills/sufficit/sufficit-support",
-      "contentSha256": "93dc1a0d8de4cb16957f7790dc5c2800a846c345df12a9bfcfce518b5b767bd8"
+      "contentSha256": "2b76c096dbfdcb87abb59dd43e12a26c1f34e3df723600dd6b1a46e71ce6747b"
     },
     {
       "id": "sufficit-telephony-dialplan",
@@ -2212,7 +2202,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "41908397ebc6614a1154c2d5f847e1e3b00aff2b28abdd3a462536885cd8bd4a"
+      "contentSha256": "92d5618cda78ab1e829637f50b28b7c1640bb73f29d9b9c9f3cf4bdb8e02b2a4"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -2222,7 +2212,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-reports",
       "path": "skills/sufficit/sufficit-telephony-reports",
-      "contentSha256": "07058ffad0bac5b2c07380c1bffaf633a4bf1f9ce64afc78506e305ccdb02655"
+      "contentSha256": "477a8660925886aa0c6039dc6ca20ea1bfd500c49dcb1c476a488652eed7c3fb"
     },
     {
       "id": "sufficit-voice-agents",

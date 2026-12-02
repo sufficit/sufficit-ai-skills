@@ -2,7 +2,7 @@
 name: sufficit-telephony-extensions
 description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Also covers device auto-provisioning by MAC (provisioning server, TFTP/HTTP/HTTPS, Intelbras TIP 125i, Grandstream, Cisco, Linphone QR). Use when a request mentions ramais, provisioning de ramal, provisionamento de aparelho, MAC, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.10.11"
+  version: "0.10.12"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -157,7 +157,7 @@ missing telephony preparation. A registered customer can be prepared before cont
 ## Tools and discovery
 
 Inside Genius, discover each operation with `sufficit_api_search` and run it with
-`sufficit_api_call`; search in English when a Portuguese query finds nothing
+`fetch`; search in English when a Portuguese query finds nothing
 (`extension`, `telephony`, `endpoint`, `preference`). Outside Genius, follow the
 discovery workflow of the `sufficit-api` skill. A provisioned authenticated domain helper (such as Fleet's
 `dotnet /data/support/api-client/api-helper.dll endpoints METHOD /path [json-file]`)

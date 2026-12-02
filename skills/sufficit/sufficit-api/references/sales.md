@@ -161,7 +161,7 @@ Renewal flow:
 
 `"Service revision changed; reload before submitting."` requires reopening the service and checking whether the requested period already exists before writing again. If a fresh Session and correctly supplied headers still fail, stop and report the exact call and response; do not loop or waive the authority checks.
 
-Current `sufficit_api_call` accepts `headers`. Inspect the available tool schema before claiming that it cannot send them. If an older installed client lacks this argument, report that specific limitation and point the operator to the Renovar button on the Sufficit service page; do not claim that the customer needs migration or that renewal itself is disabled.
+`fetch` accepts `headers`; on this API only `Idempotency-Key` and the `X-Sufficit-Sales-*` family are sent. Inspect the available tool schema before claiming that it cannot send them. If an older installed client lacks this argument, report that specific limitation and point the operator to the Renovar button on the Sufficit service page; do not claim that the customer needs migration or that renewal itself is disabled.
 
 ### "customer_not_active" in ServiceCollections
 

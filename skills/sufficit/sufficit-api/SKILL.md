@@ -2,7 +2,7 @@
 name: sufficit-api
 description: "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.7"
+  version: "1.1.8"
 ---
 
 # Sufficit API
@@ -49,7 +49,7 @@ requests and do not replace API authorization or confer new product capabilities
 
 ## Tools and discovery
 
-Use `sufficit_api_search` to discover the operation in the live OpenAPI and then `sufficit_api_call` to run it. Search in English when a query in Portuguese does not find results. Never assume a method, path, or parameter from memory, even when a reference of this skill shows the known route.
+Use `sufficit_api_search` to discover the operation in the live OpenAPI and then `fetch` to run it, with `url` = `https://endpoints.sufficit.com.br` + path, plus `method`, `headers` and a JSON `body` (or `file_path` for uploads). Search in English when a query in Portuguese does not find results. Never assume a method, path, or parameter from memory, even when a reference of this skill shows the known route.
 
 The connected user credentials are attached outside the prompt. Do not request a token, API key or second login and do not place authentication on the body or URL. If the tools are not attached, discover/activate them through the host catalog before
 claiming they are unavailable. If discovery or a connection attempt fails, report the

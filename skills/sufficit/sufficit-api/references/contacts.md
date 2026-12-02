@@ -68,7 +68,7 @@ When full update by `POST /Contact` is required, preserve existing attributes th
 
 ## Record a social network handle
 
-Use `POST /Contact/Attribute?contactid=<GUID>` through `sufficit_api_call`, one attribute per network:
+Use `POST /Contact/Attribute?contactid=<GUID>` through `fetch`, one attribute per network:
 
 ```json
 {
@@ -89,7 +89,7 @@ Read the status together with the body:
 - `POST /Contact` answers `403` and `POST /Contact/Attribute` answers `401`, both with `you cannot update this contact`, when the user lacks permission on that contact. Report the refusal; reconnecting the account does not change it.
 - `authentication_required` from an `mcp__sufficit_api__*` tool, or a `401` without that message, does not prove a permission problem. The MCP session lives in one API node and is lost when the node restarts or traffic fails over, which also happens during deploys.
 
-After an MCP failure, call `mcp_refresh` once `nextRetryAt` has passed. An earlier call returns the previous error without reaching the server. Then read the attribute to learn whether the write took effect, and repeat it only if it did not. The attribute routes are not published as MCP tools, so `sufficit_api_call` still reaches them while MCP is disconnected.
+After an MCP failure, call `mcp_refresh` once `nextRetryAt` has passed. An earlier call returns the previous error without reaching the server. Then read the attribute to learn whether the write took effect, and repeat it only if it did not. The attribute routes are not published as MCP tools, so `fetch` still reaches them while MCP is disconnected.
 
 Do not report that the session lacks write permission, or ask the user to reconnect, until a call made after that recovery was refused. The notice that a sign-in predates the API scopes is unreliable on opaque tokens: treat it as a hint until a call confirms it.
 

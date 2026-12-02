@@ -2,7 +2,7 @@
 name: sufficit-fiscal-invoices
 description: "Issue and consult service invoices (NFS-e) for Sufficit customers through the Sufficit API, without opening the Asaas panel: list a customer's received payments split by invoice type, see which invoices are pending, processing, issued or failed (with the provider reason), issue an invoice bound to the received payment, cancel an issued invoice, check the taker registration (address and e-mail copied from the CRM) and reprocess invoices after fixing the CRM. Use for emitir nota fiscal, NFS-e de cliente, notas a emitir, consolidacao fiscal, consultar nota, cancelar nota, notas a decidir, nao emitir nota, nota falhou, nota nao importou. Internal managers only."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   author: "Sufficit"
 ---
 
@@ -19,7 +19,7 @@ Sufficit customers.
 ## Access
 
 Use the connected API tools: discover with `sufficit_api_search` (search in English:
-`fiscal receipts`, `fiscal issue`, `fiscal taker`) and call with `sufficit_api_call`. Base URL
+`fiscal receipts`, `fiscal issue`, `fiscal taker`) and call with `fetch`. Base URL
 `https://endpoints.sufficit.com.br`. Exact routes, bodies and answers are in the
 [API reference](references/api.md).
 

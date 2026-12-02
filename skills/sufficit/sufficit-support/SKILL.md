@@ -2,7 +2,7 @@
 name: sufficit-support
 description: "Two-way support channel between a Sufficit customer company and Sufficit: report problems (issues), ask for improvements or ask questions, and read and act on requests Sufficit sends to the company (for example updating a skill or testing a change). Use when something in a Sufficit API or skill fails after reading the state and retrying once, when a capability is missing, at the start of a session to check threads waiting for the company, or when the user asks to talk to, report to or ask Sufficit. Not for routine operations the API already does."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Sufficit support threads
@@ -15,7 +15,7 @@ and confirm", "test the new option"). Both sides are notified of every change. U
 
 - API: `https://endpoints.sufficit.com.br`, routes under `/Support/Threads`.
 - Credential: the one you already use for Sufficit. In Genius, the connected Sufficit API tools (search
-  `support threads`, call through `sufficit_api_call`; no token in the prompt). Outside Genius, send
+  `support threads`, call through `fetch`; no token in the prompt). Outside Genius, send
   `Authorization: Bearer <token>` with your personal Fleet token or a Sufficit API token of a user of your company.
 - `contextId` is your company id (the telephony/customer context Guid). You only see your company's threads.
 

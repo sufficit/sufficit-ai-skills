@@ -3043,26 +3043,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "747615cf76679926637b5d77f8dcceece597caef5529d6a9f96bab1697b117fe",
-      "version": "1.1.7"
-    },
-    {
-      "id": "sufficit-ai-admin",
-      "name": "sufficit-ai-admin",
-      "description": "Read and change Sufficit AI administration (ai.sufficit.com.br): Genius Auto routing (classifier instructions, destinations, simulation), Genius application presets by capability, presets, providers, onboarding and credit balances. Use when asked to inspect or adjust Genius Auto, the Genius application or AI presets. Requests go through the Genius fetch tool, which attaches the signed-in credential.",
-      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-admin",
-      "tags": [
-        "sufficit",
-        "ai",
-        "genius",
-        "admin",
-        "api"
-      ],
-      "author": "Sufficit",
-      "license": "MIT-0",
-      "sourceId": "sufficit-genius",
-      "contentSha256": "8ae29f747da8371116c683d8825ea567acfa5f27ab516b10ffa890d26dc29308",
-      "version": "1.0.0"
+      "contentSha256": "7757c095df293c47c20de838698731aabec718c1dd0955cccd70459815b8c6e0",
+      "version": "1.1.8"
     },
     {
       "id": "sufficit-campaigns",
@@ -3078,8 +3060,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "11a59a1df099a4d9c343687ad18f19fe21315de3fe5439355ee453bf5eccbb1f",
-      "version": "1.1.0"
+      "contentSha256": "d1964df111d8bc8ab018edbf7c2ea927256635ff00e00e850006b2eb6f160d40",
+      "version": "1.1.1"
     },
     {
       "id": "sufficit-chat-writing",
@@ -3114,8 +3096,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "7073d4031be677ceadcf31341fb069f0d01d227671fc11762c1c1040b0d21b4a",
-      "version": "1.2.0"
+      "contentSha256": "28153451f1564fdc2e224b571855f7be11efb8b7168c2e4d75e294bcaf42f3d1",
+      "version": "1.2.1"
     },
     {
       "id": "sufficit-document-ocr",
@@ -3184,8 +3166,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "7458562805701ef46820a5a84a7591d02f0a731deb92d07e1ecc2fffd5527c53",
-      "version": "1.2.0"
+      "contentSha256": "8b22352b6c4c1f9a339a850b1cec13eab3cd9fd4a3bc85a60915498314c3b9f2",
+      "version": "1.2.1"
     },
     {
       "id": "sufficit-frontend",
@@ -3242,8 +3224,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "64a32fcd94fc779b4f8dd187a985499ea75a609697f197d96258d8a2a9b1185b",
-      "version": "0.2.0"
+      "contentSha256": "ec546af9c4165e36055668c4d09b61eab6e1c8753e6b0080aa9ae59315bf9386",
+      "version": "0.2.1"
     },
     {
       "id": "sufficit-notifications",
@@ -3260,8 +3242,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "f30a28636e207500637f654a14da6445c7659088226da93f0f16f06663ecf7e3",
-      "version": "1.1.0"
+      "contentSha256": "5f9a0655dfe6327e619de1e2dc7f849fbc7c5803b59aa83d21ab526bec1d67a9",
+      "version": "1.1.1"
     },
     {
       "id": "sufficit-prospect-qualify",
@@ -3314,8 +3296,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "0f0f6a7ccb0d479db91249f74406dc19057bb6c2829eb6182e02941f7e083655",
-      "version": "1.0.0"
+      "contentSha256": "2b76c096dbfdcb87abb59dd43e12a26c1f34e3df723600dd6b1a46e71ce6747b",
+      "version": "1.0.1"
     },
     {
       "id": "sufficit-telephony-dialplan",
@@ -3356,8 +3338,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "41908397ebc6614a1154c2d5f847e1e3b00aff2b28abdd3a462536885cd8bd4a",
-      "version": "0.10.11"
+      "contentSha256": "92d5618cda78ab1e829637f50b28b7c1640bb73f29d9b9c9f3cf4bdb8e02b2a4",
+      "version": "0.10.12"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -3374,8 +3356,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "d0f6d41bd168b9fac9eee96bb7ed0b7e57b9b595be18c9c5d222d523483e91bb",
-      "version": "1.4.0"
+      "contentSha256": "477a8660925886aa0c6039dc6ca20ea1bfd500c49dcb1c476a488652eed7c3fb",
+      "version": "1.4.1"
     },
     {
       "id": "sufficit-voice-agents",

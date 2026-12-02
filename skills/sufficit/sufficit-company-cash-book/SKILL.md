@@ -2,13 +2,13 @@
 name: sufficit-company-cash-book
 description: "Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses included, by account (Efí, Nubank, Nubank card, Asaas), category and month; recurring bills and their due dates; bank statement import (OFX, Nubank CSV) and the monthly result. Use when asked how much came in or went out, to record or classify an expense, to import a statement, to check which bills are paid or overdue, or to compare receipts with expenses. Use for caixa da empresa, gastos, despesas, saídas, DRE, contas a pagar do mês, vencimentos, extrato do banco, fatura do cartão."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Sufficit company cash book
 
 The cash book is API only (no screen). Use `sufficit_api_search` to confirm each operation in the live OpenAPI, then
-`sufficit_api_call` to run it. Routes are under `Finance/CashBook`. The connected user's credentials are attached
+`fetch` to run it. Routes are under `Finance/CashBook`. The connected user's credentials are attached
 outside the prompt; the API requires an internal manager or administrator.
 
 It replaces the finance spreadsheets: one place for **all** company money, including what the company pays for the
