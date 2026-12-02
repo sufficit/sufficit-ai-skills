@@ -2062,7 +2062,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-chat-writing",
       "path": "skills/sufficit/sufficit-chat-writing",
-      "contentSha256": "3e6433848191f09465382abaff588a9b1e121c9e35147fdbd02033ead2a5b3ef"
+      "contentSha256": "61e3af39197fb63c5b6067cd7f3e01d6442d0b6bbb49ef8436c3d204747f9647"
     },
     {
       "id": "sufficit-company-cash-book",
