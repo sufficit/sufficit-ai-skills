@@ -3339,7 +3339,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "92d5618cda78ab1e829637f50b28b7c1640bb73f29d9b9c9f3cf4bdb8e02b2a4",
-      "version": "0.10.12"
+      "version": "0.10.13"
     },
     {
       "id": "sufficit-telephony-reports",

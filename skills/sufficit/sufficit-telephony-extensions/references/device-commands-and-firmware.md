@@ -24,7 +24,28 @@ For API reads, the scoped device list returns the configuration fields `lastRequ
 
 1. Confirm the customer, linked extension, exact MAC and current SIP contact. Read `GET /api/management/v1/devices/commands?mac=<MAC>` on the provisioning API. A 200 with the command list validates read access. For read-only validation, stop here.
 2. For an authorized action, check active calls before an operation that can interrupt service. POST to the same route using the catalog's **name**, e.g. `{"command":"check-sync","reason":"Apply updated device configuration"}`. Grandstream offers `check-sync` to fetch configuration and `reboot` to restart. Cisco SEP offers vendor-specific restart/reboot commands and requires a current PJSIP registration with its REGISTER Call-ID.
-3. A response with `sent=true` records dispatch by the PBX. Follow the subsequent configuration request and SIP registration. After a timeout or an ambiguous response, check timestamps and device state before another command. When the desired version already appears on a live contact, the update is complete.
+3. A response with `sent=true` records acceptance by the PBX manager. Follow the subsequent configuration request and SIP registration. After a timeout or an ambiguous response, check timestamps and device state before another command. When the desired version already appears on a live contact, the update is complete.
+
+### Diagnose a PJSIP check-sync request
+
+For an authorized service caller with the extension GUID, use
+`POST /telephony/endpoint/Provisioning/CheckSync?id=<GUID>` on EndPoints.
+Inspect `technology`, `node`, `sent` and `message`. With a live PJSIP contact
+the service targets the canonical endpoint (GUID without hyphens) on the
+registration node using AMI `PJSIPNotify` with `Variable: Event=check-sync`.
+This path works independently of named CLI templates. A PJSIP endpoint can
+have multiple registered contacts, so check the targets before dispatch.
+
+For the Asterisk CLI, `Unable to find notify type 'sufficit-check-sync'`
+means template lookup failed before contact lookup. Check the effective
+`pjsip_notify.conf` and its includes on that node. A definition in
+`sip_notify_custom.conf` is visible to PJSIP only if included. The versioned
+PBX configuration defines `[sufficit-check-sync]` with `Event=>check-sync`.
+After an authorized template change, reload only `res_pjsip_notify.so`.
+Validate name resolution with a confirmed nonexistent endpoint. A missing
+endpoint error after template lookup confirms recognition without contacting a
+phone. `NonQual` indicates no qualification measurement and does not explain
+a missing template.
 
 ## GXP16xx firmware over HTTPS
 
