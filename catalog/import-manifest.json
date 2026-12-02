@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 253,
+  "catalogEntries": 254,
   "sources": [
     {
       "id": "android",
@@ -2043,6 +2043,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
       "contentSha256": "747615cf76679926637b5d77f8dcceece597caef5529d6a9f96bab1697b117fe"
+    },
+    {
+      "id": "sufficit-ai-admin",
+      "name": "sufficit-ai-admin",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-admin",
+      "path": "skills/sufficit/sufficit-ai-admin",
+      "contentSha256": "8ae29f747da8371116c683d8825ea567acfa5f27ab516b10ffa890d26dc29308"
     },
     {
       "id": "sufficit-campaigns",

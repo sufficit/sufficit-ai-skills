@@ -3047,6 +3047,24 @@
       "version": "1.1.7"
     },
     {
+      "id": "sufficit-ai-admin",
+      "name": "sufficit-ai-admin",
+      "description": "Read and change Sufficit AI administration (ai.sufficit.com.br): Genius Auto routing (classifier instructions, destinations, simulation), Genius application presets by capability, presets, providers, onboarding and credit balances. Use when asked to inspect or adjust Genius Auto, the Genius application or AI presets. Requests go through the Genius fetch tool, which attaches the signed-in credential.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-admin",
+      "tags": [
+        "sufficit",
+        "ai",
+        "genius",
+        "admin",
+        "api"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "8ae29f747da8371116c683d8825ea567acfa5f27ab516b10ffa890d26dc29308",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-campaigns",
       "name": "sufficit-campaigns",
       "description": "Create, inspect and run Sufficit outreach campaigns through the corporate API: objective, script, targets, contact window, attempts, results and CRM review. Use when asked to prepare a campaign, import targets, check progress or read what a campaign collected. Activating a voice campaign places real phone calls.",
