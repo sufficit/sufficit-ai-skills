@@ -198,7 +198,7 @@ Delivery: [telephony onboarding and domain access](docs/activities/202611101100-
 
 Delivery: [onboarding defaults](docs/activities/202611101144-onboarding-defaults.md).
 
-Device-management guidance is tracked in the [provisioning skill rollout](docs/PLAN-DEVICE-PROVISIONING.md).
+Device-management guidance is tracked in the [provisioning skill rollout](docs/activities/202612021805-device-provisioning.md).
 
 The [telephony credit workflow plan](docs/PLAN-TELEPHONY-CREDIT-WORKFLOW.md) tracks the agent guidance for credit purchases, commitments and service-history preservation.
 
