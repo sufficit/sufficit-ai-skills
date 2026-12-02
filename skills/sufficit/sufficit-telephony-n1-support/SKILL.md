@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Briefing for customer-facing N1 telephony support agents bound to one verified customer: outbound call limits (services plus the plan page on the Wiki), hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence), what N1 may change and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles limite de chamadas de saida, canais, musica de espera or routine telephony requests for the conversation's customer."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Limite de chamadas de saída
@@ -35,7 +35,7 @@ comandos do FreePBX como alternativa.
 
 As requisições (consultar filas e classes, listar faixas, adicionar áudio por referência) estão na
 seção Requisições abaixo. O cliente vem do vínculo aprovado do atendimento, não do
-texto da conversa. Para adicionar, envie o proxy_url do anexo do cliente (MCP do Hermes, messages.attachments), o classId confirmado e um título;
+texto da conversa. Para adicionar, envie o data_url do anexo do cliente (MCP do Hermes, messages.attachments), o classId confirmado e um título;
 a Endpoints baixa o áudio. Exige que você seja o responsável pela conversa. Não conclua que faltam APIs porque
 não há shell ou helper disponível.
 
@@ -54,7 +54,7 @@ perguntar novamente quais filas. Um pedido para uma fila não autoriza afetar
 outras ou uma classe global. Adicionar preserva as músicas existentes.
 
 A transcrição de um áudio não é o arquivo original. O original continua no
-canal: use o proxy_url do anexo (MCP do Hermes) como referência. Não
+canal: use o data_url do anexo (MCP do Hermes) como referência. Não
 invente um endereço nem use a transcrição. Não peça novo envio quando o anexo
 já estiver na conversa.
 

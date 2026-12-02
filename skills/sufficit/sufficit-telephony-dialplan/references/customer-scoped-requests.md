@@ -44,10 +44,10 @@ conflict on a DID answers 409: re-read the snapshot. Never retry a write blindly
 
 ## Hold music from a chat attachment
 
-The customer's audio stays where it arrived. Take the attachment's `proxy_url` from the Hermes MCP request
+The customer's audio stays where it arrived. Take the attachment's `data_url` from the Hermes MCP request
 `messages.attachments` (see the `hermes-api` skill, `references/mcp-conversation-requests.md`) and send it as `url`.
-Do not send `data_url`: it redirects to the storage provider on another host and is refused. Endpoints downloads it itself from the
-allowed Hermes host, keeps redirects on that host, accepts only audio up to 16 MB and requires the write grant on
+Endpoints downloads it itself: the address must be on an allowed Hermes host, redirects may only reach that host or
+its storage provider, and it accepts only audio up to 16 MB and requires the write grant on
 the class owner. `title` becomes the stored track name; adding preserves existing tracks. Then list the class tracks
 and keep acceptance, listing, PBX synchronization and playback as separate evidence (see
 [hold-music-attachments](hold-music-attachments.md)).

@@ -18,9 +18,9 @@ the schema with `describe`, then run with `invoke` (`{"name": "...", "arguments"
 
 ## Attachments
 
-`messages.attachments` returns `file_type`, `content_type`, `file_size`, `data_url`, `proxy_url` and `external_url`.
-Give other services `proxy_url`: Hermes serves the signed file itself on its own host. `data_url` may redirect to the
-storage provider on another host, which services that allow-list Hermes refuse. A transcription is not the file.
+`messages.attachments` returns `file_type`, `content_type`, `file_size`, `data_url` and `external_url`.
+Give other services `data_url`, the signed file URL; it may redirect to the storage provider, and following that
+redirect is the consumer's job. A transcription is not the file.
 
 ## Evidence
 
