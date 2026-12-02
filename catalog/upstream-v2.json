@@ -3246,6 +3246,24 @@
       "version": "1.1.1"
     },
     {
+      "id": "sufficit-provisioning",
+      "description": "Manage Sufficit phone provisioning by MAC, including device discovery, configuration delivery, remote commands and firmware evidence. Use for provisionamento de aparelhos, Intelbras, Grandstream, Cisco SEP and Linphone onboarding.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-provisioning",
+      "tags": [
+        "sufficit",
+        "telephony",
+        "provisioning",
+        "devices",
+        "firmware"
+      ],
+      "name": "sufficit-provisioning",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "211cb8adbac99e972048cad1c444af45b867ad26b1ef6f5baeaa90559d4fb142",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-prospect-qualify",
       "name": "sufficit-prospect-qualify",
       "description": "Find and qualify B2B prospects for Sufficit products (WhatsApp calls answered on Sufficit VoIP, Hermes omnichannel, after-hours AI) from public evidence only, score them 0-100 and draft a first message for approval. Use when asked to find leads, qualify providers (ISPs) or prepare a prospecting round. Research only: it never sends, follows, likes or comments.",
@@ -3338,8 +3356,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "92d5618cda78ab1e829637f50b28b7c1640bb73f29d9b9c9f3cf4bdb8e02b2a4",
-      "version": "0.10.13"
+      "contentSha256": "809433aa7c2e42cb54ed699d332ece33d3d4c18868a3e95b616c2366096ad8fe",
+      "version": "0.10.14"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -3971,5 +3989,5 @@
       "version": "1.1.0"
     }
   ],
-  "catalogEntries": 253
+  "catalogEntries": 254
 }

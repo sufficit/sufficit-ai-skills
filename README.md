@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 253 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 254 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -197,6 +197,8 @@ Delivery: [N2 call route evidence and executor validation](docs/activities/20261
 Delivery: [telephony onboarding and domain access](docs/activities/202611101100-telephony-onboarding-access.md).
 
 Delivery: [onboarding defaults](docs/activities/202611101144-onboarding-defaults.md).
+
+Device-management guidance is tracked in the [provisioning skill rollout](docs/PLAN-DEVICE-PROVISIONING.md).
 
 The [telephony credit workflow plan](docs/PLAN-TELEPHONY-CREDIT-WORKFLOW.md) tracks the agent guidance for credit purchases, commitments and service-history preservation.
 

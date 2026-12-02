@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 253,
+  "catalogEntries": 254,
   "sources": [
     {
       "id": "android",
@@ -2155,6 +2155,16 @@
       "contentSha256": "5f9a0655dfe6327e619de1e2dc7f849fbc7c5803b59aa83d21ab526bec1d67a9"
     },
     {
+      "id": "sufficit-provisioning",
+      "name": "sufficit-provisioning",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-provisioning",
+      "path": "skills/sufficit/sufficit-provisioning",
+      "contentSha256": "211cb8adbac99e972048cad1c444af45b867ad26b1ef6f5baeaa90559d4fb142"
+    },
+    {
       "id": "sufficit-prospect-qualify",
       "name": "sufficit-prospect-qualify",
       "sourceId": "sufficit-genius",
@@ -2202,7 +2212,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "de5dcef931d6ae4ea356d01114c654f6f7e0f7ea59ac8c49a9a9134e4ae3bb81"
+      "contentSha256": "809433aa7c2e42cb54ed699d332ece33d3d4c18868a3e95b616c2366096ad8fe"
     },
     {
       "id": "sufficit-telephony-reports",
