@@ -1832,7 +1832,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/hermes/api",
       "path": "skills/hermes/api",
-      "contentSha256": "227e6c07f442de1851b76a2afce57de41b5e163c435d9c698fe469cfda16e958"
+      "contentSha256": "be208cda202949498972911d2f36940592bd19eb0ed2debcc730048520ddcb43"
     },
     {
       "id": "hermes-triage",
@@ -2332,7 +2332,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/videos/call-recording-analysis",
       "path": "skills/videos/call-recording-analysis",
-      "contentSha256": "934f5e0bcc16f31af0bc038c7d414fb16004556b8abbf8ecc2203e0104629de8"
+      "contentSha256": "e4d835b6e3749b2cd6cc310995597b08dd4eb65cc6707c7d590d89bf46fe411b"
     },
     {
       "id": "sufficit-telephony-n1-support",

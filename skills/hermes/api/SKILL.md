@@ -2,7 +2,7 @@
 name: hermes-api
 description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Hermes API
@@ -23,8 +23,9 @@ To open an exact UUID link from Genius, use `hermes_conversation_resolve_link`.
 
 ## Messages in a Fleet reply mission
 
-Read the conversation and identify its channel and authorized recipient. Use
-`receive_file` to retrieve an incoming original when its contents matter. For
+Read the conversation and identify its channel and authorized recipient. When
+the contents of an incoming original matter, download the attachment's `data_url`
+from the Hermes MCP (`references/mcp-conversation-requests.md`). For
 an outgoing document, image, audio or video, stage the file under
 `outbox/{missionId}/{filename}` in the assigned media workspace. Return
 `{"reply":"caption","replyFile":"filename"}`. The file limit is 16 MiB.
