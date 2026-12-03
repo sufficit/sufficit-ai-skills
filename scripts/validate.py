@@ -18,7 +18,10 @@ FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", re.MULTILINE | re.DOT
 def digest(directory: Path) -> str:
     value = hashlib.sha256()
     for path in sorted(item for item in directory.rglob("*") if item.is_file()):
-        relative = path.relative_to(directory).as_posix().encode()
+        package_path = path.relative_to(directory)
+        if "__pycache__" in package_path.parts:
+            continue
+        relative = package_path.as_posix().encode()
         value.update(len(relative).to_bytes(4, "big"))
         value.update(relative)
         content = path.read_bytes()

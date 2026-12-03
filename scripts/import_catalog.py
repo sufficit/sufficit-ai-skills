@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -12,6 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+from validate import digest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,18 +89,6 @@ def destination_path(item: dict, source: dict) -> Path:
     else:
         destination = ROOT / "skills" / "sufficit" / item["id"]
     return destination.resolve()
-
-
-def digest(directory: Path) -> str:
-    value = hashlib.sha256()
-    for path in sorted(item for item in directory.rglob("*") if item.is_file()):
-        relative = path.relative_to(directory).as_posix().encode()
-        value.update(len(relative).to_bytes(4, "big"))
-        value.update(relative)
-        content = path.read_bytes()
-        value.update(len(content).to_bytes(8, "big"))
-        value.update(content)
-    return value.hexdigest()
 
 
 def add_case_compatibility_files(directory: Path) -> None:
