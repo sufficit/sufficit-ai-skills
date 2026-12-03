@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 254,
+  "catalogEntries": 255,
   "sources": [
     {
       "id": "android",
@@ -2613,6 +2613,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/game-development",
       "path": "skills/sufficit/game-development",
       "contentSha256": "aa37cf4beaa011a496f1462d931c3ffcdc19fa1d08479f2040258c5d491cb0a4"
+    },
+    {
+      "id": "sufficit-executor-capacity",
+      "name": "sufficit-executor-capacity",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "contentSha256": "2edf33be629f4000d39a44ef78b6de42bd1be7d23302893074c9ab052561f567",
+      "path": "skills/sufficit/sufficit-executor-capacity",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-executor-capacity"
     }
   ]
 }

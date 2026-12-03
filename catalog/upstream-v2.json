@@ -3987,6 +3987,25 @@
       "sourceId": "sufficit-genius",
       "contentSha256": "aa37cf4beaa011a496f1462d931c3ffcdc19fa1d08479f2040258c5d491cb0a4",
       "version": "1.1.0"
+    },
+    {
+      "id": "sufficit-executor-capacity",
+      "name": "sufficit-executor-capacity",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "contentSha256": "2edf33be629f4000d39a44ef78b6de42bd1be7d23302893074c9ab052561f567",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-executor-capacity",
+      "description": "Inspect and change Sufficit Run cloud environment limits and CPU/RAM profiles for personal Genius executors and Run-backed Fleet agents. Use for executor_limit_reached, cloud quota increases, and executor resizing through the Run or Fleet API.",
+      "tags": [
+        "sufficit",
+        "genius",
+        "run",
+        "fleet",
+        "executors",
+        "capacity"
+      ],
+      "version": "1.0.0"
     }
   ],
   "catalogEntries": 254

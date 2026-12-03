@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 254 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 255 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -18,7 +18,7 @@ conteúdo importado.
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
 | Game development | 26 | `gamedev-skills/awesome-gamedev-agent-skills`, Apache-2.0 |
-| Sufficit | 27 | Sufficit, MIT-0 |
+| Sufficit | 28 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |
@@ -49,6 +49,10 @@ e a correspondência verificável em
 [`catalog/import-manifest.json`](catalog/import-manifest.json).
 O [índice de skills](catalog/SKILLS.md) lista cada pacote com link para o
 seu `SKILL.md`.
+
+A [skill de capacidade de executores](skills/sufficit/sufficit-executor-capacity/SKILL.md)
+orienta o ajuste da cota pessoal no Run e de CPU e memória no Run e no Fleet.
+[Plano de entrega](docs/PLAN-EXECUTOR-CAPACITY-SKILL.md).
 
 O catálogo distribuído pelo Genius fixa cada pacote em um commit completo.
 Alterações em `main` não substituem silenciosamente uma versão já revisada ou
