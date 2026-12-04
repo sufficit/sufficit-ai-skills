@@ -139,6 +139,8 @@ Delivery: [ISP support manual and artifact cleanup](docs/activities/202611031032
 
 Delivery: [legacy renewal guidance](docs/activities/20261103-legacy-renewal-guidance.md).
 
+The [AI labeling skill](skills/sufficit/sufficit-ai-labeling/SKILL.md) labels the Sufficit AI labeling queue (`/api/labeling/items`) against the public [labeling guide](https://wiki.sufficit.com.br/Sufficit/AI/rotulagem-de-aprendizado.html), so people and agents train Sufficit's own models together; unlabelled items expire in 24 hours.
+
 The [campaigns skill](skills/sufficit/sufficit-campaigns/SKILL.md) operates outreach campaigns through the corporate API, which has no management screen. Activating a voice campaign places real calls, so it requires an explicit request and confirmation.
 
 The [company cash book skill](skills/sufficit/sufficit-company-cash-book/SKILL.md) keeps every receipt and expense of the company money (partners' personal expenses included), recurring bills and bank statement imports through the corporate API, which has no screen yet.

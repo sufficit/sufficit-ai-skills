@@ -3020,6 +3020,22 @@
       "version": "1.2.0"
     },
     {
+      "id": "sufficit-ai-labeling",
+      "name": "sufficit-ai-labeling",
+      "description": "Label the Sufficit AI labeling queue (/api/labeling/items): read pending model decisions, judge each one against the public labeling guide and record the label, so Sufficit's own models (Laya memory triage first) learn from people and agents. Use when asked to label, review or clear the labeling queue, or on a recurring labeling schedule. Items hold real user messages.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling",
+      "tags": [
+        "ai",
+        "labeling",
+        "training",
+        "laya"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "8a08990afa805c994607eaef8101c9bd0291b1569cc00b66fea979e934b28223"
+    },
+    {
       "id": "sufficit-api",
       "name": "sufficit-api",
       "description": "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI.",
@@ -4008,5 +4024,5 @@
       "version": "1.0.0"
     }
   ],
-  "catalogEntries": 254
+  "catalogEntries": 255
 }

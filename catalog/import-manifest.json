@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 255,
+  "catalogEntries": 256,
   "sources": [
     {
       "id": "android",
@@ -2033,6 +2033,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/software-development",
       "path": "skills/sufficit/software-development",
       "contentSha256": "0b50effee062bf31ec687bc2ed91a8da2a720bcf24529e9a99c9d09adc4d9dd8"
+    },
+    {
+      "id": "sufficit-ai-labeling",
+      "name": "sufficit-ai-labeling",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling",
+      "path": "skills/sufficit/sufficit-ai-labeling",
+      "contentSha256": "8a08990afa805c994607eaef8101c9bd0291b1569cc00b66fea979e934b28223"
     },
     {
       "id": "sufficit-api",
