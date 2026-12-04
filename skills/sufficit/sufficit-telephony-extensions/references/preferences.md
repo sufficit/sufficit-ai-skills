@@ -17,6 +17,29 @@ product guides; the deployed API is the authority on field names and values.
   cannot identify carrier voicemail.
 - Ring-only, unanswered calls have no conversation to record.
 
+## Device monitoring (qualify)
+
+- One simplified switch: `qualify` (true/false) on PUT `/Telephony/EndPoint/Update`.
+  Do not send raw SIP parameters; the API translates the switch for each stack.
+- On: chan_sip keeps its legacy qualify and the PJSIP AOR of the extension gets
+  `qualify_frequency=30` (stored as the extension property
+  `pjsip.qualify_frequency`). The PBX sends OPTIONS to each registered contact;
+  one that stops answering becomes Unavailable and calls/queues skip it instead
+  of ringing a dead connection (typical case: a customer PBX on TCP that froze
+  but kept the socket open, calls ending in 0 s).
+- Off (`qualify=false`) removes the PJSIP property; without it the AOR keeps
+  qualify off, which is the default for extensions never switched on.
+- Sending `qualify=true` on an extension whose legacy record already had
+  qualify still applies the PJSIP side (older extensions need this once).
+  The audit lists the field `pjsip_qualify` when the PJSIP side changed.
+- Verify: re-read the property with GET `/Telephony/EndPoint/Properties?contextid=..&endpointid=..&prefix=pjsip.`
+  (managers) and, on the PBX, `pjsip show aor <endpoint-guid>` shows
+  `qualify_frequency : 30` and the contact status `Avail`/`Unavail` instead of
+  `NonQual`. The PBX picks the change up within one realtime refresh (about 15 s).
+- A device that does not answer OPTIONS (some PBXs/ATAs block them) will show
+  Unavailable and stop receiving calls: if that happens right after turning it
+  on, turn it off and report the device limitation.
+
 ## Changing a preference
 
 1. Read the extension and its current preference values first; report them as

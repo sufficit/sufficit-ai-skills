@@ -66,6 +66,9 @@ was absent at that time. Do not date a repair or attribute it to a person withou
 an actual change/audit record. SuccessfulAuth alone does not prove REGISTER
 completion; correlate the correct account, time and current contact evidence.
 Qualify state, registration/contact state and working calls remain distinct.
+`NonQual` on a PJSIP extension contact means device monitoring is off for that
+extension, not a fault; turn it on through the `qualify` switch when dead
+contacts must be detected (see [preferences](preferences.md#device-monitoring-qualify)).
 
 ## Device identity sent as the domain
 
