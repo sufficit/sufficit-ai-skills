@@ -2042,7 +2042,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling",
       "path": "skills/sufficit/sufficit-ai-labeling",
-      "contentSha256": "8a08990afa805c994607eaef8101c9bd0291b1569cc00b66fea979e934b28223"
+      "contentSha256": "691fc025912e99c4f618628e2da0449f0b2a7e1ca2f4c7a0f5a92476160894d2"
     },
     {
       "id": "sufficit-api",

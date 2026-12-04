@@ -3022,7 +3022,7 @@
     {
       "id": "sufficit-ai-labeling",
       "name": "sufficit-ai-labeling",
-      "description": "Label the Sufficit AI labeling queue (/api/labeling/items): read pending model decisions, judge each one against the public labeling guide and record the label, so Sufficit's own models (Laya memory triage first) learn from people and agents. Use when asked to label, review or clear the labeling queue, or on a recurring labeling schedule. Items hold real user messages.",
+      "description": "Label the Sufficit AI labeling queue (/api/labeling/items): read pending model decisions, judge each one with the criteria in this skill and record the label, so Sufficit's own models (Laya memory triage first) learn from people and agents. Use when asked to label, review or clear the labeling queue, or on a recurring labeling schedule. Items hold real user messages.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling",
       "tags": [
         "ai",
@@ -3033,7 +3033,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "8a08990afa805c994607eaef8101c9bd0291b1569cc00b66fea979e934b28223"
+      "contentSha256": "691fc025912e99c4f618628e2da0449f0b2a7e1ca2f4c7a0f5a92476160894d2"
     },
     {
       "id": "sufficit-api",
