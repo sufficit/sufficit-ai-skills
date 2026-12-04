@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "2e528ce1-f23b-4f96-a689-ea7d0f1003eb",
+  "name": "Workspace Ponte Rio 2E528C",
+  "description": null,
+  "createdAt": "2026-12-04T20:20:12.355281+00:00",
+  "updatedAt": "2026-12-04T20:20:12.355281+00:00",
+  "archived": false,
+  "limits": {
+    "maxFileBytes": 52428800,
+    "maxTotalBytes": 2147483648,
+    "maxFiles": 5000
+  }
+}
