@@ -129,7 +129,7 @@ the same customer authorization as creation:
   one only when missing; use it before onboarding creations.
 - PUT `/Telephony/EndPoint/Update` changes description, qualify, codecs and,
   for internal managers, the outbound caller id; only the fields sent change.
-  `qualify` is the simplified device-monitoring switch for both stacks (see
+  `qualify` is optional device monitoring in seconds for both stacks (0 off, 10-300 on) (see
   [preferences](preferences.md#device-monitoring-qualify)).
 - POST `/Telephony/EndPoint/Password` with `{contextId, endPointId, password}`
   sets one extension's password (omit `password` to generate). Devices already
