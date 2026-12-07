@@ -66,7 +66,7 @@ Binding body (`PUT agents/{id}/voice`):
   answers 403.
 - `extension`: 3–10 digits, free in your PBX (use `voice/setup`). `allowedExtensions`: up to 100, the extensions
   allowed to call the agent.
-- `enabled: true` is refused (409) until the training of that same ElevenLabs agent is published and the virtual
+- `enabled: true` is refused (409) until the training of that same provider agent is published and the virtual
   extension exists. The message says which part is missing.
 - Changing the binding while a call is running answers 409; retry after the call.
 - `voice/calls` `number`: an internal extension (`6xxx`) or 10–15 digits with area code. A previous `uncertain` call in

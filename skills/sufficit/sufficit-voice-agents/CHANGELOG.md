@@ -2,6 +2,15 @@
 
 Newest first. **required** marks updates to apply before the next voice operation.
 
+## 1.7.4 — 2026-12-07
+
+- Provider-neutral wording: the voice provider is not named in this skill. It may change, and customers must not
+  depend on it. Do not name it to customers; say "provedor de voz com IA".
+- Customer guides moved to the public wiki: call history, recordings (available about 5 minutes after the call,
+  kept one year), transcription, tags, listen and whisper
+  (https://wiki.sufficit.com.br/Sufficit/Telephony/historico-e-painel-de-chamadas.html) and voice agents
+  (https://wiki.sufficit.com.br/Sufficit/Fleet/#agentes-de-voz).
+
 ## 1.7.3 — 2026-11-14
 
 - HTTP tools: IXC tool pack link follows the `ixc-api` move to `skills/ixc/api`.
@@ -32,7 +41,7 @@ Newest first. **required** marks updates to apply before the next voice operatio
 
 - New `references/prompting.md`: how to write persona and instructions for the phone (structure, each rule once,
   goal first, trust on calls, tools that match the prompt, provider standards, skeleton). Never edit the prompt in
-  the ElevenLabs dashboard; fix it in Fleet and publish.
+  the voice provider dashboard; fix it in Fleet and publish.
 
 ## 1.3.1 — 2026-11-13
 
