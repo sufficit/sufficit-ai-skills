@@ -8,7 +8,7 @@ and published as a pinned version. Fleet adds two sections itself: `# Voz` (phon
 
 - Change the agent only through the API: `PUT agents/{id}/persona`, `PUT agents/{id}/instructions`, then
   `POST agents/{id}/voice/publish`.
-- Never edit the prompt in the ElevenLabs dashboard or accept its prompt assistant's rewrite: the next publication
+- Never edit the prompt in the voice provider dashboard or accept its prompt assistant's rewrite: the next publication
   overwrites it. If the provider's assistant points out a problem, fix the persona or instructions instead.
 
 ## Structure

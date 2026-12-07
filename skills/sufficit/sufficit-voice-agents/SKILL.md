@@ -1,20 +1,20 @@
 ---
 name: sufficit-voice-agents
-description: "Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, ElevenLabs voice agent, SIP number, virtual extension, training publication, test calls, training proposals and HTTP tools that call your own systems (for example an ERP such as IXC). Use when asked to set up, change, publish, test or diagnose a voice agent of a Sufficit telephony customer. Includes how to check for and apply updates of this skill."
+description: "Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, AI voice provider agent, SIP number, virtual extension, training publication, test calls, training proposals and HTTP tools that call your own systems (for example an ERP such as IXC). Use when asked to set up, change, publish, test or diagnose a voice agent of a Sufficit telephony customer. Includes how to check for and apply updates of this skill."
 metadata:
-  version: "1.7.3"
+  version: "1.7.4"
 ---
 
 # Sufficit voice agents
 
-A voice agent is one Fleet agent that also talks on the phone. The conversation runs at ElevenLabs inside the
-Sufficit account, the audio goes straight from the Sufficit PBX to ElevenLabs over SIP, and the agent appears in your
+A voice agent is one Fleet agent that also talks on the phone. The conversation runs at the AI voice provider inside the
+Sufficit account (the provider may change; never name it to the customer), the audio goes straight from the Sufficit PBX to the provider over SIP, and the agent appears in your
 PBX as a virtual extension. You manage everything through APIs; there is no screen for it and nobody needs to be
 contacted for routine work. Each API owns its part:
 
 | API | Owns |
 |---|---|
-| Fleet `https://fleet.sufficit.com.br/api/fleet/v1` | agent, persona, voice binding, ElevenLabs agent and SIP number, training, test calls, proposals |
+| Fleet `https://fleet.sufficit.com.br/api/fleet/v1` | agent, persona, voice binding, provider agent and SIP number, training, test calls, proposals |
 | Telephony `https://endpoints.sufficit.com.br` | extensions, queues, DIDs, campaigns (Fleet calls it for you when creating the virtual extension) |
 | Identity `https://identity.sufficit.com.br` | users, tokens and permissions |
 
@@ -57,12 +57,12 @@ All paths are relative to `https://fleet.sufficit.com.br/api/fleet/v1`. Ids are 
    existing agent when the user names one.
 2. **Persona and instructions.** Follow [writing the training](references/prompting.md): say each rule once,
    start with the goal, no tool or closing rules in the persona (Fleet adds the phone and critical-rule sections),
-   never edit the prompt in the ElevenLabs dashboard. Use `PUT agents/{id}/persona` (who the agent is, tone, what it may and may not say) and
+   never edit the prompt in the voice provider dashboard. Use `PUT agents/{id}/persona` (who the agent is, tone, what it may and may not say) and
    `PUT agents/{id}/instructions`. Read first and send the current `expectedRevision` (`"initial"` on the first
    persona save). This is the training source.
-3. **ElevenLabs agent and SIP number.** `POST agents/{id}/voice/provider` with optional `firstMessage`, `voiceId`,
+3. **Voice provider agent and SIP number.** `POST agents/{id}/voice/provider` with optional `firstMessage`, `voiceId`,
    and `voicemailDetection` (only for agents that call out). Language (Portuguese, Brazil), timezone (São Paulo) and
-   the provider name (the agent Id) are set by Sufficit and kept on every publication. It creates the ElevenLabs agent
+   the provider name (the agent Id) are set by Sufficit and kept on every publication. It creates the provider agent
    from the Sufficit-tuned template, its SIP number and its tools, and registers them to your company. It is
    idempotent: after any error or timeout, call it again; it never creates a second agent or number.
 4. **Free extension.** `GET agents/{id}/voice/setup` returns your telephony context and a suggested free extension.
@@ -74,7 +74,7 @@ All paths are relative to `https://fleet.sufficit.com.br/api/fleet/v1`. Ids are 
 6. **Virtual extension.** `POST agents/{id}/voice/provision` with `telephonyContextId`, `number` (the extension) and
    the binding `revision`. The extension appears in your PBX pointing at the agent.
 7. **Publish training.** `POST agents/{id}/voice/publish`. It turns persona and instructions into an immutable
-   version and publishes it to the ElevenLabs agent with read-back. Repeat after every persona or instruction change;
+   version and publishes it to the provider agent with read-back. Repeat after every persona or instruction change;
    nothing reaches the phone until published. Optional `model` pins the conversation model.
 8. **Enable.** `PUT agents/{id}/voice` again with `enabled: true` and the current `expectedRevision`. Enabling checks
    that the SIP number, the extension and the published training all point to the same agent; a failure names the
@@ -145,7 +145,7 @@ Write in the persona how the agent confirms identity (for example CPF) before gi
 - The agent never denies being an AI when sincerely asked. Do not write persona text that tells it to.
 - Never put passwords, tokens, card numbers or personal data in persona or instructions: they are published to the
   phone agent.
-- Only change agents of your own company. Never reuse an ElevenLabs agent id you did not get from step 3.
+- Only change agents of your own company. Never reuse a provider agent id you did not get from step 3.
 - HTTP tools: prefer `effect: "read"`; grant write tools only to agents that need them and describe in the tool what
   must be confirmed with the caller. Keep `responseFields` minimal: whatever is returned may be spoken aloud.
 
@@ -159,6 +159,13 @@ Write in the persona how the agent confirms identity (for example CPF) before gi
   ask support. Everything the agent says comes from persona and instructions, so most changes are step 2 + step 7.
 - **Diagnose.** Read `GET agents/{id}/voice`, `GET agents/{id}/voice/provider` and `GET agents/{id}/voice/setup`
   before changing anything. Report the exact route and status that failed.
+
+## Customer guides
+
+When the customer asks how to follow calls, send the public wiki pages instead of explaining from memory:
+call history, recordings (about 5 minutes after the call, kept one year), transcription, tags, listen and whisper at
+https://wiki.sufficit.com.br/Sufficit/Telephony/historico-e-painel-de-chamadas.html, and voice agents at
+https://wiki.sufficit.com.br/Sufficit/Fleet/#agentes-de-voz. Never name the voice provider to the customer.
 
 ## Support
 
