@@ -3033,7 +3033,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "691fc025912e99c4f618628e2da0449f0b2a7e1ca2f4c7a0f5a92476160894d2"
+      "contentSha256": "691fc025912e99c4f618628e2da0449f0b2a7e1ca2f4c7a0f5a92476160894d2",
+      "version": "1.1.0"
     },
     {
       "id": "sufficit-api",
@@ -3409,7 +3410,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "eca2fdf2d032b3d7333da11e919c263de0ab1dfdf6355d6dca93a695ef8b6e8f",
-      "version": "1.7.3"
+      "version": "1.7.4"
     },
     {
       "id": "svg-vectorization",
