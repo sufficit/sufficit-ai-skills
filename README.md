@@ -180,6 +180,8 @@ orienta o acesso do cliente pelo portal, a geração via API e a exportação Ex
 [Extension NAT and video](docs/activities/202611191545-extension-nat-and-video.md).
 [Extension channel variables](docs/activities/202611211500-extension-channel-variables.md).
 
+Delivery: [github-cli 1.3.0 — repositories through workspace_clone](docs/activities/202612071930-github-cli-workspace-clone.md).
+
 Declared package versions are copied into the reviewed catalog by
 `scripts/catalog_versions.py`; CI checks that they match `SKILL.md` metadata.
 Packages without a declared version stay unversioned; a Git revision is provenance,

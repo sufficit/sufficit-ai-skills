@@ -21,7 +21,7 @@ Use a body file created by the file tools when an issue, PR or comment has multi
 
 ## Resources
 
-- For issues, pull requests, reviews, branches, and worktrees, read [references/issues-and-pull-requests.md](references/issues-and-pull-requests.md).
+- For issues, pull requests, reviews, branches, and getting a repository locally (`workspace_clone`), read [references/issues-and-pull-requests.md](references/issues-and-pull-requests.md).
 - For Actions, releases, pagination and REST/GraphQL calls, read [references/actions-and-api.md](references/actions-and-api.md).
 - To diagnose, rerun or monitor Sufficit CI, read [references/sufficit-ci.md](references/sufficit-ci.md).
 - When there is image, video, document or other attached file, read [references/attachments.md](references/attachments.md).

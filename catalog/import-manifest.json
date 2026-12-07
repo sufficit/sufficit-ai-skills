@@ -552,7 +552,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-genius-skills/tree/e31f0f044fe011a4df06f47973145aa55ae90c13/skills/github-cli",
       "path": "skills/sufficit/github-cli",
-      "contentSha256": "7e8f0312b8e310a6b205be8249e0dfacfd97f7da3c5033c0083a37ffd606b502"
+      "contentSha256": "dfcadd671099646efaaff3b31fdc5a13d2252747220eb48ee092d3e7c606947a"
     },
     {
       "id": "google-agent-platform-alert-configuration",
