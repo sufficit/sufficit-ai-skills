@@ -55,6 +55,28 @@ Rules enforced by Fleet:
 - Voice agents: run `POST agents/{agentId}/voice/publish` after granting, changing or revoking tools.
 - `DELETE contexts/{contextId}/http-tools/{toolId}` only after removing it from every agent.
 
+## How a voice call uses a tool
+
+Each granted, enabled tool is published to the voice provider as its own webhook tool `http_<name>`, with your
+description and typed parameters. The provider's model decides when to call it; the call itself always goes through
+Fleet:
+
+1. The provider posts the chosen parameters to `/api/fleet/agent-voice/{agentId}/tools/http/{toolId}`.
+2. Fleet checks the live call and the grant, builds the request from your template, injects the credential and calls
+   your API.
+3. The projected response (≤ 8 KB) returns to the provider and is used in the conversation.
+
+Consequences:
+
+- Credentials never leave Fleet; the provider only knows the Fleet webhook. Changing the voice provider does not
+  require redoing integrations.
+- Latency = your API time + a small Fleet hop. The provider waits `timeoutSeconds + 5`. Keep voice tools fast (aim for
+  2–3 s), narrow `responseFields`, and measure with `durationMs` from `test`.
+- Publishing reuses the same provider tool per grant and updates it when the tool revision changes. Republish
+  (`voice/publish`) after granting, changing or revoking.
+- `write` tools get "confirme com a pessoa antes de chamar" appended to the description and are refused in calls with
+  limited public access.
+
 ## Example: IXC customer lookup by CPF/CNPJ (read)
 
 ```json

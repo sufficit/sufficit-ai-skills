@@ -2,6 +2,11 @@
 
 Newest first. **required** marks updates to apply before the next voice operation.
 
+## 1.7.5 — 2026-12-07
+
+- HTTP tools: documented how a voice call uses a tool (one provider webhook per grant, executed by Fleet with the
+  credential, latency and limits) in [references/http-tools.md](references/http-tools.md#how-a-voice-call-uses-a-tool).
+
 ## 1.7.4 — 2026-12-07
 
 - Provider-neutral wording: the voice provider is not named in this skill. It may change, and customers must not
