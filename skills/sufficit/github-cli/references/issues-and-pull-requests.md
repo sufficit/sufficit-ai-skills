@@ -48,6 +48,6 @@ In Genius, get a repository with `workspace_clone`, not `gh repo clone` or `git 
 - Pass `attach: true` to add the repository to the current conversation next to its primary workspace (a build across repositories); `mode: "read"` for a dependency that must not change.
 - Pass `isolated: true` for your own copy when you need another branch or must not disturb the shared one.
 - Use the returned `root_path` or `stable_path` (`repos/<host>/<owner>/<repo>`) in shell commands; commands without `cwd` run in the primary workspace folder.
-- On Android, git comes from the official Genius Git companion. When `workspace_clone` reports `workspace_clone_git_unavailable`, install it with `app_install` (source `sufficit`, package `br.com.sufficit.genius.git`), let the user confirm the Android installer, then retry.
+- On Android, git comes from the official Sufficit AI Genius Git companion. When `workspace_clone` reports `workspace_clone_git_unavailable`, install it with `app_install` (source `sufficit`, package `br.com.sufficit.genius.git`), let the user confirm the Android installer, then retry.
 
 A hand-made clone still runs, but other conversations will not find it and private repositories get no credentials. Finish changes per workspace with `workspace_review` and `workspace_complete`. Remove an isolated copy only after confirming that there are no pending changes, commits or processes.

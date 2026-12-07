@@ -8,7 +8,7 @@ The `github-cli` skill told agents to fetch local code with `gh repo clone`. Gen
 shared workspace per repository for every conversation of an agent, so the skill points to
 `workspace_clone` instead: reuse of the workspace that already holds the remote, `attach` (with
 `mode: "read"` for dependencies) for builds across repositories, `isolated` for a private branch, the
-returned `root_path`/`stable_path` for shell commands, and the Genius Git companion
+returned `root_path`/`stable_path` for shell commands, and the Sufficit AI Genius Git companion
 (`br.com.sufficit.genius.git`) when Android has no git.
 
 ## Sources
