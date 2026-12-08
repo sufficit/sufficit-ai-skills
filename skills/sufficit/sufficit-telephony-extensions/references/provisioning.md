@@ -100,7 +100,10 @@ columns, not protocol switches, and never something to ask a person about or
   (sufficit-pabx-asterisk `docs/PLAN-CHANSIP-EXTENSIONS-PJSIP-MIGRATION.md`); do not
   change it outside that work.
 - `tech_sip` only keeps the chan_sip account generated while chan_sip is still
-  loaded. Code reads "`tech_sip` or `tech_pjsip`" as "is a SIP extension".
+  loaded. Queues, the panel, call resolution and Datora no longer read any tech_*
+  flag: every non-deleted extension is a SIP/PJSIP extension.
+- There is no voicemail inside an extension: voicemail is a separate application.
+  An extension with every flag off is not a mailbox.
 - Both columns are removed after chan_sip is retired. Until then, new extensions
   store both as true.
 
