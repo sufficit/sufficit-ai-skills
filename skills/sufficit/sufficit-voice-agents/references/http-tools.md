@@ -95,8 +95,13 @@ prefix. The agent sees them as conversation variables.
   parameter named `sufficit_*` is refused, and the model cannot set them.
 - In `test`, simulate them in the same object: `{ "parameters": { "documento": "123", "sufficit_caller_number":
   "+5521999990000" } }`.
-- Typed keys (DTMF) reach the agent as text (`[teclado] O cliente digitou: 12345678900`) after `#` or 3 s of pause;
-  only `0-9`, `*`, `#`, up to 32. Declare parameters that receive them as `string` to keep leading zeros.
+- **Call audio never goes through Fleet.** Media flows directly between the PBX and the voice provider. Relaying audio
+  through Fleet adds latency and the conversation stops being fluid, so do not design or propose features that route
+  call audio via Fleet (including the internal AudioSocket bridge for new flows). Fleet handles configuration, call
+  variables and HTTP tools (webhooks), not media.
+- Typed keys (DTMF) are handled only between the voice services: the PBX sends RFC 4733 digits to the provider, whose
+  DTMF input delivers the sequence to the agent as text. For calls from outside this is still being validated; do not
+  promise it to customers until confirmed. Declare parameters that receive keys as `string` to keep leading zeros.
 - JSON only: the request body is your JSON template; the reply to the agent is your API's JSON. A non-JSON reply
   becomes `{ "error": "A resposta da API não é JSON válido.", "text": "<first 1000 chars>" }`.
 
