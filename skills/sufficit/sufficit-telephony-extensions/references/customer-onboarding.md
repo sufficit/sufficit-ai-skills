@@ -44,8 +44,9 @@ information; changes to the customer's PBX require their own authorized scope.
 - If the authorized scope includes routing an inbound number, select only a DID actually owned by this context. A single unambiguous inbound
   DID can be selected from the API; several candidates require the requester to
   select one. Do not ask again for a GUID or DID already provided or discoverable.
-- Apply the approved new-extension standard: both SIP and PJSIP enabled,
-  recording=true. Do not ask technology or whether to record again.
+- Apply the approved new-extension standard: recording=true. There is no
+  protocol choice (SIP and PJSIP are the same extension); do not ask about
+  technology or recording again.
 - All intended onboarding extensions go into the queue named **Principal** in
   this customer. Reuse the exact same-customer Principal if present; otherwise
   create it. A differently named existing queue (for example atendimento) is not

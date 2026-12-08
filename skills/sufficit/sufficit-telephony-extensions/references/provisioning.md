@@ -27,7 +27,7 @@ in this file as part of the change that first validated it.
    duplicate and do not silently enable it**: re-read and report its state
    (owner, last data, preferences) and let the authorizing user decide between
    re-enabling it and removing and recreating it.
-5. Inspect the existing naming/technology choices when available. For an empty
+5. Inspect the existing naming choices when available. For an empty
    customer, use the domain creation preview to obtain the canonical title;
    never invent a prefix or require two existing extensions. Credentials are
    assigned by the server: the customer's default password when one is set,
@@ -56,13 +56,11 @@ in sufficit-endpoints; the product client is EndPointCreationClient.cs in suffic
    [preparation operation](customer-onboarding.md#prepare-customer-telephony).
 2. POST `/Telephony/EndPoint/Create` with JSON:
    `requestId` (new stable GUID per intended extension), `contextId`, `number`,
-   `description` (may be empty), `technology` (standard: `"SIP+PJSIP"`), `recording` (standard: `true`),
-   and `expectedTitle` exactly from preview. Retain requestId and the request
-   before sending. Both protocols must be enabled and recording must be on for
-   normal new extensions. Do not ask these choices again. The current API also
-   preserves explicit single-protocol requests from other supported workflows;
-   do not use a single protocol as the onboarding default. Omitted creation
-   technology/recording now default to dual/true. Omit `password`: the API then
+   `description` (may be empty), `recording` (standard: `true`, also the default
+   when omitted) and `expectedTitle` exactly from preview. Retain requestId and the
+   request before sending. Do not send `technology`: it is accepted only for old
+   clients and ignored, every extension is created with SIP and PJSIP together.
+   Omit `password`: the API then
    uses the customer's default password when one is set and generates one
    otherwise. Send `password` only when the requester asked for a specific secret
    on this extension (exactly 10 characters: letters, digits or `! $ & *`).
@@ -72,8 +70,8 @@ in sufficit-endpoints; the product client is EndPointCreationClient.cs in suffic
    disabled endpoints, 409 conflicts and 503 storage failures require distinct
    handling; none authorizes an upsert or overwriting existing credentials.
 4. Re-read GET `/Telephony/EndPoint/ById?id=<returnedId>` (or the scoped list)
-   and confirm `tech_sip=true`, `tech_pjsip=true`, `recording=true` for the normal
-   onboarding request. Do not infer both protocols from a generic success response.
+   and confirm `recording=true` and the description. Do not infer anything else
+   from a generic success response.
    Creation is insert-only and requestId identifies the created row. Read the
    response id/contextId/number/title/alreadyCreated; the API does not return the
    password. `runtimeApplicationConfirmed=null` means application is unconfirmed,
@@ -87,6 +85,28 @@ verify the domain entitlement. Never guess alternative POST paths on 404.
 OpenAPI v1 contains mainly gateways; v2 may exceed an older helper's 1 MiB limit.
 Use these maintained routes instead of concluding that creation does not exist.
 
+## Legacy technology fields
+
+API reads still return `tech_sip`, `tech_pjsip` and `tech_iax`. They are legacy
+columns, not protocol switches, and never something to ask a person about or
+"fix" to make an extension work:
+
+- PJSIP: the endpoint (GUID id, plus title and login aliases) exists for every
+  extension regardless of `tech_pjsip`. Dialing, queues, hints and the panel ignore
+  the flag.
+- `tech_pjsip` only selects the device provisioning profile: true delivers the
+  PJSIP profile (GUID over TCP 26498), false the legacy chan_sip profile. The
+  chan_sip to PJSIP migration toggles it per device
+  (sufficit-pabx-asterisk `docs/PLAN-CHANSIP-EXTENSIONS-PJSIP-MIGRATION.md`); do not
+  change it outside that work.
+- `tech_sip` only keeps the chan_sip account generated while chan_sip is still
+  loaded. Code reads "`tech_sip` or `tech_pjsip`" as "is a SIP extension".
+- Both columns are removed after chan_sip is retired. Until then, new extensions
+  store both as true.
+
+To know which stack a device actually uses, read the live registration
+(check-sync / device command report `technology`), never these flags.
+
 ## Apply the FreePBX batch before handover
 
 After creating the intended extensions through the API and confirming their
@@ -98,10 +118,10 @@ approval policy; do not request another approval solely for this routine step.
 It regenerates/reloads shared PBX configuration, so report its actual scope and
 result. Do not restart Asterisk or promise zero call impact.
 
-Verify the command exit/output and then check each enabled protocol independently:
+Verify the command exit/output and then check both stacks independently:
 `asterisk -rx 'sip show peer <canonical-title>'` for legacy SIP and
 `asterisk -rx 'pjsip show endpoint <endpoint-id:N>'` for PJSIP. Both must exist
-for SIP+PJSIP onboarding. A valid PJSIP endpoint does not compensate for a missing
+while chan_sip is loaded. A valid PJSIP endpoint does not compensate for a missing
 legacy SIP peer. Legacy SIP remains supported: numeric canonical title as account
 and auth login, voip.sufficit.com.br:26499, transport from the actual published
 legacy profile. PJSIP uses the endpoint GUID profile from [registration.md](registration.md).

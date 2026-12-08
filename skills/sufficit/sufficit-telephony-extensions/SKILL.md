@@ -88,9 +88,11 @@ ID or numeric prefix is insufficient; typed tools may bind context server-side.
 
 ## Default new extensions
 
-The owner-defined standard is SIP **and** PJSIP together, with recording enabled.
-Use `technology="SIP+PJSIP"` and `recording=true` on creation; one protocol alone is
-not the default. Do not ask the user to choose technology or whether to record.
+SIP and PJSIP are the same extension, not a choice: the PJSIP endpoint exists for
+every extension and the API always creates both. Do not send or ask for a
+`technology` (the API ignores it) and do not ask whether to record: use
+`recording=true`. The legacy `tech_sip`/`tech_pjsip` fields in API reads are not
+protocol switches; see [references/provisioning.md](references/provisioning.md#legacy-technology-fields).
 Never turn off an existing endpoint or reset its password to apply new defaults.
 After a FreePBX-backed creation batch, apply `fwconsole reload` once and verify
 legacy SIP peers and PJSIP endpoints before handover; follow the
@@ -180,9 +182,9 @@ second login for the same connected API. For a separate provisioning management 
    onboarding case. Resolve the canonical login through Creation/Preview and let
    the server assign credentials: the customer's default password when one is set
    (see "Customer default password"), otherwise a generated one. Do not demand existing extensions or invent
-   a customer prefix. New extensions default to both SIP and PJSIP enabled
-   (`technology="SIP+PJSIP"`) and recording=true. These are approved house defaults;
-   do not ask the requester to choose a protocol or recording for normal onboarding.
+   a customer prefix. There is no protocol choice (SIP and PJSIP are the same
+   extension) and recording=true is the approved default; do not ask the
+   requester about either for normal onboarding.
 4. Provisioning a new extension follows
    [references/provisioning.md](references/provisioning.md): one call per logical
    effect, verification by independent reading, safe delivery of credentials.

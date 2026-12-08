@@ -11,7 +11,9 @@ Linphone QR code.
 ## Preferred registration stack
 
 Prefer PJSIP for provisioning whenever the authoritative endpoint has tech_pjsip
-(or Pjsip) enabled and the deployed device renderer supports it. Do not ask the
+(or Pjsip) enabled and the deployed device renderer supports it. That flag is only
+the provisioning profile selector: the PJSIP endpoint exists for every extension
+regardless of it (see sufficit-telephony-extensions, "Legacy technology fields"). Do not ask the
 technician to choose SIP versus PJSIP for routine supported provisioning.
 By default, Account/User and authentication Login use endpoint id in GUID N format; host
 voip.sufficit.com.br, port26498, default TCP. Use the actual configured PjsipServer
@@ -25,7 +27,7 @@ only when explicitly configured as another compatible PJSIP server.
 
 If PJSIP is not enabled, preserve the supported legacy numeric SIP profile instead
 of inventing a GUID registration or changing technology flags behind the request.
-New extensions retain the approved SIP+PJSIP/recording standard, but the phone
+New extensions are always created with both legacy flags set, and the phone
 should use PJSIP first. This preference is preparation for retiring legacy SIP,
 not authorization to disable SIP globally, rotate passwords or migrate unrelated
 devices. Any actual technology activation must use a supported authorized domain
