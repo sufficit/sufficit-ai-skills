@@ -77,6 +77,29 @@ Consequences:
 - `write` tools get "confirme com a pessoa antes de chamar" appended to the description and are refused in calls with
   limited public access.
 
+## Call variables, typed keys and JSON
+
+Fleet fills `sufficit_*` variables from the call metadata forwarded by the PBX, never from the model. All values are
+strings (up to 200 characters):
+
+| Variable | Value |
+|---|---|
+| `sufficit_caller_number` | caller number, `+` and digits only (empty when not trustworthy) |
+| `sufficit_conversation_id` | conversation id |
+| `sufficit_call_kind` | call kind (e.g. `public`) |
+
+Other PBX headers (origin extension, entry kind/id, owner context, campaign attempt/target) appear with the same
+prefix. The agent sees them as conversation variables.
+
+- Use them in any template: `{{sufficit_caller_number}}` in path, query, headers or body. They are reserved: a
+  parameter named `sufficit_*` is refused, and the model cannot set them.
+- In `test`, simulate them in the same object: `{ "parameters": { "documento": "123", "sufficit_caller_number":
+  "+5521999990000" } }`.
+- Typed keys (DTMF) reach the agent as text (`[teclado] O cliente digitou: 12345678900`) after `#` or 3 s of pause;
+  only `0-9`, `*`, `#`, up to 32. Declare parameters that receive them as `string` to keep leading zeros.
+- JSON only: the request body is your JSON template; the reply to the agent is your API's JSON. A non-JSON reply
+  becomes `{ "error": "A resposta da API não é JSON válido.", "text": "<first 1000 chars>" }`.
+
 ## Example: IXC customer lookup by CPF/CNPJ (read)
 
 ```json
