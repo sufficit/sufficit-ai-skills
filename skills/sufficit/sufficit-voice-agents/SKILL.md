@@ -2,7 +2,7 @@
 name: sufficit-voice-agents
 description: "Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, AI voice provider agent, SIP number, virtual extension, training publication, test calls, training proposals and HTTP tools that call your own systems (for example an ERP such as IXC). Use when asked to set up, change, publish, test or diagnose a voice agent of a Sufficit telephony customer. Includes how to check for and apply updates of this skill."
 metadata:
-  version: "1.7.5"
+  version: "1.7.6"
 ---
 
 # Sufficit voice agents
@@ -103,6 +103,9 @@ your system and returns only the response fields you chose. Full contract and an
 3. Test it: `POST contexts/{contextId}/http-tools/{toolId}/test` with sample parameters. This calls your real system.
 4. Grant it: `PUT agents/{agentId}/http-tools`. Tools that change data (`effect: "write"`) need `allowWrite: true`.
 5. Voice agents receive tool changes on the next `voice/publish`.
+
+On voice calls, templates can use reserved call variables such as `{{sufficit_caller_number}}`, filled by Fleet;
+typed keys reach the agent as text and replies are always JSON ([details](references/http-tools.md#call-variables-typed-keys-and-json)).
 
 ## Putting an agent in a queue: overflow by default
 
