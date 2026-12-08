@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Design and manage Sufficit Telephony call routing: attendance flows, applications and destinations, queues and members, voicemail as a destination, inbound DID numbers, carrier SIP line onboarding, SIP REGISTER tests and outbound trunk selection, through the live corporate API and the product semantics. Use when a request mentions fluxo de atendimento, aplicacoes e destinos, filas, URA, IVR, tronco, testar registro SIP, DID, numero de entrada, horario de atendimento or caixa postal como destino. Not for editing raw Asterisk extensions.conf."
 metadata:
-  version: "0.8.16"
+  version: "0.8.17"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -133,6 +133,14 @@ the track is added by reference to the attachment's signed URL. Preserve current
 invent a recording-catalog approval or ask for a second portal upload. Existing
 queue-to-class mappings determine scope; an audio upload alone is not live playback.
 
+## Audio publication stuck on an unavailable node
+
+When a new announcement, IVR or voicemail greeting stays pending because one PBX
+node is in maintenance or not answering, read
+[forcing an audio publication](references/audio-publication-force.md). Force only
+with the current version, after at least one node installed it, and report the new
+audio as live only on nodes that show it available.
+
 ## AI voice agents and queues: overflow by default
 
 When someone asks to "put agent X in queue Y" (coloque o agente na fila), they almost always mean **overflow**
@@ -157,6 +165,8 @@ The same applies to a DID or IVR option: routing it straight to the agent has no
   [references/applications-and-destinations.md](references/applications-and-destinations.md).
 - Queues, inbound DIDs and outbound trunks:
   [references/queues-dids-trunks.md](references/queues-dids-trunks.md).
+- Forcing an audio publication while a node is unavailable:
+  [references/audio-publication-force.md](references/audio-publication-force.md).
 
 ## Validation
 

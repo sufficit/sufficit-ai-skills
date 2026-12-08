@@ -2212,7 +2212,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "a44b1f20f7941b3c113deba293e9c4065b95cec5ea6ad721c340442287f3adfd"
+      "contentSha256": "bf3b28a086f7ea18791ac0e9c02aec8a9789e1e822cf15deca766e9a77e51b4f"
     },
     {
       "id": "sufficit-telephony-extensions",
