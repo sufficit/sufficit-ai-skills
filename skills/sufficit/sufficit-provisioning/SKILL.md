@@ -2,7 +2,7 @@
 name: sufficit-provisioning
 description: "Manage Sufficit phone provisioning by MAC, including device discovery, configuration delivery, remote commands and firmware evidence. Use for provisionamento de aparelhos, Intelbras, Grandstream, Cisco SEP and Linphone onboarding."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Sufficit device provisioning
