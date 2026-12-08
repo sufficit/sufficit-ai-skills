@@ -552,7 +552,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-genius-skills/tree/e31f0f044fe011a4df06f47973145aa55ae90c13/skills/github-cli",
       "path": "skills/sufficit/github-cli",
-      "contentSha256": "aea9c696d8937f39ce3556f88acb2a9aa594df556e5082eecb44aa03ca47a809"
+      "contentSha256": "7e8f0312b8e310a6b205be8249e0dfacfd97f7da3c5033c0083a37ffd606b502"
     },
     {
       "id": "google-agent-platform-alert-configuration",
@@ -2212,7 +2212,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "a44b1f20f7941b3c113deba293e9c4065b95cec5ea6ad721c340442287f3adfd"
+      "contentSha256": "bf3b28a086f7ea18791ac0e9c02aec8a9789e1e822cf15deca766e9a77e51b4f"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -2242,7 +2242,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-voice-agents",
       "path": "skills/sufficit/sufficit-voice-agents",
-      "contentSha256": "04c7bf596d28cde92ce3be2731d45f64dcd80985042d534293e04932cec6aca8"
+      "contentSha256": "eca2fdf2d032b3d7333da11e919c263de0ab1dfdf6355d6dca93a695ef8b6e8f"
     },
     {
       "id": "svg-vectorization",

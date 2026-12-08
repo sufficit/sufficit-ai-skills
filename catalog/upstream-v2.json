@@ -3354,7 +3354,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "de3eae4e5f6b50898aa8be14e3f8b4d2891874a5e2a272e2e6aa73e97e97bdb0",
-      "version": "0.8.16"
+      "version": "0.8.17"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -3410,7 +3410,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "eca2fdf2d032b3d7333da11e919c263de0ab1dfdf6355d6dca93a695ef8b6e8f",
-      "version": "1.7.6"
+      "version": "1.7.3"
     },
     {
       "id": "svg-vectorization",
