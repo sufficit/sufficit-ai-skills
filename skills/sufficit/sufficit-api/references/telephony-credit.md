@@ -34,19 +34,48 @@ one-off purchase flow grants six months of validity; that does not establish a
 six-month purchase cycle or authorize monthly purchases. A tariff such as BRL/min
 prices consumption; it is not the purchase amount or monthly commitment.
 
+## Classify the tariffed trunk before buying (mandatory)
+
+Before any “lançar saldo”, read the customer's current `TRONCO TARIFADO` contract(s)
+(`GET /Sales/Contract/Search` with the customer `ContextId`) and classify it:
+
+| Model | Evidence | Only allowed writer |
+|---|---|---|
+| **Monthly** (mensal) | `source: Native`, `end: null`, monthly due day / `nextDueDate`, usually `automationEnabled: true` | `POST /Sales/CallCreditPurchase/Extra` on that same contract |
+| **One-off** (avulso, 6 months) | `source: LegacySales` or a finite `end` about six months after `start` | `POST /Sales/CallCreditPurchase` |
+
+Rules:
+
+1. **Monthly:** use only the extra recharge on the same contract. Never call
+   `POST /Sales/CallCreditPurchase` for a monthly trunk: it closes the monthly
+   contract (gives it an `end`, status Expired) and creates a second, LegacySales
+   six-month tariffed trunk (incident J M CAR, 09/12/2026). If the extra route
+   refuses the amount (for example a value different from the monthly fee), or the
+   financial balance does not cover it, **stop and tell the manager** with the
+   amount, monthly value and balances. Do not change the amount on your own.
+2. **One-off:** use `CallCreditPurchase` and afterwards confirm that the screen
+   still shows exactly one active tariffed trunk (the previous one-off is replaced).
+3. If more than one active tariffed contract exists, or the model is ambiguous,
+   stop and ask before buying.
+4. After any purchase, re-read the contracts. If a monthly contract was closed or a
+   second tariffed trunk appeared, **stop and report it to the manager**. Never try
+   to fix it by creating bonuses, receipts, one-off services, deleting contracts or
+   buying again; the correction is an engineering task.
+
 ## Make one credit purchase
 
 1. Resolve the customer by GUID and read existing services/purchases and the
-   financial and call balances separately. Match the requested resource: ordinary
-   outbound and toll-free/0800 credit must not be silently substituted. A billed
-   0800 number or a confirmed commitment is not evidence of a delivered top-up.
+   financial and call balances separately. Classify the tariffed trunk as above.
+   Match the requested resource: ordinary outbound and toll-free/0800 credit must
+   not be silently substituted. A billed 0800 number or a confirmed commitment is
+   not evidence of a delivered top-up.
 2. Discover the live purchase operation and inspect its body and authority headers.
-   The known ordinary one-off writer is `POST /Sales/CallCreditPurchase`; it
-   coordinates funding and creation of the corresponding service. Do not replace
-   it with independent writes to the balance, a generic credits wallet, or a
-   second service-creation call. If the requested resource is unsupported by the
-   discovered writer, report that concrete limitation rather than buying another
-   kind of credit.
+   The known ordinary one-off writer is `POST /Sales/CallCreditPurchase` (one-off
+   trunks only); it coordinates funding and creation of the corresponding service.
+   Do not replace it with independent writes to the balance, a generic credits
+   wallet, or a second service-creation call. If the requested resource is
+   unsupported by the discovered writer, report that concrete limitation rather
+   than buying another kind of credit.
 3. Determine the amount from the request. Use the requested instant or the current
    instant for a purchase requested now, keeping UTC on the wire. Do not backdate
    to an old service's end or infer the amount from a commitment, tariff, balance
@@ -67,9 +96,10 @@ prices consumption; it is not the purchase amount or monthly commitment.
    customer has none, inspect the supported initial-service creation flow; do not
    create a dummy predecessor or copy another customer's service.
 6. After the write, independently verify the operation/service identity, amount,
-   dates, financial debit/funding and delivery of the telephony credit. An accepted
-   command, positive financial balance or a commercial service alone does not
-   prove call credit was delivered. Report a pending/failed leg accurately.
+   dates, financial debit/funding and delivery of the telephony credit, and that a
+   single tariffed trunk remains with its model unchanged. An accepted command,
+   positive financial balance or a commercial service alone does not prove call
+   credit was delivered. Report a pending/failed leg accurately.
 
 After a timeout or uncertain response, inspect the same operation and its receipts
 before retrying. Do not issue another purchase, create a replacement service or
@@ -124,19 +154,21 @@ below zero and the financial balance is positive:
    values and the services already renewed.
 
 For a tariffed service that is already monthly (a commitment with automatic
-renewal), the leftover becomes an **extra recharge** on the same contract. The
-monthly schedule, periods and commitment stay unchanged. Each extra recharge is
-listed in the contract parameter `billing.extra-call-credits.v1` (id, amount,
-start, expiration). The services table then shows a second value line: "Neste
-ciclo: R$ X do compromisso + R$ Y a mais". The engineering command is
-`EFSalesProvider.PurchaseExtraRecurringCallCredit`, exposed for managers as
-`POST /Sales/CallCreditPurchase/Extra`. Confirm the route in the deployed OpenAPI.
-The body has `contractId`, `catalogId` (the contract's catalog), `operationId`,
-`cutoverId`, `expectedUpdatedUtc` (the contract revision), `amount` (equal to the
-monthly value), `startUtc` (now, whole seconds) and `reason`. Send it with the
-commercial epoch header. Keep the same `operationId` and body on retry. If the
-route is not deployed, report that limitation; do not convert the service to a
-one-off purchase or create a second tariffed service to get around it.
+renewal), any recharge — leftover or a manager's "lançar saldo" — becomes an
+**extra recharge** on the same contract. The monthly schedule, periods and
+commitment stay unchanged. Each extra recharge is listed in the contract parameter
+`billing.extra-call-credits.v1` (id, amount, start, expiration). The services table
+then shows a second value line: "Neste ciclo: R$ X do compromisso + R$ Y a mais".
+The engineering command is `EFSalesProvider.PurchaseExtraRecurringCallCredit`,
+exposed for managers as `POST /Sales/CallCreditPurchase/Extra`. Confirm the route
+in the deployed OpenAPI. The body has `contractId`, `catalogId` (the contract's
+catalog), `operationId`, `cutoverId`, `expectedUpdatedUtc` (the contract revision),
+`amount`, `startUtc` (now, whole seconds) and `reason`. The deployed contract
+describes `amount` as equal to the monthly value; if it refuses another amount,
+stop and warn the manager. Send it with the commercial epoch header. Keep the same
+`operationId` and body on retry. If the route is not deployed or refuses the
+request, report that limitation; do not convert the service to a one-off purchase
+or create a second tariffed service to get around it.
 
 The extra purchase is funded from the shared balance and posted on the Brasília
 civil day. It is delivered by the same funded outbox as the monthly cycle.
