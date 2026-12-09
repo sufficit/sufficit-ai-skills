@@ -14,6 +14,8 @@ Current new-device defaults (for physical models with account-length limits, see
 - Extension `title`/friendly number, customer `contextId` and linked Identity
   `userId` are different identifiers. A numeric legacy title such as `0000006001`
   is not this PJSIP login. `6001` is a number to dial, not the registration identity.
+- Naming in answers and reports: customer + extension number (`6001`). The ten-digit
+  legacy title (`000…`) is an internal chan_sip login; do not use it to name extensions.
 
 Resolve GET `/Telephony/EndPoint/ById?id=<endpoint GUID>` or the scoped extension
 list. A known legacy title can be resolved with GET
