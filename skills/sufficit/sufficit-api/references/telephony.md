@@ -47,7 +47,7 @@ When asked to check inbound routes, keep the selected customer context and the n
 
 - Discover the DID search operation in the deployed API. The known read-only lookup is `POST /Telephony/DID/Search` with JSON `{"contextId":"<customer GUID>","limit":100}`. `POST /Telephony/DID/FullSearch` adds count metadata when needed. These are searches, not changes. `GET /Telephony/DID` is not the list operation; a `405` there calls for checking the documented method, not declaring access unavailable. An invented `/Telephony/Route` returning `404` says nothing about the DID search.
 - Match each returned `extension` to the requested public number, normalizing presentation to digits with country code. Preserve the customer's context and check pagination/limits before concluding a number is absent.
-- Read the DID's `asterisk` destination. For `sufficit-app-directcall,<endpoint GUID>,1`, resolve that GUID against the customer's endpoints and report it as customer + extension number (e.g. `6007`), never the ten-digit legacy title. Do not assume the destination argument is the SIP extension number. Resolve other destination types through the relevant API catalog.
+- Read the DID's `asterisk` destination. For `sufficit-app-directcall,<endpoint GUID>,1`, resolve that GUID against the customer's endpoints and report it as customer (name or contextId) + extension number (e.g. `6007`), never the ten-digit legacy title nor a three-digit customer code. Do not assume the destination argument is the SIP extension number. Resolve other destination types through the relevant API catalog.
 - Report the observed public-number-to-destination mapping. Configuration is not proof of the executed call path: if a call reaches a different extension, correlate its actual DID, time and execution evidence. SIP `OK`, an answered history row, or a valid destination alone cannot prove which inbound number led there. Absence from FreePBX dialplan output does not prove absence of a route handled by the current platform.
 - If discovery or a call fails, state the actual method/path/status or transport failure. Do not infer insufficient permission from `404`/`405` or an empty catalog. Never ask the technician for an endpoint when the supported DID search can answer the request.
 
@@ -79,9 +79,11 @@ total. Responda primeiro com quantidade e resumo curto; enumere uma lista longa
 somente quando pedirem. Números de telefone e ramais são identificadores, não
 milhões. Código técnico de dez dígitos com seis zeros iniciais corresponde aos
 quatro últimos dígitos: 0000006001 é ramal 6001. Ao falar de ramais, use sempre
-cliente + número do ramal (ex.: "Sufficit, ramal 6001"); o código de dez dígitos
-(`000…`) é só o login antigo do chan_sip, interno, e não deve aparecer em
-respostas, relatórios ou listas. A identidade técnica do ramal é o ID (GUID).
+cliente (nome ou contextId) + número do ramal (ex.: "Sufficit, ramal 6001"); o
+código de dez dígitos (`000…`) é só o login antigo do chan_sip, interno, e não
+deve aparecer em respostas, relatórios ou listas. O código de cliente de três
+dígitos (o `583` de `0005836001`) está sendo abolido: nunca use para identificar
+cliente. A identidade técnica do ramal é o ID (GUID).
 
 "Quem sou eu?": consulte o perfil autenticado e responda apenas o nome amigável;
 não acrescente e-mail ou número de ramal sem pedido. Não substitua a identidade

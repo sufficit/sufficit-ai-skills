@@ -3061,7 +3061,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "7757c095df293c47c20de838698731aabec718c1dd0955cccd70459815b8c6e0",
-      "version": "1.1.9"
+      "version": "1.1.10"
     },
     {
       "id": "sufficit-campaigns",
@@ -3374,7 +3374,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "809433aa7c2e42cb54ed699d332ece33d3d4c18868a3e95b616c2366096ad8fe",
-      "version": "0.11.1"
+      "version": "0.11.2"
     },
     {
       "id": "sufficit-telephony-reports",
