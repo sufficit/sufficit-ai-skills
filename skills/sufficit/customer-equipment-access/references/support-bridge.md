@@ -39,7 +39,7 @@ The answer has `sessionId`, `expiresAt`, `bridgeCode` and `agentCode`.
 
 Public reply, in plain words:
 
-1. Download: `https://storage.googleapis.com/suff-public/sufficit-bridge/sufficit-bridge.exe`
+1. Download: `https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge.exe`
    (no installation, no administrator rights).
 2. Open it, paste the code `<bridgeCode>` and press Enter.
 3. Keep the window open; closing it ends the access.
@@ -50,7 +50,7 @@ customer to disable antivirus or firewall.
 ## 5. Connect from your shell
 
 ```bash
-cd /tmp && curl -fsSLo sufficit-bridge https://storage.googleapis.com/suff-public/sufficit-bridge/sufficit-bridge-linux-amd64 \
+cd /tmp && curl -fsSLo sufficit-bridge https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge-linux-amd64 \
   && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.2.0 or newer for full network
 read -r SUFFICIT_BRIDGE_AGENT_CODE   # paste agentCode (keeps it out of history)
 export SUFFICIT_BRIDGE_AGENT_CODE
