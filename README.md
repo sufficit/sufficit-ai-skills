@@ -51,7 +51,8 @@ O [índice de skills](catalog/SKILLS.md) lista cada pacote com link para o
 seu `SKILL.md`.
 
 A [skill de capacidade de executores](skills/sufficit/sufficit-executor-capacity/SKILL.md)
-orienta o ajuste da cota pessoal no Run e de CPU e memória no Run e no Fleet.
+orienta o ajuste da cota pessoal no Run, de CPU, RAM e disco por executor Genius
+e de perfis de capacidade no Fleet.
 [Registro da entrega](docs/activities/202612031331-executor-capacity-skill.md).
 
 O catálogo distribuído pelo Genius fixa cada pacote em um commit completo.

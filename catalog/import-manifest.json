@@ -2630,7 +2630,7 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "2edf33be629f4000d39a44ef78b6de42bd1be7d23302893074c9ab052561f567",
+      "contentSha256": "1288c8b30b376f2da81749bd86671f0217bd0d592089e0aa6c2e00f39a851ffa",
       "path": "skills/sufficit/sufficit-executor-capacity",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-executor-capacity"
     }
