@@ -311,7 +311,6 @@ inside the repository's documentation hierarchy.
 | [sufficit-chat-writing](../skills/sufficit/sufficit-chat-writing/SKILL.md) |  | Sufficit | Write the replies people read in chat channels: WhatsApp (QuePasa or Meta), Instagram, Messenger, Telegram, the website chat widget and Fleet WhatsApp groups... |
 | [sufficit-company-cash-book](../skills/sufficit/sufficit-company-cash-book/SKILL.md) |  | Sufficit | Keep the Sufficit company cash book through the corporate API (Finance/CashBook): every receipt and expense of the company money, partners' personal expenses... |
 | [sufficit-document-ocr](../skills/sufficit/sufficit-document-ocr/SKILL.md) |  | Sufficit | Read PDFs and images through the Sufficit AI document\_ocr tool, the single path for document reading at Sufficit: bank statements, card invoices, supplier bi... |
-| [sufficit-executor-capacity](../skills/sufficit/sufficit-executor-capacity/SKILL.md) |  | Sufficit | Inspect and change Sufficit Run account ceilings, individual CPU, RAM and persistent disk limits for personal Genius executors, and capacity profiles for Run... |
 | [sufficit-financial-records](../skills/sufficit/sufficit-financial-records/SKILL.md) |  | Sufficit | Write, review and query the text of Sufficit financial ledger records (customer statement lines in fina\_financial\_records): the description shown to people a... |
 | [sufficit-fiscal-invoices](../skills/sufficit/sufficit-fiscal-invoices/SKILL.md) |  | Sufficit | Issue and consult service invoices (NFS-e) for Sufficit customers through the Sufficit API, without opening the Asaas panel: list a customer's received payme... |
 | [sufficit-frontend](../skills/sufficit/sufficit-frontend/SKILL.md) | [card](../skills/sufficit/sufficit-frontend/skill-card.md) | Sufficit | Implement and refine web interfaces with tokens, reusable components and browser validation. Use for Sufficit frontends, especially Blazor/SUI, or when reque... |
@@ -336,6 +335,12 @@ inside the repository's documentation hierarchy.
 | --- | --- | --- | --- |
 | [sufficit-fleet-agent-scenarios](../skills/sufficit/fleet/sufficit-fleet-agent-scenarios/SKILL.md) |  | Sufficit | Manage reusable, agent-owned test scenarios in Sufficit Fleet and replay them against the agent's Genius executor. Use for cenários de teste, reproduction of... |
 | [sufficit-fleet-agent-training](../skills/sufficit/fleet/sufficit-fleet-agent-training/SKILL.md) |  | Sufficit | Manage the Fleet training blocks of the Sufficit Fleet agent running this skill. Use only on Fleet-managed service executors with selfManageTraining enabled... |
+
+## sufficit/run
+
+| Skill | Card | Source | Description |
+| --- | --- | --- | --- |
+| [sufficit-executor-capacity](../skills/sufficit/run/sufficit-executor-capacity/SKILL.md) |  | Sufficit | Inspect and change Sufficit Run account ceilings, individual CPU, RAM and persistent disk limits for personal Genius executors, and capacity profiles for Run... |
 
 ## unslop
 

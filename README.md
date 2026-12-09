@@ -50,7 +50,7 @@ e a correspondência verificável em
 O [índice de skills](catalog/SKILLS.md) lista cada pacote com link para o
 seu `SKILL.md`.
 
-A [skill de capacidade de executores](skills/sufficit/sufficit-executor-capacity/SKILL.md)
+A [skill de capacidade de executores](skills/sufficit/run/sufficit-executor-capacity/SKILL.md)
 orienta o ajuste da cota pessoal no Run, de CPU, RAM e disco por executor Genius
 e de perfis de capacidade no Fleet.
 [Registro da entrega](docs/activities/202612031331-executor-capacity-skill.md).

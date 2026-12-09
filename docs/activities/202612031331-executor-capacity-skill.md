@@ -1,6 +1,6 @@
 # Executor capacity skill and public guide
 
-Version 1.0.0 of the [executor capacity skill](../../skills/sufficit/sufficit-executor-capacity/SKILL.md)
+Version 1.0.0 of the [executor capacity skill](../../skills/sufficit/run/sufficit-executor-capacity/SKILL.md)
 documents Run account ceilings, administrative personal profiles, and Fleet
 capacity requests. It uses the live Fleet contract through the Genius Fleet
 tools and requires an authenticated Run administrator client for the Run routes.

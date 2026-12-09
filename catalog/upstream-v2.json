@@ -4011,8 +4011,8 @@
       "sourceId": "sufficit-genius",
       "author": "Sufficit",
       "license": "MIT-0",
-      "contentSha256": "1288c8b30b376f2da81749bd86671f0217bd0d592089e0aa6c2e00f39a851ffa",
-      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-executor-capacity",
+      "contentSha256": "3527b2ee68cf22fc53f9f1849b339b57713f877ed45485db5e1df0683cbccbf6",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/run/sufficit-executor-capacity",
       "description": "Inspect and change Sufficit Run account ceilings, individual CPU, RAM and persistent disk limits for personal Genius executors, and capacity profiles for Run-backed Fleet agents.",
       "tags": [
         "sufficit",
@@ -4022,7 +4022,7 @@
         "executors",
         "capacity"
       ],
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ],
   "catalogEntries": 255

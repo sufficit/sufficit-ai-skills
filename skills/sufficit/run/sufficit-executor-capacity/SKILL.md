@@ -2,7 +2,7 @@
 name: sufficit-executor-capacity
 description: Inspect and change Sufficit Run account ceilings, individual CPU, RAM and persistent disk limits for personal Genius executors, and capacity profiles for Run-backed Fleet agents.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Sufficit"
 ---
 
