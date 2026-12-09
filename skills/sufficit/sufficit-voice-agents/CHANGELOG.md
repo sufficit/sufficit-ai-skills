@@ -7,6 +7,8 @@ Newest first. **required** marks updates to apply before the next voice operatio
 - HTTP tools: call variables `sufficit_*` (caller number, conversation id, call kind and other PBX data) usable as
   reserved placeholders, typed keys (DTMF) delivered to the agent as text, and JSON-only replies; see
   [references/http-tools.md](references/http-tools.md#call-variables-typed-keys-and-json).
+- **required** Call audio never goes through Fleet (latency, non-fluid conversation): media and typed keys (DTMF) stay
+  between the PBX and the voice provider; Fleet only handles configuration, call variables and HTTP tool webhooks.
 
 ## 1.7.5 — 2026-12-07
 
