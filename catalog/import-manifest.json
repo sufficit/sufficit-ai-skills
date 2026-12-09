@@ -2222,7 +2222,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "ed8e4831f4e25e5da6f72ff0e6f62217f6909ecba21412c77daeaa4934522d87"
+      "contentSha256": "35e26b605791eedaae6c53e204e074a66b07804f6549801515dfe53c9396e59e"
     },
     {
       "id": "sufficit-telephony-reports",
