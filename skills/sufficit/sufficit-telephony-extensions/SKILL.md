@@ -102,7 +102,8 @@ legacy SIP peers and PJSIP endpoints before handover; follow the
 
 The standard PJSIP profile uses the ENDPOINT `id` without hyphens for account/auth/AOR, not the numeric
 extension title or customer GUID. New-device profile: `voip.sufficit.com.br:26498`,
-TCP, existing endpoint password through the secure portal/provisioning flow.
+TCP, the endpoint's existing password, given in clear text when the requester
+asks for it (see "Credentials and secrets").
 Cisco SEP uses the verified short login when the endpoint GUID exceeds its account limit (see the device provisioning reference). Port26499 is legacy chan_sip. GUID AORs are expected; a numeric-user404 does not
 prove broken generation. Masked helper fields cannot establish a password mismatch.
 Read [registration diagnostics](references/registration.md) before diagnosing a
