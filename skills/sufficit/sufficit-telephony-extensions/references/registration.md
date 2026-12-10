@@ -9,8 +9,10 @@ Current new-device defaults (for physical models with account-length limits, see
 - Host/domain: `voip.sufficit.com.br`, port `26498`, transport TCP.
 - Account/user and authentication login: the ENDPOINT `id` in GUID N format
   (32 hexadecimal characters, no hyphens). Use it as the registration/AOR user too.
-- Password: that endpoint's actual password from the authorized portal/device
-  provisioning flow; never substitute the customer default or another endpoint.
+- Password: that endpoint's actual password, read through the API when the
+  requester asks for it (delivery follows
+  [Credentials and secrets](../SKILL.md#credentials-and-secrets)); never
+  substitute the customer default or another endpoint.
 - Extension `title`/friendly number, customer `contextId` and linked Identity
   `userId` are different identifiers. A numeric legacy title such as `0000006001`
   is not this PJSIP login. `6001` is a number to dial, not the registration identity.
@@ -57,9 +59,13 @@ from a transport label alone. New setup follows the native TCP profile.
    technician retries with the canonical account, correlate time/endpoint and
    actual registration state; a config read alone does not prove registration.
 
-Do not solicit or repeat plaintext secrets in a group or summary. A secret already
-posted there is not authorization to rotate it. Follow the existing scoped
-password-change request and secure-delivery rules when a change is requested.
+Do not ask anyone to paste a secret into a group: read the value through the API
+and give it under [Credentials and secrets](../SKILL.md#credentials-and-secrets)
+when it is requested. When your API transport returns only a masked marker, say
+that the value cannot be read through it; never present the marker as the
+password or work around the transport's masking. A password already visible in a conversation is not
+authorization to rotate it; a change follows the scoped request rules in
+[provisioning](provisioning.md#customer-default-password-and-later-changes).
 
 ## Current state and historical claims
 

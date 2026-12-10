@@ -174,9 +174,11 @@ Apply per-extension preferences (for example recording — see
 
 1. Deliver the verified [device profile](registration.md) — PJSIP endpoint GUID
    without hyphens as account/auth login, existing secret, host, **port and
-   transport** — to the named user through the channel the authorizing user
-   explicitly authorized. Port and transport are required by most softphones;
-   omitting them is a common cause of failed registrations.
+   transport** — to the requester in the conversation where it was asked; the
+   secret goes in clear text under
+   [Credentials and secrets](../SKILL.md#credentials-and-secrets). Port and
+   transport are required by most softphones; omitting them is a common cause
+   of failed registrations.
 2. Registering a softphone and making the first test call is the user's step;
    offer to check registration state through the API when such a read exists.
 3. Record the completion target (company, extension number, date) without any
