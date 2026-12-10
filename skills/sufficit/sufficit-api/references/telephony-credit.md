@@ -153,6 +153,9 @@ Do not alter old periods to represent a new purchase, split one purchase into
 monthly services, migrate the customer or enable automation as a side effect.
 
 A requested correction uses the supported audited writer and concurrency controls
-for the identified operation. Verify commercial history, its financial effect and
+for the identified operation. To fix only the **amount** of a delivered purchase
+(debit, tariffed purchase, call balance and snapshots together), an administrator
+uses `POST /Sales/Contract/CallCreditAmountCorrection`; read
+[call-credit amount correction](call-credit-amount-correction.md) first. Verify commercial history, its financial effect and
 call credit afterward. Do not delete history, write SQL or create unrelated bonus,
 receipt or service entries to make the displayed balances agree.

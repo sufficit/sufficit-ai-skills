@@ -36,6 +36,10 @@ recurring purchases, recording a commitment or correcting tariffed service histo
 Financial receipts belong exclusively to integrations; agents do not record them.
 A commitment alone does not buy credit or create a service. Do not route this
 request to the generic credits/vouchers wallet or ask whether it means a receipt.
+To fix the **amount** of a purchase already delivered (e.g. 38,99 recorded instead
+of 39,00), administrators use the dedicated correction route described in
+[call-credit amount correction](references/call-credit-amount-correction.md);
+never compensate with a new purchase, bonus or manual SQL.
 
 ## Customer context before every write
 
