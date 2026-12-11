@@ -2,7 +2,7 @@
 name: sufficit-api
 description: "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.10"
+  version: "1.1.11"
 ---
 
 # Sufficit API
@@ -33,9 +33,17 @@ path and status. Avoid exposing unrelated records or raw event payloads.
 At Sufficit, **“lançar saldo” means buying telephony credit**. Read [the telephony
 credit workflow](references/telephony-credit.md) before purchasing, configuring
 recurring purchases, recording a commitment or correcting tariffed service history.
+On a monthly native tariffed trunk the purchase is an extra recharge on the same
+contract: any positive amount in cents is valid, and the commitment is the
+accumulated minimum of the eligible purchases in the cycle, not a per-purchase
+floor. Classify the trunk and confirm the route in the deployed OpenAPI first.
 Financial receipts belong exclusively to integrations; agents do not record them.
 A commitment alone does not buy credit or create a service. Do not route this
 request to the generic credits/vouchers wallet or ask whether it means a receipt.
+To fix the **amount** of a purchase already delivered (e.g. 38,99 recorded instead
+of 39,00), administrators use the dedicated correction route described in
+[call-credit amount correction](references/call-credit-amount-correction.md);
+never compensate with a new purchase, bonus or manual SQL.
 
 ## Customer context before every write
 
