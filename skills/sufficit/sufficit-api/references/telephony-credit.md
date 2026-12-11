@@ -50,7 +50,7 @@ Rules:
    `POST /Sales/CallCreditPurchase` for a monthly trunk: it closes the monthly
    contract (gives it an `end`, status Expired) and creates a second, LegacySales
    six-month tariffed trunk (incident J M CAR, 09/12/2026). If the extra route
-   refuses the amount (for example a value different from the monthly fee), or the
+   rejects a valid amount, or the
    financial balance does not cover it, **stop and tell the manager** with the
    amount, monthly value and balances. Do not change the amount on your own.
 2. **One-off:** use `CallCreditPurchase` and afterwards confirm that the screen
@@ -163,9 +163,12 @@ The engineering command is `EFSalesProvider.PurchaseExtraRecurringCallCredit`,
 exposed for managers as `POST /Sales/CallCreditPurchase/Extra`. Confirm the route
 in the deployed OpenAPI. The body has `contractId`, `catalogId` (the contract's
 catalog), `operationId`, `cutoverId`, `expectedUpdatedUtc` (the contract revision),
-`amount`, `startUtc` (now, whole seconds) and `reason`. The deployed contract
-describes `amount` as equal to the monthly value; if it refuses another amount,
-stop and warn the manager. Send it with the commercial epoch header. Keep the same
+`amount`, `startUtc` (now, whole seconds) and `reason`. The extra accepts any positive monetary amount covered by the available balance.
+The commitment is a minimum across eligible purchases in the same cycle, not a
+minimum or required amount per purchase. For a BRL 39 commitment, BRL 15 leaves
+BRL 24 outstanding; another BRL 24 fulfills it. Further purchases on that trunk
+remain valid and do not change the minimum or schedule. If a deployed version
+rejects a valid amount, stop and report it; never substitute another amount. Send it with the commercial epoch header. Keep the same
 `operationId` and body on retry. If the route is not deployed or refuses the
 request, report that limitation; do not convert the service to a one-off purchase
 or create a second tariffed service to get around it.
