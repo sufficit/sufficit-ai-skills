@@ -2639,7 +2639,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "cc2921bd8201ab4ef1272095058405ae2f6e2efab144d0774405b949a7c5440e",
-      "version": "0.6.3"
+      "version": "0.6.4"
     },
     {
       "id": "hermes-triage",
@@ -2918,7 +2918,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "5c93e564421c937a427ec539a57b81ff83fbf4eaf9ac054d64de7a9b24ce29b7",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "quepasa-production",
