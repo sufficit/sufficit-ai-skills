@@ -1,5 +1,28 @@
 # Device registration and authentication diagnostics
 
+## Is the extension active now?
+
+Report the administrative state (enabled or disabled) separately from device
+registration. In the verified customer context, check **both** the legacy
+FreePBX/chan_sip registration and the current PJSIP contacts for the same
+endpoint’s canonical AOR. A configured peer or AOR is not a registration.
+
+| Evidence at the time checked | Registration conclusion |
+| --- | --- |
+| Valid registration on either protocol | Registered. Name each protocol with positive evidence; report the other lookup separately, even if unavailable. |
+| Both lookups completed for the correct endpoint; neither found a registration | No registration observed on either protocol. |
+| No positive evidence; either lookup failed, was partial or could not be run | Inconclusive. Name the missing lookup; do not report the extension as offline. |
+
+A current valid PJSIP contact marked `NonQualified` (`NonQual`) counts as a
+registration. The label describes OPTIONS monitoring, not registration or
+reachability. Conversely, a missing PJSIP contact does not cancel a positive
+legacy SIP registration.
+
+For multiple extensions, give one row per extension: number, administrative
+state, legacy SIP result, PJSIP result and registration conclusion. Include
+the observation time and zone. Registration does not prove that the device
+will ring, answer or pass audio. A status check needs no configuration change.
+
 ## Canonical PJSIP device profile
 
 The native `EndPointRegistrationProfile` in sufficit-blazor is the device setup
