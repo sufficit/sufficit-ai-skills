@@ -1,5 +1,35 @@
 # Device registration and authentication diagnostics
 
+## Is the extension active now?
+
+Report the administrative state (enabled or disabled) separately from device
+registration. In the verified customer context, check **both** the legacy
+FreePBX/chan_sip registration and the current PJSIP contacts for the same
+endpoint's canonical AOR. Peer and AOR configuration alone cannot establish
+registration.
+
+When available, use `GET /Telephony/EndPoint/Registration` with the verified
+endpoint `id` and customer `contextId`. Check the returned endpoint, timestamp,
+contacts by technology and any node errors. A lookup limited to the numeric
+legacy title can miss the GUID AOR. If the canonical PJSIP lookup is missing,
+report that gap even when the aggregate `registered` flag is false.
+
+| Evidence at the time checked | Registration conclusion |
+| --- | --- |
+| Valid registration on either protocol | Registered. Name each protocol with positive evidence; report the other lookup separately, even if unavailable. |
+| Both lookups completed for the correct endpoint; neither found a registration | No registration observed on either protocol. |
+| No positive evidence; either lookup failed, was partial or could not be run | Inconclusive. Name the missing lookup; do not report the extension as offline. |
+
+A current dynamic PJSIP registration still counts when marked `NonQualified`
+(`NonQual`). This label means OPTIONS monitoring is off. Check the contact's
+expiry and report reachability separately. Exclude static and expired contacts
+as evidence of a current registration.
+
+For multiple extensions, give one row per extension: number, administrative
+state, legacy SIP result, PJSIP result and registration conclusion. Include
+the observation time and zone. Registration does not prove that the device
+will ring, answer or pass audio. A status check needs no configuration change.
+
 ## Canonical PJSIP device profile
 
 The native `EndPointRegistrationProfile` in sufficit-blazor is the device setup

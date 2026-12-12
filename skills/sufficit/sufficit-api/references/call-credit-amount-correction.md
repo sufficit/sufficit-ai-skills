@@ -1,103 +1,69 @@
 # Correcting the amount of a delivered call-credit purchase
 
-`POST /Sales/Contract/CallCreditAmountCorrection` — **administrators only**
-(role `administrator`). Managers, sales managers, internal-permission users and
-integrations receive `403`. Confirm the route in the live OpenAPI with
-`sufficit_api_search` before calling it; until the endpoints release containing it
-is deployed, the route does not exist and the correction must be escalated. The
-body and responses below record the route as designed; once it is published, the
-deployed OpenAPI is the authority for the exact contract.
+Use this workflow only when evidence shows that an identified purchase was
+delivered with the wrong amount. A difference from the monthly commitment alone
+is insufficient. Several eligible purchases can meet the minimum together.
+For a new purchase, follow [telephony credit](telephony-credit.md).
 
-## What it is for
+## Availability and scope
 
-A telephony credit purchase ("lançar saldo", tariffed trunk recharge, monthly
-commitment purchase or extra recharge) was recorded with the **wrong amount**, and
-the credit was already delivered. Examples: R$ 38,99 typed instead of R$ 39,00,
-R$ 39,01 left by a rounding of the old system, a purchase that must match the
-agreed monthly commitment.
+`POST /Sales/Contract/CallCreditAmountCorrection` is an **administrator-only**
+operation. The contract below describes the proposed API. Confirm the route,
+body, preview behavior and authorization in the deployed OpenAPI using
+`sufficit_api_search`. If the route or preview is unavailable, escalate with
+the purchase evidence. Never compensate with SQL, a new purchase, bonus,
+receipt, refund or second service.
 
-One purchase is recorded in several places. Before this route, fixing the amount
-meant editing each of them directly in the production database:
+The correction updates the original debit, purchase and call balance in one
+transaction, along with any linked renewal, activation credit and contract
+snapshots. An increase of R$ 0,01 reduces the financial balance by R$ 0,01
+and increases the call balance by R$ 0,01. The audit records the actor,
+reason and changes. Dates, contract periods and the commitment remain unchanged.
 
-| Record | What changes |
-|---|---|
-| Financial debit (`SERVICO:{purchaseId}`) | `-old` → `-new`; the financial balance moves by the difference |
-| Tariffed purchase (`telb_call_credit_purchases`, plus the legacy `bilhete_recargas` copy) | amount `old` → `new` |
-| Call balance (`telb_balance`) | `+ (new − old)` |
-| Legacy renewal of the purchase, when it exists | amount and its successor snapshot |
-| Activation credit of the purchase, when it exists | credited amount |
-| Contract parameter snapshots that repeat the purchase (extra recharges, legacy renewal snapshot, service lineage) | `Amount`/`Value` of that purchase only |
-| Customer audit (`fina_customer_audits`) | new entry: who, when, why, before/after of every value |
+## Preview and apply
 
-By design, the route changes all of them in **one transaction**: if any record does
-not hold the expected amount, nothing is changed.
-
-## Problems it solves
-
-- A recharge with the wrong amount leaves the monthly commitment `Unfulfilled`
-  (for example 38,99 of 39,00, missing 0,01). The "Compromisso" chip stays pending
-  and the cycle keeps "Aguardando saldo".
-- Reconciliation shows "Compra de créditos não conciliada" or "Financeiro não
-  localizado" because the debit, the purchase and the contract snapshot disagree.
-- The financial balance and the call balance drift by cents with no explanation.
-- Previously the only fix was manual SQL with backup and dry run. The route is designed
-  to do the correction in one step, record who made it and refuse inconsistent states.
-
-## What it does not do
-
-- Does **not** create a purchase, bonus, receipt, refund or second service. For a
-  new top-up use `CallCreditPurchase` / `CallCreditPurchase/Extra`.
-- Does **not** change the monthly commitment value. Use
-  `POST /Telephony/Billing/Commitment/Confirm` for that.
-- Does **not** change the purchase date, expiry, contract periods or which
-  competence a recharge pays.
-- Refuses when the call balance cannot absorb a reduction, meaning the credit was
-  already consumed. Escalate in that case; do not compensate with another entry.
-- Refuses amounts with more than two decimals and equal old/new amounts.
-
-## How to use it
-
-1. Read the evidence first. Use `GET /Sales/Contract/Reconciliation` and
-   `GET /Telephony/Billing/Commitment/Assessment` for the customer, and the
-   recharge history, to identify the **purchase id** and its current amount. The
-   purchase id is the GUID in the financial document `SERVICO:{id}`.
-2. Confirm with the manager which purchase and which correct amount. A difference
-   in favour of the customer, or several purchases, needs an explicit decision.
-3. **Preview** (no `confirm`, writes nothing):
+1. Verify the [customer context](customer-write-context.md) and the contract's
+   owner. Read `GET /Sales/Contract/Reconciliation` for that `contractId` and
+   the recharge history. Match the original purchase GUID in
+   `SERVICO:{purchaseId}` to the debit and delivered credit. Record both
+   balances. Inspect `GET /Telephony/Billing/Commitment/Assessment` for the
+   customer's `contextId` and relevant cycle if applicable.
+2. Confirm the intended purchase and amount with the manager. Stop if the records
+   disagree or more than one purchase could match. Use distinct positive amounts
+   with at most two decimal places and a specific reason of 10 to 500 characters.
+3. **Preview** without `confirm`. The following example assumes the original
+   order explicitly requested R$ 39,00 and only R$ 38,99 was recorded.
 
    ```http
    POST /Sales/Contract/CallCreditAmountCorrection
+   Content-Type: application/json
+
    {
      "operationId": "<new GUID, reuse on retry>",
      "contextId": "<customer GUID>",
      "purchaseId": "<purchase GUID>",
      "expectedAmount": 38.99,
      "newAmount": 39.00,
-     "reason": "Recarga lançada com 38,99; o compromisso mensal é 39,00 (pedido do gestor)"
+     "reason": "Pedido original de R$ 39,00 registrado como R$ 38,99"
    }
    ```
 
-   The response lists `amountBefore/After`, `difference`, `financialRecordCode`,
-   financial and call balances before/after, and `changed` (rows per record kind).
-   Show this to the administrator.
-4. **Apply** the same body with `?confirm=true`. Retrying with the same
-   `operationId` and body returns the first result and does not apply twice. The
-   same `operationId` with a different body is refused.
-5. Verify independently: reconciliation of the cycle (`Matched`), commitment
-   assessment (`Fulfilled` when it now covers the commitment), financial and call
-   balances, and the customer's services screen.
+4. Check that the result is a preview. Show the administrator the before and
+   after amounts, difference, financial record code, balances and affected
+   records. Stop on any unexpected change. A preview alone does not authorize
+   application.
+5. **Apply** only with explicit authorization for that preview. Send the same
+   body with `?confirm=true`. Preserve the original `operationId` and body on
+   retry. After an uncertain result, reconcile that operation before retrying.
+6. Independently verify the purchase, debit, call balance, financial balance,
+   audit and linked records. Recheck the cycle assessment when applicable.
+   Report the actual outcome, including any remaining shortfall.
 
-## Responses
+## Refusals
 
-- `200`: preview or applied result.
-- `400`: invalid body (amounts, reason of 10..500 characters, missing ids).
-- `403`: not an administrator. Report it; do not retry with another credential.
-- `409`: state disagrees (debit not found or not unique, purchase/renewal/activation
-  with another amount, balance changed concurrently, credit already consumed).
-  Read the state again; do not retry blindly.
-
-## Origin
-
-Created after a customer case (Dec/2026). A R$ 38,99 recharge on a R$ 39,00
-monthly tariffed commitment, and older purchases at R$ 39,01, had to be fixed by
-direct database edits in seven places.
+- `400` indicates invalid identifiers, amounts or reason. Check the contract.
+- `403` indicates insufficient authority. Report it and stop.
+- `409` can indicate a missing or duplicate debit, mismatched amounts, concurrent
+  change, reused operation ID with different data or insufficient remaining
+  call credit for a reduction. Re-read the state and escalate unresolved
+  differences. Do not manufacture a balancing entry.

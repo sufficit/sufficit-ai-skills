@@ -37,33 +37,26 @@ prices consumption; it is not the purchase amount or monthly commitment.
 
 ## Classify the tariffed trunk before buying (mandatory)
 
-Before any "lançar saldo", read the customer's current `TRONCO TARIFADO` contract(s)
-(`GET /Sales/Contract/Search` with the customer `ContextId`) and classify it:
+Read `GET /Sales/Contract/Search` for the verified customer `ContextId`. Check
+status, effective dates, funding model and recurrence of each `TRONCO TARIFADO`.
+Confirm the recurrence from the contract, including `billing.recurrence.v1`
+when present. Six months of credit validity alone cannot establish the model.
 
-| Model | Evidence | Only allowed writer |
+| Model | Evidence | Purchase flow |
 |---|---|---|
-| **Monthly** (mensal) | `source: Native`, `end: null`, monthly due day / `nextDueDate`, usually `automationEnabled: true` | `POST /Sales/CallCreditPurchase/Extra` on that same contract |
-| **One-off** (avulso, 6 months) | `source: LegacySales` or a finite `end` about six months after `start` | `POST /Sales/CallCreditPurchase` |
+| Monthly (mensal) | Active native prepaid contract, recurring monthly schedule and due day | [Extra recharge on the same contract](#extra-recharge-on-a-monthly-tariffed-trunk) |
+| Native on demand (avulso) | Active native prepaid contract with recurrence off | Use the supported quick recharge on the same contract if eligible. |
+| Legacy one-off (avulso) | Confirmed non-recurring `LegacySales` service | Check support for `POST /Sales/CallCreditPurchase` and verify the replacement leaves a single active one-off trunk. |
 
-Rules:
+Never use `POST /Sales/CallCreditPurchase` on a monthly trunk. It can close the
+monthly contract and create a six-month legacy service. If several trunks are
+active or the model is unclear, stop and resolve the ambiguity first. With no
+existing service, check the initial-service flow separately.
 
-1. **Monthly:** use only the extra recharge on the same contract, for the amount
-   the manager asked for; follow
-   [the extra recharge rules](#extra-recharge-on-a-monthly-tariffed-trunk). Never call
-   `POST /Sales/CallCreditPurchase` for a monthly trunk: it closes the monthly
-   contract (gives it an `end`, status Expired) and creates a second, LegacySales
-   six-month tariffed trunk. If the financial balance does not cover it, or the
-   route refuses the amount, **stop and tell the manager** with the
-   amount, monthly value and balances. Do not change the amount on your own, and
-   never replace the recharge with a one-off purchase or a second trunk.
-2. **One-off:** use `CallCreditPurchase` and afterwards confirm that the screen
-   still shows exactly one active tariffed trunk (the previous one-off is replaced).
-3. If more than one active tariffed contract exists, or the model is ambiguous,
-   stop and ask before buying.
-4. After any purchase, re-read the contracts. If a monthly contract was closed or a
-   second tariffed trunk appeared, **stop and report it to the manager**. Never try
-   to fix it by creating bonuses, receipts, one-off services, deleting contracts or
-   buying again; the correction is an engineering task.
+After a purchase, re-read the contracts. If the monthly contract closed or
+another trunk appeared, stop and report the discrepancy to the manager. Preserve
+the original operation for investigation. Do not delete a contract, buy again,
+or create a bonus, receipt or separate service to offset the error.
 
 ## Make one credit purchase
 
@@ -72,30 +65,28 @@ Rules:
    Match the requested resource: ordinary outbound and toll-free/0800 credit
    must not be silently substituted. A billed 0800 number or a confirmed
    commitment is not evidence of a delivered top-up.
-2. Discover the live purchase operation and inspect its body and authority headers.
-   The known ordinary one-off writer is `POST /Sales/CallCreditPurchase` (one-off
-   trunks only); it coordinates funding and creation of the corresponding
-   service. Do not replace it with independent writes to the balance, a generic
-   credits wallet, or a second service-creation call. If the requested resource
-   is unsupported by the discovered writer, report that concrete limitation
-   rather than buying another kind of credit.
+2. Discover the operation for that model in the deployed OpenAPI. Check its
+   authority, request body and amount limits. The legacy one-off writer
+   coordinates funding and service creation. Do not write to the balance, a
+   generic credits wallet or another service separately. Stop if the selected
+   operation cannot handle the requested resource.
 3. Determine the amount from the request. Use the requested instant or the current
    instant for a purchase requested now, keeping UTC on the wire. Do not backdate
    to an old service's end or infer the amount from a commitment, tariff, balance
    or last purchase. Resolve only materially missing customer/amount/resource data.
-4. Keep one `operationId` and the same payload for this purchase. The current
-   writer also requires `cutoverId` and the commercial authority headers. Obtain
-   them through the [commercial session flow](sales.md#renewing-a-legacy-monthly-service),
-   not from the user. Supply headers as headers. On authority/revision conflict,
-   read fresh state and reconcile before another write; never change operation
-   identity to escape a conflict.
+4. Keep one `operationId` and the same payload for this purchase. Obtain any
+   required `cutoverId` and authority headers through the
+   [commercial session flow](sales.md#renewing-a-legacy-monthly-service).
+   Use only fields and headers required by the selected operation. On an
+   authority or revision conflict, read fresh state and reconcile before another
+   write. Never change operation identity to escape a conflict.
 5. There is no "trust recharge" (owner, 13/11/2026). A customer who must keep making
    calls, or receiving 0800 calls, without credit gets a negative call limit, set by a
    manager ("Limite de créditos"). Never issue a recharge without funds to cover that need.
    Follow the live writer's payer/funding policy. Do not set `allowWithoutBalance`
    merely because the caller is a manager; purchasing without balance requires
    an explicit authorized exception. Do not invent a payment or financial bonus.
-   The ordinary writer needs a previous tariffed service. If it reports that the
+   The legacy writer needs a previous tariffed service. If it reports that the
    customer has none, inspect the supported initial-service creation flow; do not
    create a dummy predecessor or copy another customer's service.
 6. After the write, independently verify the operation/service identity, amount,
@@ -151,69 +142,49 @@ below zero and the financial balance is positive:
    debit an already paid competence again.
 2. Put the remaining financial balance into call credit on the tariffed service.
    On a one-off trunk, do it only when the tariffed recharges have always had
-   the same value, buying whole recharges of that value. On a monthly trunk (a
-   commitment with automatic renewal) the leftover becomes an **extra recharge**
-   on the same contract for the leftover amount itself, with no same-value or
-   whole-multiple restriction; follow
-   [the extra recharge rules](#extra-recharge-on-a-monthly-tariffed-trunk).
+   the same value, buying whole recharges of that value. On a monthly trunk,
+   use the remaining amount for an [extra recharge on the same contract](#extra-recharge-on-a-monthly-tariffed-trunk)
+   within the operation's limits.
 3. On a one-off trunk, if the recharge values differ, or the leftover is not a
    whole multiple of that value, do not choose an amount. Warn the manager with
    the balance, the past values and the services already renewed.
 
 ## Extra recharge on a monthly tariffed trunk
 
-Owner rule (11/12/2026). On a monthly native trunk, “lançar saldo” is only an
-extra recharge on the **same contract** through
-`POST /Sales/CallCreditPurchase/Extra` (engineering command
-`EFSalesProvider.PurchaseExtraRecurringCallCredit`), exposed for managers. The
-monthly schedule, periods and commitment stay unchanged. Each extra recharge is
-listed in the contract parameter `billing.extra-call-credits.v1` (id, amount,
-start, expiration). The services table then shows a second value line: "Neste ciclo:
-R$ X do compromisso + R$ Y a mais".
+A manager can request a positive amount below, equal to or above the monthly
+commitment, even after meeting it. Preserve the schedule, periods and commitment.
+For a R$ 39,00 commitment, eligible purchases of R$ 15,00 and R$ 24,00 in the same
+cycle meet the minimum. Check `GET /Telephony/Billing/Commitment/Assessment`
+for the relevant cycle and customer. A shortfall alone does not authorize a
+purchase or a change to the requested amount.
 
-**Amount.** Any positive amount in cents (at least R$ 0,01, two decimals) that
-the manager asks for is a valid extra recharge under this rule: smaller than,
-equal to or greater than the monthly commitment, and also when the commitment
-of the current cycle is already fulfilled; the purchase only adds call credit.
-Examples for a R$ 39,00 monthly commitment: one extra recharge of R$ 39,00, or
-R$ 15,00 now and R$ 24,00 later.
+Choose one supported operation **before** submitting. Confirm its availability,
+permissions, limits and contract in the deployed OpenAPI.
 
-**What the commitment is.** The minimum accumulated across the eligible
-purchases of that cycle, not a floor for each purchase. R$ 39,00 is met by one
-R$ 39,00 purchase or by R$ 15,00 + R$ 24,00; no single purchase has to be at
-least R$ 39,00. Do not refuse a smaller amount for not reaching the commitment
-and do not inflate a requested amount to match it. Read
-`GET /Telephony/Billing/Commitment/Assessment` for cycle evidence; an already
-fulfilled cycle does not block an extra recharge.
+- **Quick recharge.** For a manager requesting a variable amount, check
+  `GET /Sales/QuickRecharge?customerId=<GUID>`. Require `available` and match
+  `contractId` to the customer's single eligible native prepaid trunk. Check the
+  payer, funding and `maxAmount`. The suggested amount is optional. The current
+  `POST /Sales/QuickRecharge` takes `customerId`, `amount` (positive, up to two
+  decimal places) and `operationId`. The server resolves the commercial authority.
+  With a negative call balance, it may allocate part of the recharge to earlier
+  cycles. Reconcile the sum of the parts against the requested amount.
+- **Contract-specific extra.** `POST /Sales/CallCreditPurchase/Extra` requires
+  an eligible automated recurring contract. The implementation checks equality
+  with the monthly value. Use only for an amount the deployed operation accepts,
+  with the current contract revision, catalog, cutover and commercial epoch
+  header. Never round or increase a request to satisfy this check.
 
-**Before writing.** This document does not state that the route is deployed and
-does not fix its payload. Confirm support in the deployed OpenAPI: that the
-route exists, its request body, its authority headers and any amount rule it
-declares. The route's own description may still repeat the older same-value
-rule; the amount rule above supersedes that guidance, but a refusal from the
-deployed route is a limitation to report, not to work around. Build the payload
-only from what the live document declares, never from this page or from memory,
-and take the exact names, types and required fields there. Keep one
-`operationId` and the same body on retry and send the authority headers the
-document declares (the commercial epoch header in the current flow). If the
-route is not deployed, or refuses the requested amount, stop and report that
-limitation to the manager instead of working around it.
+If funding is insufficient, the operation is unavailable or the server rejects
+the request, stop and tell the manager the reason, requested amount, monthly
+value and balances. Do not switch writers after a refusal or uncertain response,
+split a request to bypass a limit, or substitute a one-off purchase.
 
-**Insufficient financial balance.** Stop and tell the manager the amount, the
-monthly value and the balances. Never improvise: no one-off
-`CallCreditPurchase`, no second tariffed trunk, no bonus or manufactured
-receipt, and no amount change on your own.
-
-**After writing.** The extra purchase is funded from the shared balance and
-posted on the Brasília civil day. It is delivered by the same funded outbox as
-the monthly cycle. Delivery can be refused while the posting date is still in
-the future; in that case, resume the same suspended event after it becomes due
-and never issue a new purchase. Independently verify that the financial debit
-and the delivered call credit equal the **requested** amount, not the monthly
-value, that the call balance reflects it, and that the contract is still the
-single monthly tariffed trunk. If the debit or the credit differs from the
-request, stop and report it; do not issue another purchase to adjust the
-difference.
+Verify the original contract and its `billing.extra-call-credits.v1` entries,
+the actual debit and funding, delivered credits and resulting call balance.
+Posting follows the Brasília civil day. If delivery is pending, check the same
+operation after it becomes due. Report a mismatch or unresolved delivery
+without issuing a second purchase.
 
 ## Preserve service history
 
@@ -223,9 +194,8 @@ Do not alter old periods to represent a new purchase, split one purchase into
 monthly services, migrate the customer or enable automation as a side effect.
 
 A requested correction uses the supported audited writer and concurrency controls
-for the identified operation. To fix only the **amount** of a delivered purchase
-(debit, tariffed purchase, call balance and snapshots together), an administrator
-uses `POST /Sales/Contract/CallCreditAmountCorrection`; read
-[call-credit amount correction](call-credit-amount-correction.md) first. Verify commercial history, its financial effect and
-call credit afterward. Do not delete history, write SQL or create unrelated bonus,
-receipt or service entries to make the displayed balances agree.
+for the identified operation. To fix the **amount** of a delivered purchase,
+follow [call-credit amount correction](call-credit-amount-correction.md) and
+check availability before taking any action. Verify commercial history, its
+financial effect and call credit afterward. Do not delete history, write SQL
+or create unrelated bonus, receipt or service entries to make balances agree.

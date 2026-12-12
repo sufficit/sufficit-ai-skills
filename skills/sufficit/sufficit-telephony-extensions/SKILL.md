@@ -1,8 +1,8 @@
 ---
 name: sufficit-telephony-extensions
-description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
+description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.11.2"
+  version: "0.12.1"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -105,8 +105,9 @@ extension title or customer GUID. New-device profile: `voip.sufficit.com.br:2649
 TCP, existing endpoint password through the secure portal/provisioning flow.
 Cisco SEP uses the verified short login when the endpoint GUID exceeds its account limit (see the device provisioning reference). Port26499 is legacy chan_sip. GUID AORs are expected; a numeric-user404 does not
 prove broken generation. Masked helper fields cannot establish a password mismatch.
-Read [registration diagnostics](references/registration.md) before diagnosing a
-registration failure or proposing a credential reset.
+Check [current registration on both protocols](references/registration.md#is-the-extension-active-now)
+before reporting a device offline, diagnosing a registration failure or proposing
+a credential reset.
 When the registering device is the customer's own ONT/ATA and its SIP line must
 be read or corrected remotely (direct IP or customer VPN), follow
 [customer-equipment-access](../customer-equipment-access/SKILL.md); that device
@@ -114,6 +115,9 @@ work is first-level support, the PBX confirmation stays with N2.
 
 ## NAT and video
 
+For silent or one-way calls, compare the affected call with the
+[`*43` echo test](references/nat-and-video.md#echo-test-for-silent-or-one-way-calls)
+before recommending a network change.
 One-way audio or video, the CGNAT switch and video codecs (SIP devices and the Chrome
 softphone) are explained in [nat-and-video.md](references/nat-and-video.md).
 Silent or one-way audio only on calls forwarded between voice servers, and the per-extension

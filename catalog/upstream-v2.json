@@ -2638,8 +2638,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "cc2921bd8201ab4ef1272095058405ae2f6e2efab144d0774405b949a7c5440e",
-      "version": "0.6.3"
+      "contentSha256": "e35154d3274fd0469cdf154526df3118480d9fd948d266daa4115c8d9cce3dc5",
+      "version": "0.6.4"
     },
     {
       "id": "hermes-triage",
@@ -2904,7 +2904,7 @@
     {
       "id": "quepasa-api",
       "name": "quepasa-api",
-      "description": "Use the QuePasa HTTP API (gateway WhatsApp in Go) the right way — send text and media, list conversations and groups, manage groups, read and set the options of a session, download shared media and contacts, check history and configure/interpret webhooks — with the session token (X-QUEPASA-TOKEN) and never the user key outside your scope. Use when the request involves QuePasa, WhatsApp via gateway, WhatsApp groups, Hermes/Chatwoot message or integration webhooks with QuePasa. Version 0.2.0.",
+      "description": "Use the QuePasa HTTP API (gateway WhatsApp in Go) the right way — send text and media, list conversations and groups, manage groups, read and set the options of a session, download shared media and contacts, check history and configure/interpret webhooks — with the session token (X-QUEPASA-TOKEN) and never the user key outside your scope. Use when the request involves QuePasa, WhatsApp via gateway, WhatsApp groups, Hermes/Chatwoot message or integration webhooks with QuePasa.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/quepasa/api",
       "tags": [
         "quepasa",
@@ -2917,8 +2917,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "5c93e564421c937a427ec539a57b81ff83fbf4eaf9ac054d64de7a9b24ce29b7",
-      "version": "0.2.0"
+      "contentSha256": "c28cc1e6bac5e1e24614e4bf5e43633bb16e485fbcaca8f4a4c6a3c5129a6f02",
+      "version": "0.2.1"
     },
     {
       "id": "quepasa-production",
@@ -3039,7 +3039,7 @@
     {
       "id": "sufficit-api",
       "name": "sufficit-api",
-      "description": "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI.",
+      "description": "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "tags": [
         "sufficit",
@@ -3060,8 +3060,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "7757c095df293c47c20de838698731aabec718c1dd0955cccd70459815b8c6e0",
-      "version": "1.1.11"
+      "contentSha256": "fa65c5049742eba2417886cb0cef8e36e41c32e54a1c69c83b6b48c8c5ce84bf",
+      "version": "1.1.13"
     },
     {
       "id": "sufficit-campaigns",
@@ -3300,7 +3300,7 @@
     {
       "id": "sufficit-service-reconciliation",
       "name": "sufficit-service-reconciliation",
-      "description": "Reconcile Sufficit customer service cycles and financial history: consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação or cobrança de representante. Requires evidence and independent before/after validation; does not authorize new payments, call credit or unrelated code changes.",
+      "description": "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-service-reconciliation",
       "tags": [
         "sufficit",
@@ -3314,8 +3314,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "version": "1.0.0",
-      "contentSha256": "a7afa72231fce82fab855050391ddb559a0abde7b378a94dab513fbeefbfc297"
+      "version": "1.0.1",
+      "contentSha256": "20dda3ede3a164ef9ffcb525fce4e95bf2598aeba35a06afa304eb57fa6fbe91"
     },
     {
       "id": "sufficit-support",
@@ -3358,7 +3358,7 @@
     },
     {
       "id": "sufficit-telephony-extensions",
-      "description": "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal or ligar/desligar gravacao. Not for raw Asterisk PJSIP peer files.",
+      "description": "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "tags": [
         "sufficit",
@@ -3373,8 +3373,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "809433aa7c2e42cb54ed699d332ece33d3d4c18868a3e95b616c2366096ad8fe",
-      "version": "0.11.2"
+      "contentSha256": "2d19b563d65640a2bcada5ba4e8e55d07a1b945529410d1ac8511d50818c220e",
+      "version": "0.12.1"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -3596,7 +3596,7 @@
     },
     {
       "id": "sufficit-telephony-n1-support",
-      "description": "Briefing for customer-facing N1 telephony support agents bound to one verified customer: hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence) and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles musica de espera or routine telephony requests for the conversation's customer.",
+      "description": "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "tags": [
         "sufficit",
@@ -3610,8 +3610,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "e40f11f9d9a803f4edb26992d00e9c3da18f50a73e780862d105fcc8fbe187e8",
-      "version": "1.1.2"
+      "contentSha256": "1ffbeeb09d4538cee9712d4368cc86fc561cd9e8747ad8a838f99e794e08fe35",
+      "version": "1.2.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

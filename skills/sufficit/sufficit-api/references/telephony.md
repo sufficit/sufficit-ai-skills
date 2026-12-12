@@ -124,6 +124,29 @@ verificar a operação disponível. Enfileiramento não comprova entrega.
 
 ## Gravações de chamadas e envio por WhatsApp
 
+### Resposta na conversa de origem
+
+1. Confirme a empresa, a autorização de acesso, o período e a chamada no histórico.
+   Se houver mais de uma correspondência, esclareça qual delas foi solicitada.
+2. Copie o `linkedid` completo e consulte `GET /Telephony/Call/Records` com
+   `contextid` e `linkedid`. Confira as pernas da chamada. Use o `recordingfile`
+   da perna correta no parâmetro `URL` de `GET /Telephony/Recording`, conforme o
+   OpenAPI ativo. Confira se a resposta contém áudio válido e não vazio da
+   chamada selecionada. Uma falha de consulta não prova ausência de gravação.
+3. Antes de enviar, valide a autorização para compartilhar o áudio com os
+   participantes da conversa. Confira a origem nos dados do atendimento.
+   No [Hermes](../../../hermes/api/SKILL.md#call-recording-attachments), anexe o
+   áudio na mesma conta e conversa. No [QuePasa direto](../../../quepasa/api/SKILL.md#send-message),
+   mantenha a sessão e o identificador do chat. Se a origem for incerta, pare
+   e esclareça. Não escolha pelo nome ou telefone nem troque de canal após falha.
+4. Confira a mensagem e o anexo no retorno do canal. Só confirme entrega ao
+   destinatário quando houver recibo de entrega. Em caso de dúvida, consulte
+   o histórico antes de tentar novamente.
+
+### Envio a um destino cadastrado explicitamente solicitado
+
+Use este fluxo quando a pessoa pedir envio a um destino cadastrado.
+
 Para enviar uma gravação do histórico: consulte `history` com `recordedOnly=true`
 e `period=last7days` (somente chamadas com gravação) e use o `callId` retornado.
 Não pergunte antes de ampliar para sete dias; sem resultado, peça a data. Confirme a
