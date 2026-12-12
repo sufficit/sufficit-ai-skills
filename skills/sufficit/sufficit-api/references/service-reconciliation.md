@@ -19,7 +19,11 @@ customer commercial status. A manager's belief that current services are prepaid
 does not reclassify expired historical agreements. Keep explicit later corrections
 ahead of earlier instructions; do not blend superseded calendar proposals.
 
-For a paid customer without call balance, follow the [advance renewal rule](telephony-credit.md#advance-renewal-for-a-paid-customer-without-call-balance): renew fixed services first, then turn the leftover into same-value recharges, or warn the manager.
+For a paid customer without call balance, follow the
+[advance renewal rule](telephony-credit.md#advance-renewal-for-a-paid-customer-without-call-balance).
+Renew fixed services first. Use whole same-value recharges on a one-off trunk
+or [recharge the leftover on the monthly contract](telephony-credit.md#extra-recharge-on-a-monthly-tariffed-trunk)
+within the supported limits. Report any restriction to the manager.
 
 Credit expiry of up to six months is not a purchase cadence. Evidence of monthly
 payments/comments can establish an agreed monthly service, but neither credit
