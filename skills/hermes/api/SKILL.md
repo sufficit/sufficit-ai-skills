@@ -245,7 +245,12 @@ instance:
 
 ## Call recording attachments
 
-When the request arrived in Hermes, use the source account and conversation from the request. Recover and verify the audio using [Sufficit telephony](../../sufficit/sufficit-api/references/telephony.md). For an authorized reply, read the conversation and attach the file using the Hermes attachment operation. Check the returned message and attachment before reporting acceptance. Do not bypass the ticket by sending directly through its WhatsApp gateway.
+Read the originating Hermes conversation and verify the account, customer and
+authorization to reply. Recover and check the audio using
+[Sufficit telephony](../../sufficit/sufficit-api/references/telephony.md#resposta-na-conversa-de-origem).
+Attach it to the same conversation using the authorized Hermes operation.
+Check the returned message and attachment before reporting acceptance.
+Keep the reply in Hermes even if the inbox uses a WhatsApp gateway.
 
 ## Conversations and notes
 

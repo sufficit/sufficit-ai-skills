@@ -57,6 +57,36 @@ relationships are exceptions to investigate, not authority to invent a payer or
 reactivate a former representative. A business successor is not automatically the
 current responsible party for every former represented customer.
 
+## Restoring direct billing
+
+Confirm the customer and the exact scope of the request. Read both controls
+before writing. Each requires its own permission. Check the deployed schema
+and follow the [customer write safeguards](customer-write-context.md).
+
+1. Read `GET /Sales/Customers/{contextId}/DirectBillingPolicy` for `enabled`
+   and `revision`. Read [assignments](sales.md#managing-representatives-management-only)
+   for that customer with `includeEnded=true`. Match customer, representative,
+   assignment ID, roles and effective dates. Separate current, ended and
+   scheduled links. Flag a scheduled payer that could block future issuance.
+2. If authorized to end the current payer-only link (`roles=2`), use
+   `DELETE /Sales/Representatives/Assignments?id={assignmentId}&reason={reason}`.
+   This ends the link and retains history. Leave referrals (`roles=1`) alone.
+   For `roles=3`, ending the entire link also ends the referral. To remove
+   only the payer role, use an authorized referral-only replacement with
+   the same representative, share and commission policy. Resolve the decision
+   for ongoing periods before submitting `replaceAssignmentId` and `inProgress`.
+3. If authorized to enable a disabled policy, POST to the same policy route
+   with the matching `contextId`, `enabled=true`, the current `expectedRevision`
+   and a stable `requestId` for that change. Skip completed changes. On a
+   conflict or uncertain result, reread both controls before deciding what
+   remains. Report any partial completion.
+4. Verify the saved revision, assignment end and reason where applicable.
+   Preserve other customers' links to this representative. Record the effective
+   time and evidence, distinguishing a reported reason from independent checks.
+   Recheck [payer readiness](bank-slips.md#direct-billing-blocks) on the original
+   customer. Report any remaining failed checks separately. Do not issue a test
+   boleto or alter existing charges, payments or contracts.
+
 ## Cancellation preserves the representative relationship
 
 Canceling a customer or service does not automatically end its representative or

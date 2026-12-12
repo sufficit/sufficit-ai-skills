@@ -62,7 +62,12 @@ QuePasa publishes the current reference, with a machine-readable `contract.json`
 
 ## Send message
 
-For a recording requested directly through QuePasa, recover and verify the audio using [Sufficit telephony](../../sufficit/sufficit-api/references/telephony.md). For the authorized reply use the originating session and chat, not a group selected by display name. A request received in Hermes stays in its [Hermes conversation](../../hermes/api/SKILL.md#call-recording-attachments), even when QuePasa backs the inbox.
+For a recording requested directly through QuePasa, recover and verify the audio using
+[Sufficit telephony](../../sufficit/sufficit-api/references/telephony.md#resposta-na-conversa-de-origem).
+Send the authorized attachment using the originating session and chat ID.
+A request received in Hermes stays in its
+[Hermes conversation](../../hermes/api/SKILL.md#call-recording-attachments),
+even when QuePasa backs the inbox.
 
 Before an authorized text send to a person, apply [human-readable notification guidance](../../sufficit/clear-technical-writing/references/notifications.md) when drafting an incident notice or support request. Use WhatsApp `*bold*` titles, real newlines, blank lines and short blocks; do not send a dense diagnostic dump. Review the exact `text` payload before sending. A request to improve future formatting does not authorize resending or editing an existing message.
 

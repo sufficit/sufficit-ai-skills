@@ -124,14 +124,28 @@ verificar a operação disponível. Enfileiramento não comprova entrega.
 
 ## Gravações de chamadas e envio por WhatsApp
 
-Para responder a um pedido de áudio na conversa de origem:
+### Resposta na conversa de origem
 
-1. Confirme o contexto, período e filtro do pedido no histórico. Copie o `linkedid` da chamada selecionada sem redigitar ou truncar. Consulte `/Telephony/Call/Records` com `contextid` e `linkedid`; confira as pernas da chamada e use o `recordingfile` retornado para baixar o áudio por `GET /Telephony/Recording`, conforme o contrato vigente. Confirme que a resposta contém áudio não vazio e corresponde à chamada pedida. Um erro de consulta não prova que a chamada não foi gravada.
-2. No envio autorizado, o próprio agente usa a origem já presente no pedido. No [Hermes](../../../hermes/api/SKILL.md), anexe no mesmo atendimento. No [QuePasa direto](../../../quepasa/api/SKILL.md#send-message), envie a mídia na mesma sessão e conversa. Não pergunte qual sistema usar se a origem já é conhecida; não deduza a origem pelo telefone, nem troque de canal se o anexo falhar. Download não comprova envio: confira o retorno do canal antes de confirmar.
+1. Confirme a empresa, a autorização de acesso, o período e a chamada no histórico.
+   Se houver mais de uma correspondência, esclareça qual delas foi solicitada.
+2. Copie o `linkedid` completo e consulte `GET /Telephony/Call/Records` com
+   `contextid` e `linkedid`. Confira as pernas da chamada. Use o `recordingfile`
+   da perna correta no parâmetro `URL` de `GET /Telephony/Recording`, conforme o
+   OpenAPI ativo. Confira se a resposta contém áudio válido e não vazio da
+   chamada selecionada. Uma falha de consulta não prova ausência de gravação.
+3. Antes de enviar, valide a autorização para compartilhar o áudio com os
+   participantes da conversa. Confira a origem nos dados do atendimento.
+   No [Hermes](../../../hermes/api/SKILL.md#call-recording-attachments), anexe o
+   áudio na mesma conta e conversa. No [QuePasa direto](../../../quepasa/api/SKILL.md#send-message),
+   mantenha a sessão e o identificador do chat. Se a origem for incerta, pare
+   e esclareça. Não escolha pelo nome ou telefone nem troque de canal após falha.
+4. Confira a mensagem e o anexo no retorno do canal. Só confirme entrega ao
+   destinatário quando houver recibo de entrega. Em caso de dúvida, consulte
+   o histórico antes de tentar novamente.
 
 ### Envio a um destino cadastrado explicitamente solicitado
 
-O fluxo abaixo não identifica a origem do pedido e não substitui a resposta na conversa de origem.
+Use este fluxo quando a pessoa pedir envio a um destino cadastrado.
 
 Para enviar uma gravação do histórico: consulte `history` com `recordedOnly=true`
 e `period=last7days` (somente chamadas com gravação) e use o `callId` retornado.
