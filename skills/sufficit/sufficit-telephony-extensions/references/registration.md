@@ -1,5 +1,35 @@
 # Device registration and authentication diagnostics
 
+## Is the extension active now?
+
+Report the administrative state (enabled or disabled) separately from device
+registration. In the verified customer context, check **both** the legacy
+FreePBX/chan_sip registration and the current PJSIP contacts for the same
+endpoint's canonical AOR. Peer and AOR configuration alone cannot establish
+registration.
+
+When available, use `GET /Telephony/EndPoint/Registration` with the verified
+endpoint `id` and customer `contextId`. Check the returned endpoint, timestamp,
+contacts by technology and any node errors. A lookup limited to the numeric
+legacy title can miss the GUID AOR. If the canonical PJSIP lookup is missing,
+report that gap even when the aggregate `registered` flag is false.
+
+| Evidence at the time checked | Registration conclusion |
+| --- | --- |
+| Valid registration on either protocol | Registered. Name each protocol with positive evidence; report the other lookup separately, even if unavailable. |
+| Both lookups completed for the correct endpoint; neither found a registration | No registration observed on either protocol. |
+| No positive evidence; either lookup failed, was partial or could not be run | Inconclusive. Name the missing lookup; do not report the extension as offline. |
+
+A current dynamic PJSIP registration still counts when marked `NonQualified`
+(`NonQual`). This label means OPTIONS monitoring is off. Check the contact's
+expiry and report reachability separately. Exclude static and expired contacts
+as evidence of a current registration.
+
+For multiple extensions, give one row per extension: number, administrative
+state, legacy SIP result, PJSIP result and registration conclusion. Include
+the observation time and zone. Registration does not prove that the device
+will ring, answer or pass audio. A status check needs no configuration change.
+
 ## Canonical PJSIP device profile
 
 The native `EndPointRegistrationProfile` in sufficit-blazor is the device setup
@@ -59,12 +89,11 @@ from a transport label alone. New setup follows the native TCP profile.
    technician retries with the canonical account, correlate time/endpoint and
    actual registration state; a config read alone does not prove registration.
 
-Do not ask anyone to paste a secret into a group: read the value through the API
-and give it under [Credentials and secrets](../SKILL.md#credentials-and-secrets)
-when it is requested. When your API transport returns only a masked marker, say
-that the value cannot be read through it; never present the marker as the
-password or work around the transport's masking. A password already visible in a conversation is not
-authorization to rotate it; a change follows the scoped request rules in
+For a requested SIP password, follow
+[Credentials and secrets](../SKILL.md#credentials-and-secrets). If the API
+returns only a masked marker, report that the value is unavailable. Never
+present a marker as a password or bypass masking. An exposed password does
+not authorize rotation. For a requested change, follow
 [provisioning](provisioning.md#customer-default-password-and-later-changes).
 
 ## Current state and historical claims

@@ -110,10 +110,9 @@ Follow [provisioning.md](provisioning.md) once per intended number. Reuse correc
 existing endpoints without changing their passwords, even when they differ from
 the customer default. Keep stable request IDs,
 confirm reads after each effect, and stop on a concrete failure. A partial result
-is resumable, not a reason to delete/recreate everything. Give a SIP password in
-clear text, in the conversation, when it is asked for (see
-[Credentials and secrets](../SKILL.md#credentials-and-secrets)); keep passwords
-out of shared summaries and audit records.
+is resumable, not a reason to delete/recreate everything. Keep passwords out
+of onboarding reports and audit records. Handle any explicit SIP password
+request separately under [Credentials and secrets](../SKILL.md#credentials-and-secrets).
 
 After the FreePBX-backed creation batch, apply `fwconsole reload` once and verify
 each SIP peer and PJSIP endpoint as required by the

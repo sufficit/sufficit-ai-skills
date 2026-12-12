@@ -2,7 +2,7 @@
 name: hermes-api
 description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
 metadata:
-  version: "0.6.3"
+  version: "0.6.4"
 ---
 
 # Hermes API
@@ -242,6 +242,15 @@ instance:
   extension (`.jpg`, `.png`, `.webp`) and pass that `type=` to curl.
 - Verify: the response, or a new `GET /api/v1/profile`, must show a new `avatar_url`.
   Report success only after this check, per instance.
+
+## Call recording attachments
+
+Read the originating Hermes conversation and verify the account, customer and
+authorization to reply. Recover and check the audio using
+[Sufficit telephony](../../sufficit/sufficit-api/references/telephony.md#resposta-na-conversa-de-origem).
+Attach it to the same conversation using the authorized Hermes operation.
+Check the returned message and attachment before reporting acceptance.
+Keep the reply in Hermes even if the inbox uses a WhatsApp gateway.
 
 ## Conversations and notes
 

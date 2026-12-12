@@ -1,8 +1,8 @@
 ---
 name: sufficit-telephony-extensions
-description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
+description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -102,12 +102,13 @@ legacy SIP peers and PJSIP endpoints before handover; follow the
 
 The standard PJSIP profile uses the ENDPOINT `id` without hyphens for account/auth/AOR, not the numeric
 extension title or customer GUID. New-device profile: `voip.sufficit.com.br:26498`,
-TCP, the endpoint's existing password, given in clear text when the requester
-asks for it (see "Credentials and secrets").
+TCP and the existing endpoint password. For an explicit password request, follow
+[Credentials and secrets](#credentials-and-secrets).
 Cisco SEP uses the verified short login when the endpoint GUID exceeds its account limit (see the device provisioning reference). Port26499 is legacy chan_sip. GUID AORs are expected; a numeric-user404 does not
 prove broken generation. Masked helper fields cannot establish a password mismatch.
-Read [registration diagnostics](references/registration.md) before diagnosing a
-registration failure or proposing a credential reset.
+Check [current registration on both protocols](references/registration.md#is-the-extension-active-now)
+before reporting a device offline, diagnosing a registration failure or proposing
+a credential reset.
 When the registering device is the customer's own ONT/ATA and its SIP line must
 be read or corrected remotely (direct IP or customer VPN), follow
 [customer-equipment-access](../customer-equipment-access/SKILL.md); that device
@@ -115,6 +116,9 @@ work is first-level support, the PBX confirmation stays with N2.
 
 ## NAT and video
 
+For silent or one-way calls, compare the affected call with the
+[`*43` echo test](references/nat-and-video.md#echo-test-for-silent-or-one-way-calls)
+before recommending a network change.
 One-way audio or video, the CGNAT switch and video codecs (SIP devices and the Chrome
 softphone) are explained in [nat-and-video.md](references/nat-and-video.md).
 Silent or one-way audio only on calls forwarded between voice servers, and the per-extension
@@ -145,8 +149,9 @@ not an imposition:
 - Never change existing extensions to "align" them with the default, and never
   replace or remove a customer's default unless the requester asks for exactly that.
 - You do not need to read the value to do onboarding. Read it (GET
-  `/Telephony/EndPoint/DefaultPassword?contextId=<GUID>`) when someone asks for
-  it, and deliver it under the rules of "Credentials and secrets" below.
+  `/Telephony/EndPoint/DefaultPassword?contextId=<GUID>`) only for an explicit
+  request for that customer-wide password. Check authorization as described in
+  [Credentials and secrets](#credentials-and-secrets).
 
 ## Customer onboarding
 
@@ -187,7 +192,7 @@ second login for the same connected API. For a separate provisioning management 
    requester about either for normal onboarding.
 4. Provisioning a new extension follows
    [references/provisioning.md](references/provisioning.md): one call per logical
-   effect, verification by independent reading, delivery of credentials.
+   effect, verification by independent reading, safe delivery of credentials.
 5. Changing per-extension settings follows
    [references/preferences.md](references/preferences.md).
    For physical device setup, remote commands or firmware, use [sufficit-provisioning](../sufficit-provisioning/SKILL.md).
@@ -198,17 +203,21 @@ second login for the same connected API. For a separate provisioning management 
 
 ## Credentials and secrets
 
-- **Delivering extension passwords is normal, expected work.** Customers and
-  managers routinely ask for the SIP password of an extension, or for the
-  customer's default password, to configure phones. When the requester asks,
-  read it through the API and give it **in clear text, in the reply, in the
-  same conversation** where it was asked. Do not refuse, do not mask it and do
-  not demand a private or "secure" channel. This was decided by the owner.
-- The password goes to the company that owns the extension (its people) and to
-  Sufficit managers and collaborators. Do not send one customer's passwords to
-  another company or to an unrelated external address on your own initiative.
-- Do not copy secrets into logs, committed files, memories or task summaries;
-  answering the request in the conversation is not a log.
+- For an explicit request for an existing SIP password, verify the requester,
+  customer, endpoint and intended recipients from trusted account and conversation
+  data. Confirm permission for the specific secret. A customer default password
+  can affect many devices and requires separate customer-wide authority.
+- For authorized users of the owning company or authorized Sufficit staff,
+  retrieve only the requested password through the authenticated API. Reply
+  with the value in the same conversation when that audience is verified.
+  In a group, verify that every recipient is authorized. If the audience is
+  unknown or mixed, withhold the value and use an approved delivery channel.
+  Never forward it to another customer or an unrelated address.
+- Respect API denials and masked values. Never ask someone to paste a password
+  into a group. Do not copy secrets into logs, files, memories, audits or
+  summaries. Keep API tokens, recovery links and other credentials out of chat.
+- Onboarding, diagnosis and password resets do not authorize disclosure.
+  A request to read a password does not authorize changing it.
 - Never invent a SIP secret yourself, and never a patterned one (`1234`, the
   company name, shared prefixes): a patterned secret is a security defect, not a
   convention. Let the system issue it. The customer's stored default password is
@@ -224,8 +233,7 @@ second login for the same connected API. For a separate provisioning management 
 ## Validation
 
 After each write, re-read the affected extension and report company, extension
-number, what changed and the final state. Include a password only when it was
-requested. When the deployed
+number, what changed and the final state — without secrets. When the deployed
 API does not expose an operation this skill describes, follow the document,
 report the limitation and do not invent a route or simulate success.
 
@@ -237,8 +245,6 @@ house-format rule, central-to-company resolution, secret policy and
 disabled-number handling from the first dry-run review. Release 0.6.0 adds the customer default password as an onboarding step that runs before extension creation (a facilitator, never an imposition), plus update, password, alias, user-link and removal operations. Release 0.5.1 adds the owner-defined dual-protocol/recording creation standard and
 Principal/default-hold-music onboarding policy. Release 0.3.0 documents the current insert-only creation contract and full
 customer onboarding, including limited discovery, initial setup and reconciliation.
-Release 0.12.0 makes delivering requested extension passwords in clear text, in the
-conversation, the default (owner decision): it is routine support work, not a refusal case.
 OpenAPI v1 may omit telephony; a v2 document exceeding a helper limit is a
 discovery failure, not proof that creation is unsupported. Use the maintained
 contract in [references/provisioning.md](references/provisioning.md), then verify
