@@ -1832,7 +1832,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/hermes/api",
       "path": "skills/hermes/api",
-      "contentSha256": "be208cda202949498972911d2f36940592bd19eb0ed2debcc730048520ddcb43"
+      "contentSha256": "e35154d3274fd0469cdf154526df3118480d9fd948d266daa4115c8d9cce3dc5"
     },
     {
       "id": "hermes-triage",
@@ -1982,7 +1982,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/quepasa/api",
       "path": "skills/quepasa/api",
-      "contentSha256": "5c93e564421c937a427ec539a57b81ff83fbf4eaf9ac054d64de7a9b24ce29b7"
+      "contentSha256": "c28cc1e6bac5e1e24614e4bf5e43633bb16e485fbcaca8f4a4c6a3c5129a6f02"
     },
     {
       "id": "quepasa-production",
@@ -2052,7 +2052,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "45b2daf9a719c43d56f39c082f117b77e6c193a556ce512f9faf9e77fc54cf5b"
+      "contentSha256": "f983954b9aad5de73a61337defc0731be9e79db9dee79533e0b49f7469681697"
     },
     {
       "id": "sufficit-campaigns",
