@@ -1,6 +1,6 @@
 {
   "name": "sufficit-telephony-n1-support",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "repository": "https://github.com/sufficit/sufficit-ai-skills",
   "path": "skills/sufficit/sufficit-telephony-n1-support",
   "license": "MIT-0"

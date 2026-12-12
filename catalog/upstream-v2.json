@@ -3358,7 +3358,7 @@
     },
     {
       "id": "sufficit-telephony-extensions",
-      "description": "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal or ligar/desligar gravacao. Not for raw Asterisk PJSIP peer files.",
+      "description": "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "tags": [
         "sufficit",
@@ -3373,8 +3373,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "809433aa7c2e42cb54ed699d332ece33d3d4c18868a3e95b616c2366096ad8fe",
-      "version": "0.11.2"
+      "contentSha256": "ba804461862baf1dcf064405e3cef2e5ffdce96990b9fefcf78c5c8c497408e8",
+      "version": "0.12.0"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -3596,7 +3596,7 @@
     },
     {
       "id": "sufficit-telephony-n1-support",
-      "description": "Briefing for customer-facing N1 telephony support agents bound to one verified customer: hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence) and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles musica de espera or routine telephony requests for the conversation's customer.",
+      "description": "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "tags": [
         "sufficit",
@@ -3610,8 +3610,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "e40f11f9d9a803f4edb26992d00e9c3da18f50a73e780862d105fcc8fbe187e8",
-      "version": "1.1.2"
+      "contentSha256": "1ffbeeb09d4538cee9712d4368cc86fc561cd9e8747ad8a838f99e794e08fe35",
+      "version": "1.2.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

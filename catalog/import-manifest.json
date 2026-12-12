@@ -2222,7 +2222,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "975a70808792d3dfdb2a3485d05106bb2e9963007d742ad3406d5a6d612244ed"
+      "contentSha256": "ba804461862baf1dcf064405e3cef2e5ffdce96990b9fefcf78c5c8c497408e8"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -2352,7 +2352,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "02b93f5567d89467f2fbdc7c085a32fd61ee64a83424c82c0dfe74fab07592a1"
+      "contentSha256": "1ffbeeb09d4538cee9712d4368cc86fc561cd9e8747ad8a838f99e794e08fe35"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

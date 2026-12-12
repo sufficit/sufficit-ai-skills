@@ -1,9 +1,31 @@
 ---
 name: sufficit-telephony-n1-support
-description: "Briefing for customer-facing N1 telephony support agents bound to one verified customer: outbound call limits (services plus the plan page on the Wiki), hold music from a chat attachment (music-on-hold class vs greeting, format, scope, evidence), what N1 may change and where the customer-scoped Endpoints requests are documented. Use when an N1 agent handles limite de chamadas de saida, canais, musica de espera or routine telephony requests for the conversation's customer."
+description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
+
+# Silent or one-way calls
+
+When a call connects, ask who can hear whom and whether the sound cuts out
+after a delay. For an unanswered call, check ringing and routing first.
+
+1. Ask the customer to use the affected extension, device, headset and network.
+   Have them check mute and volume, dial `*43`, wait for the prompt to finish,
+   say a short phrase and listen for their voice. Press `#` or hang up to end.
+   Use the [customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/teste-de-eco.html).
+2. Ask whether they heard the prompt and whether they heard their own voice.
+   If they heard only the prompt, check microphone selection and permission.
+   For silence, confirm the call answered and check the audio output. If the
+   code is rejected, ask the specialist to verify availability for the extension.
+3. If the echo works, ask which calls fail, including inbound, outbound or
+   forwarded calls. If sound drops, record the elapsed time and whether the
+   call stayed connected. When practical, compare the same device on another
+   network, changing only that variable.
+4. Pass the extension, call direction, local times and time zone of the failed
+   call and test, device, network and observations to the specialist privately.
+   A successful echo covers only that audio path. A failed echo alone cannot
+   establish NAT as the cause. Leave network and CGNAT changes to the specialist.
 
 # Limite de chamadas de saída
 
