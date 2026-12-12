@@ -1,8 +1,8 @@
 ---
 name: sufficit-api
-description: "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
+description: "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.10"
+  version: "1.1.11"
 ---
 
 # Sufficit API
@@ -101,6 +101,8 @@ applying it; missing regular price or preference still needs resolution.
 
 For missing services, inconsistent dates, represented-customer transfers, billing
 pauses or portfolio reviews, read [service reconciliation](references/service-reconciliation.md).
+For an explicit request to restore direct billing or end a payer assignment,
+check [both billing controls](references/service-reconciliation.md#restoring-direct-billing).
 For consolidation, false renewal gaps or repeated reconciliation errors, also use
 [the service-reconciliation skill](../sufficit-service-reconciliation/SKILL.md),
 including its independent before/after acceptance checks.
@@ -123,6 +125,7 @@ For a service renewal request, read [the sales renewal flow](references/sales.md
 
 ## Domains
 
+- For blocked boleto issuance, start with [payer readiness](references/bank-slips.md#direct-billing-blocks).
 - For boleto issuance, due dates, PDF retrieval and collection messages sent through
   Hermes, read [bank slips and delivery](references/bank-slips.md). Emission is only
   one milestone when the user also asked to open an attendance and send the PDF.

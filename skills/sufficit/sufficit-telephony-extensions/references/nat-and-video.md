@@ -1,8 +1,32 @@
 # NAT and video on extensions
 
-How an extension behaves on the native PBX (Asterisk 18 with PJSIP realtime served by
+How an extension behaves on the native PBX (Asterisk with PJSIP realtime served by
 sufficit-asterisk-api) when the device is behind NAT or the call carries video. Confirm
 values on the deployed PBX; this note explains what to look for.
+
+## Echo test for silent or one-way calls
+
+On an extension with `*43` enabled, have the caller use the affected device
+and network, dial `*43`, wait for the prompt, speak and listen for the return.
+Press `#` or hang up to finish. The default endpoint context includes
+`sufficit-app-echo-test`. Asterisk's `Echo()` returns media received on the
+calling channel. A local dialplan test bypasses the phone's NAT and RTP path.
+[Customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/teste-de-eco.html)
+
+| Observation | Next check |
+| --- | --- |
+| Code rejected or unanswered | Verify registration, dialed digits and access to the echo context. There is no media result yet. |
+| Prompt and voice both audible | Both directions worked on this path at this time. Compare the failing call's other leg, carrier and any media destination change after answer. For forwarded calls, check [inter-server media routing](channel-variables.md). |
+| Prompt only | The device received audio. Verify mute, microphone choice and permissions, then check whether the PBX received audio from the device. |
+| Silence after answer | Check playback device and volume, prompt availability and actual packet flow in each direction. |
+| Echo stops while connected | Record elapsed time. Compare the last received and sent media packets with any address change or renegotiation. A timeout is one possible cause. |
+
+Correlate the test and a failed call by extension, direction, timestamp and
+time zone. Compare the media addresses and ports negotiated in SDP with the
+observed RTP sources and destinations on each affected leg. Account for
+renegotiation and the expected route. An answered call record alone cannot
+confirm audio. Keep NAT, firewall, endpoint and carrier causes open until the
+evidence identifies the failing path.
 
 ## CGNAT switch
 
@@ -23,11 +47,13 @@ values on the deployed PBX; this note explains what to look for.
   internal route, so the call "works", while video (large packets) never arrives.
 - Read the endpoint on the PBX node that serves the device:
   `pjsip show endpoint <endpoint id>` → `rtp_symmetric`, `direct_media`.
-- During a call, `rtp set debug ip <device public IP>` for a few seconds shows where
-  Asterisk sends; a private address (192.168.x, 10.x) as destination is this problem.
-  Turn the debug off right after.
-- Fix: turn CGNAT on for that extension and place a new call (a running call keeps
-  its media setup).
+- During an authorized call, `rtp set debug ip <device public IP>` restricts output
+  to that address. A different destination can fall outside the filter. Stop
+  the trace immediately after the sample with `rtp set debug off`.
+- If the PBX sends media to an unreachable private address while receiving
+  packets from a different mapped address, review symmetric RTP and the CGNAT
+  switch. Apply any authorized change to the affected extension only. Verify
+  with a new call over the original failing route.
 
 ## Video calls
 

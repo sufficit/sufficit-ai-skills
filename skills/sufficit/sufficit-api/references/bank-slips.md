@@ -10,7 +10,8 @@ The user does not need to know providers, endpoint names, GUIDs or where credent
    Querying a guessed class name is not a substitute for reading the schema.
 2. Resolve the customer context unambiguously. If Hermes provides a `contextid`,
    verify it against the Sufficit customer. Inspect existing charges and payer
-   readiness. Use the configured provider unless the user requested another one.
+   readiness. If blocked, [diagnose the restriction](#direct-billing-blocks)
+   before continuing. Use the configured provider unless the user requested another one.
    Do not start by registering an ASAAS customer just because the request says boleto.
 3. Determine amount and due date, including year, using the current date/timezone
    and the user's wording. Resolve genuine ambiguity before issuing. Preserve
@@ -38,6 +39,34 @@ inspect the service's live documentation and attempt the supported authenticated
 operation. Missing a specialized tool is not itself a blocker. An actual permission
 or credential rejection is; preserve completed work and explain that exact failure.
 
+
+## Direct billing blocks
+
+For diagnosis, use the read-only `GET /v2/Finance/BankSlip/PayerReadiness?contextId={payerId}`
+with the intended payer. Include `provider` only when needed. HTTP 200 can
+return `ready=false`. Stop before issuance and inspect the failed checks.
+Readiness alone never confirms that a boleto exists.
+
+If a failed check has `code=direct_billing_disabled`, explain its `guidance`
+first. A disabled policy and a current financial representative each block
+direct issuance, and both can apply. The issuance POST rechecks the rule and
+can return HTTP 409 with the same code. Explain its `message` according to `reason`.
+
+- `financial_responsible` indicates a current financial representative.
+- `billing_policy` calls for reviewing the policy and assignments. Multiple
+  or invalid assignments can prevent identification of a single payer.
+
+The API exposes `financialResponsibleContextId` only for a unique valid payer
+the operator may manage. An omitted ID does not rule out a relationship.
+Never guess or disclose a hidden payer. If the intended payer is the authorized
+representative, verify their context, charge items and readiness before issuing.
+Do not switch payer or provider automatically.
+
+Stop the blocked attempt and keep the idempotency key for the same logical
+request. Distinguish this response from an idempotency conflict. A request
+to diagnose or issue a boleto gives no authority to change billing policy or
+assignments. For an explicitly authorized change, follow
+[restoring direct billing](service-reconciliation.md#restoring-direct-billing).
 
 ## Retrieve and inspect the PDF
 
