@@ -3039,7 +3039,7 @@
     {
       "id": "sufficit-api",
       "name": "sufficit-api",
-      "description": "Query and manage Sufficit corporate API resources as the authenticated user: telephony credit purchases (lançar saldo), commitments, customer preferred due days, service billing, bank slips, low-balance alerts, wallets, vouchers and contacts; coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI.",
+      "description": "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "tags": [
         "sufficit",
@@ -3060,8 +3060,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "7757c095df293c47c20de838698731aabec718c1dd0955cccd70459815b8c6e0",
-      "version": "1.1.10"
+      "contentSha256": "45b2daf9a719c43d56f39c082f117b77e6c193a556ce512f9faf9e77fc54cf5b",
+      "version": "1.1.11"
     },
     {
       "id": "sufficit-campaigns",
@@ -3300,7 +3300,7 @@
     {
       "id": "sufficit-service-reconciliation",
       "name": "sufficit-service-reconciliation",
-      "description": "Reconcile Sufficit customer service cycles and financial history: consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação or cobrança de representante. Requires evidence and independent before/after validation; does not authorize new payments, call credit or unrelated code changes.",
+      "description": "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-service-reconciliation",
       "tags": [
         "sufficit",
@@ -3314,8 +3314,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "version": "1.0.0",
-      "contentSha256": "a7afa72231fce82fab855050391ddb559a0abde7b378a94dab513fbeefbfc297"
+      "version": "1.0.1",
+      "contentSha256": "20dda3ede3a164ef9ffcb525fce4e95bf2598aeba35a06afa304eb57fa6fbe91"
     },
     {
       "id": "sufficit-support",

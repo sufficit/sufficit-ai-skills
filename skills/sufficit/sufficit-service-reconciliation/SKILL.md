@@ -1,8 +1,8 @@
 ---
 name: sufficit-service-reconciliation
-description: "Reconcile Sufficit customer service cycles and financial history: consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação or cobrança de representante. Requires evidence and independent before/after validation; does not authorize new payments, call credit or unrelated code changes."
+description: "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Sufficit"
 ---
 
@@ -11,6 +11,31 @@ metadata:
 Concluir o caso pelo estado verificado do cliente, não por contagem de operações
 executadas ou ausência de uma tag. Usar um manifesto de identidades e um plano
 persistido por escopo; retomar dos resultados comprovados após interrupções.
+
+## Retomar a cobrança direta
+
+Para uma mudança exclusiva de pagador, siga este procedimento. A reconciliação
+de contratos e extratos abaixo se aplica quando o pedido também abrange esses dados.
+
+1. Confira a política de cobrança direta do cliente e os vínculos financeiros
+   vigentes e agendados. A política desabilitada e um responsável financeiro
+   vigente bloqueiam a cobrança direta de forma independente. Uma observação
+   antiga ou o cancelamento de um serviço não autoriza alterar esses controles.
+2. Confirme os IDs do cliente, do responsável e do vínculo, os papéis e a
+   vigência. Com autorização, encerre apenas a responsabilidade financeira
+   indicada, registrando o motivo e preservando o histórico. Se o vínculo também
+   incluir indicação, preserve a comissão e esclareça qualquer decisão pendente
+   sobre períodos em curso antes de alterar o vínculo.
+3. Se a política estiver desabilitada e a reativação tiver sido autorizada,
+   habilite-a com a revisão lida e um identificador único do pedido. Use a
+   skill `sufficit-api` para consultar as operações disponíveis. Após interrupção,
+   releia os dois controles e o recibo antes de repetir qualquer operação.
+4. Confirme a revisão, o encerramento e os vínculos restantes. Registre a data,
+   a justificativa e sua fonte. Quando solicitado, atualize as observações
+   comerciais dos cadastros envolvidos, preservando as demais anotações.
+   Valide a pré-emissão no cliente original sem gerar boleto. Informe se
+   `direct_billing_disabled` persiste ou se há outras pendências cadastrais.
+   Preserve saldos, repasses, cobranças anteriores, contratos e outros clientes.
 
 ## Antes de alterar
 

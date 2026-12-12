@@ -1,6 +1,6 @@
 {
   "name": "sufficit-service-reconciliation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": "https://github.com/sufficit/sufficit-ai-skills",
   "path": "skills/sufficit/sufficit-service-reconciliation",
   "license": "MIT-0"
