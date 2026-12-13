@@ -13,7 +13,7 @@ after a delay. For an unanswered call, check ringing and routing first.
 1. Ask the customer to use the affected extension, device, headset and network.
    Have them check mute and volume, dial `*43`, wait for the prompt to finish,
    say a short phrase and listen for their voice. Press `#` or hang up to end.
-   Use the [customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/teste-de-eco.html).
+   Use the [customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/echo.html).
 2. Ask whether they heard the prompt and whether they heard their own voice.
    If they heard only the prompt, check microphone selection and permission.
    For silence, confirm the call answered and check the audio output. If the
@@ -32,7 +32,7 @@ after a delay. For an unanswered call, check ringing and routing first.
 Quando o cliente perguntar quantas chamadas de saída pode fazer, quantos canais tem ou qual a franquia,
 liste os serviços de saída do cliente (título, situação, canais, quantidade e vigência) e procure cada plano
 na Wiki, na página
-[Limites dos planos de saída](https://wiki.sufficit.com.br/Sufficit/Telephony/Outbound/limites-planos-saida.html).
+[Limites dos planos de saída](https://wiki.sufficit.com.br/Sufficit/Telephony/Outbound/limits.html).
 Responda com os canais e o limite de cada serviço contratado e cite a página. O número de canais do cadastro
 é o limite simultâneo comprovado; o padrão operacional de um plano não substitui o cadastro. Se o serviço
 estiver inativo ou vencido, diga que as saídas podem estar bloqueadas e encaminhe a quem cuida do contrato;

@@ -21,7 +21,7 @@ Newest first. **required** marks updates to apply before the next voice operatio
   depend on it. Do not name it to customers; say "provedor de voz com IA".
 - Customer guides moved to the public wiki: call history, recordings (available about 5 minutes after the call,
   kept one year), transcription, tags, listen and whisper
-  (https://wiki.sufficit.com.br/Sufficit/Telephony/historico-e-painel-de-chamadas.html) and voice agents
+  (https://wiki.sufficit.com.br/Sufficit/Telephony/history.html) and voice agents
   (https://wiki.sufficit.com.br/Sufficit/Fleet/#agentes-de-voz).
 
 ## 1.7.3 — 2026-11-14

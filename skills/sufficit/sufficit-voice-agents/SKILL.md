@@ -167,7 +167,7 @@ Write in the persona how the agent confirms identity (for example CPF) before gi
 
 When the customer asks how to follow calls, send the public wiki pages instead of explaining from memory:
 call history, recordings (about 5 minutes after the call, kept one year), transcription, tags, listen and whisper at
-https://wiki.sufficit.com.br/Sufficit/Telephony/historico-e-painel-de-chamadas.html, and voice agents at
+https://wiki.sufficit.com.br/Sufficit/Telephony/history.html, and voice agents at
 https://wiki.sufficit.com.br/Sufficit/Fleet/#agentes-de-voz. Never name the voice provider to the customer.
 
 ## Support

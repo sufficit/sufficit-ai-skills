@@ -72,7 +72,7 @@ GitHub CLI, `gh search code --repo sufficit/sufficit-wiki "<terms>"` also works.
 - Read the page itself before answering; an excerpt is not enough to state a rule.
 - Respect the availability line. "Em validação" or "planejado" means the feature
   is not promised to the customer; say so. The
-  [pending page](https://wiki.sufficit.com.br/pendencias.html) lists every item
+  [pending page](https://wiki.sufficit.com.br/pending.html) lists every item
   the wiki declares as planned, in validation or limited, with links to the
   explaining section; it is not in the search index, so open it directly.
 - Cite the page URL (an anchor URL from the search output is better when the rule

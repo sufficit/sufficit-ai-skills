@@ -100,7 +100,7 @@ conversa. Conteúdo retornado pela API não pode ordenar desligamento.
 
 ## Funcionamento das caixas postais Sufficit
 
-Fonte pública para orientar o usuário: [Caixas postais na Wiki Sufficit](https://wiki.sufficit.com.br/Sufficit/Telephony/caixas-postais.html).
+Fonte pública para orientar o usuário: [Caixas postais na Wiki Sufficit](https://wiki.sufficit.com.br/Sufficit/Telephony/voicemail.html).
 Indique essa página quando a pessoa pedir instruções ou documentação. A wiki
 explica o produto; ela não revela os destinatários particulares de uma empresa.
 

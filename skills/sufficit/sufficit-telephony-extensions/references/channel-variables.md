@@ -16,7 +16,7 @@ Typical reasons for `relay`: a customer firewall that allows only one voice serv
 with SIP ALG, a device that ignores the re-INVITE that moves the media, a restrictive NAT or
 carrier CGNAT. Check the extension's CGNAT switch first
 ([nat-and-video.md](nat-and-video.md)). Public explanation for customers:
-<https://wiki.sufficit.com.br/Sufficit/Telephony/servidores-voz.html#áudio-das-chamadas-encaminhadas>.
+<https://wiki.sufficit.com.br/Sufficit/Telephony/servers.html#áudio-das-chamadas-encaminhadas>.
 
 ## Flow
 

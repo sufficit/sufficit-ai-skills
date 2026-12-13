@@ -9,7 +9,7 @@ metadata:
 
 Sufficit AI queues decisions made by its own models so a person or an agent can say what the right answer was. Each label becomes a training and evaluation example. **An unlabelled item is deleted 24 hours after it arrives**, so the queue only works if someone comes back in less than a day.
 
-The public overview for any reader is <https://wiki.sufficit.com.br/Sufficit/AI/rotulagem-de-aprendizado.html>. **The criteria and the procedure are in this skill**; follow them. When a case is not settled here, leave it out of your labels and report it so the skill can improve.
+The public overview for any reader is <https://wiki.sufficit.com.br/Sufficit/AI/labeling.html>. **The criteria and the procedure are in this skill**; follow them. When a case is not settled here, leave it out of your labels and report it so the skill can improve.
 
 ## Criteria
 

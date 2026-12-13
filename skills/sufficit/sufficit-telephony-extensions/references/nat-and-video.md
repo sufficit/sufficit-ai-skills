@@ -11,7 +11,7 @@ and network, dial `*43`, wait for the prompt, speak and listen for the return.
 Press `#` or hang up to finish. The default endpoint context includes
 `sufficit-app-echo-test`. Asterisk's `Echo()` returns media received on the
 calling channel. A local dialplan test bypasses the phone's NAT and RTP path.
-[Customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/teste-de-eco.html)
+[Customer guide](https://wiki.sufficit.com.br/Sufficit/Telephony/echo.html)
 
 | Observation | Next check |
 | --- | --- |

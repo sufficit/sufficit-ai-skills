@@ -3,7 +3,7 @@
 The presence of an extension is the native Asterisk state of each of its devices, keyed
 by the extension GUID (never by its number): `<guid>` PJSIP phone/app, `wss-<guid>`
 Chrome extension, numeric title for legacy SIP. It is the same on every voice node. Public explanation:
-<https://wiki.sufficit.com.br/Sufficit/Telephony/presenca-ramal.html>.
+<https://wiki.sufficit.com.br/Sufficit/Telephony/presence.html>.
 
 ## Read and change
 

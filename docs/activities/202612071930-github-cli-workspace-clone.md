@@ -15,7 +15,7 @@ returned `root_path`/`stable_path` for shell commands, and the Sufficit AI Geniu
 
 - Genius behavior and validation: sufficit-ai-genius `docs/activities/202612072100-multi-repository-workspaces.md`
   and `docs/activities/202612071920-android-git-companion.md`.
-- Public page: Sufficit wiki `Sufficit/AI/Genius/repositorios.md`.
+- Public page: Sufficit wiki `Sufficit/AI/Genius/repositories.md`.
 
 ## Validation
 
