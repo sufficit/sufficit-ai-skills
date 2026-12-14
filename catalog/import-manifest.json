@@ -512,7 +512,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/customer-equipment-access",
       "path": "skills/sufficit/customer-equipment-access",
-      "contentSha256": "327c359181428981d4fc5004464bb151d087c3994c48fc07c258648aac311e89"
+      "contentSha256": "d607ad24417114b18c8b389497e64558f2cfdace3160f60d83a54159db00a23e"
     },
     {
       "id": "android-device-testing",
@@ -2172,7 +2172,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-provisioning",
       "path": "skills/sufficit/sufficit-provisioning",
-      "contentSha256": "be556723dfe21d0e274981b690662c4d7849f6a49585002fb2cd017e19837323"
+      "contentSha256": "d68073d199e59000fd8a8a8a0d733b4e3a18d33ce2d410a944e2ad55efb87d27"
     },
     {
       "id": "sufficit-prospect-qualify",
@@ -2232,7 +2232,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "8921278c7d73f9d927c8ee93daaa3ebe39e09f0546bbcfad9c63fa7f8ce74cbe"
+      "contentSha256": "458116bddcc0c69aee13417869510bb47fe3368e83576b8ef7bac0516a54ce49"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -2362,7 +2362,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "818c1b9e85b355bcd5fad45109f212c8f7bdd2f129d1d6f45f8b61d340e88dcf"
+      "contentSha256": "266268312852d1127a560cc68be71b7773aa07a07203ad877f6942bf878e0269"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

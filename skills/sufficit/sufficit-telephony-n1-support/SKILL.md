@@ -1,8 +1,8 @@
 ---
 name: sufficit-telephony-n1-support
-description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
+description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Silent or one-way calls
@@ -37,6 +37,15 @@ Responda com os canais e o limite de cada serviço contratado e cite a página. 
 é o limite simultâneo comprovado; o padrão operacional de um plano não substitui o cadastro. Se o serviço
 estiver inativo ou vencido, diga que as saídas podem estar bloqueadas e encaminhe a quem cuida do contrato;
 não prometa liberação.
+
+# Chamada que não completa sem DDD
+
+Quando o cliente disser que a ligação não completa e discar o número sem DDD (8 dígitos fixo, 9 celular),
+confira o código de área (DDD preferencial) do cliente em GET `/Telephony/EndPoint/Property` com
+`contextId` e `key=areacode`, antes de suspeitar da operadora. Sem preferência, o PABX usa o DDD dos DIDs
+do cliente quando todos têm o mesmo; sem DID ou com DDDs diferentes, a chamada é recusada como número
+inválido. Pergunte ao cliente de qual DDD ele liga e encaminhe ao especialista para cadastrar; enquanto isso,
+oriente discar com DDD. Não deduza o DDD pelo endereço ou nome.
 
 # O que o N1 altera
 
