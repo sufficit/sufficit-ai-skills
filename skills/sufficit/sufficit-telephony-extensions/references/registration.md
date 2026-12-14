@@ -3,10 +3,10 @@
 ## Is the extension active now?
 
 Report the administrative state (enabled or disabled) separately from device
-registration. In the verified customer context, check **both** the legacy
-FreePBX/chan_sip registration and the current PJSIP contacts for the same
-endpoint's canonical AOR. Peer and AOR configuration alone cannot establish
-registration.
+registration. In the verified customer context, check the current PJSIP contacts
+for the endpoint's canonical AOR and, while an old device may still use it, the
+legacy chan_sip registration (devices not yet reprovisioned). Peer and AOR
+configuration alone cannot establish registration.
 
 When available, use `GET /Telephony/EndPoint/Registration` with the verified
 endpoint `id` and customer `contextId`. Check the returned endpoint, timestamp,
@@ -36,19 +36,26 @@ The native `EndPointRegistrationProfile` in sufficit-blazor is the device setup
 contract; `PJSIPRuntimeId` in sufficit-base defines the same runtime identity.
 Current new-device defaults (for physical models with account-length limits, see [device provisioning](https://github.com/sufficit/sufficit-ai-skills/blob/main/skills/sufficit/sufficit-provisioning/references/device-provisioning.md#preferred-registration-stack)):
 
-- Host/domain: `voip.sufficit.com.br`, port `26498`, transport TCP.
+- Host/domain: `voip.sufficit.com.br`, port `26498`, transport TCP (UDP on the
+  same port only when the model requires it).
 - Account/user and authentication login: the ENDPOINT `id` in GUID N format
   (32 hexadecimal characters, no hyphens). Use it as the registration/AOR user too.
+- Device that cannot hold 32 characters: the extension's short login alias, 10
+  digits in `0010000000`–`0099999999` (`PJSIPLoginAlias` in sufficit-base),
+  enabled per extension; it authenticates with the same password and lands in
+  the same GUID AOR. Never use the legacy title for this.
 - Password: that endpoint's actual password, read through the API when the
   requester asks for it (delivery follows
   [Credentials and secrets](../SKILL.md#credentials-and-secrets)); never
   substitute the customer default or another endpoint.
 - Extension `title`/friendly number, customer `contextId` and linked Identity
-  `userId` are different identifiers. A numeric legacy title such as `0000006001`
-  is not this PJSIP login. `6001` is a number to dial, not the registration identity.
+  `userId` are different identifiers. New extensions have the short number as
+  title (`6001`); a ten-digit legacy title exists only on old extensions. Neither
+  is this PJSIP login: `6001` is a number to dial, not the registration identity.
 - Naming in answers and reports: customer (name or contextId) + extension number
-  (`6001`). The ten-digit legacy title (`000…`) is an internal chan_sip login, and the
-  three-digit customer code inside it is being retired: use neither to name anything.
+  (`6001`). The ten-digit legacy title (`000…`) is only the old chan_sip login of
+  devices not yet reprovisioned, and the three-digit customer code inside it is
+  being retired: use neither to name anything nor as a login in new setups.
 
 Resolve GET `/Telephony/EndPoint/ById?id=<endpoint GUID>` or the scoped extension
 list. A known legacy title can be resolved with GET
@@ -61,8 +68,9 @@ Example: endpoint id `0f8fad5b-d9cb-469f-a165-70867728950e` registers as
 `0f8fad5bd9cb469fa16570867728950e`, even if its title is numeric. Do not ask the
 technician to copy an ID that the authorized API already returns unambiguously.
 
-Port26499 is legacy chan_sip, distinct from PJSIP26498. A missing chan_sip peer
-does not establish a PJSIP failure. SIP/PJSIP creation flags do not change the
+Port 26499 (numeric title as user) is legacy chan_sip, kept only for old devices
+not yet reprovisioned; never configure it on a new or reprovisioned device. A
+missing chan_sip peer is expected and does not establish a PJSIP failure. SIP/PJSIP creation flags do not change the
 canonical PJSIP registration username; do not disable a protocol to fix a login.
 An explicitly verified server may accept UDP too; do not diagnose credentials
 from a transport label alone. New setup follows the native TCP profile.
@@ -113,5 +121,7 @@ contacts must be detected (see [preferences](preferences.md#device-monitoring-qu
 If chan_sip REGISTERs arrive with `AccountID="<server host>"` (for example the
 PBX domain) and `InvalidPassword`, the device is sending the domain as its
 user. On Huawei ONTs this is the SIP line **URI** field. Set URI, register user
-and auth user to the extension number and expect `SuccessfulAuth` with the
-numeric AccountID on the next REGISTER; do not reset the password first.
+and auth user to the same login the line uses (on a legacy chan_sip line still
+on 26499, its numeric title) and expect `SuccessfulAuth` with that AccountID on
+the next REGISTER; do not reset the password first. When reprovisioning, move
+the line to the PJSIP profile above (GUID or short login alias, port 26498).

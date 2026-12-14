@@ -80,4 +80,6 @@ On these units the **URI** field of the SIP line is used as the identity in
 REGISTER/authorization. If it holds the server domain (e.g. the PBX host name)
 the central receives `AccountID=<domain>` and answers `InvalidPassword` even
 with the right password. Set URI, Register User Name and Auth User Name to the
-extension number (chan_sip legacy) or the endpoint login (PJSIP).
+endpoint login (PJSIP: GUID without hyphens, or the short 10-digit login alias
+when the unit rejects 32 characters). A unit still on legacy chan_sip (port
+26499, not yet reprovisioned) keeps its numeric title there until it is moved.

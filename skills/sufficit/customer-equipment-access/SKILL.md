@@ -20,10 +20,14 @@ Read the whole support conversation before asking anything. Customers usually
 already sent: device IP and web login, a VPN screenshot, the extension number
 and its password, the SIP server. Ask only for what is missing, in one message.
 
-- SIP server: confirm it with the customer or the extension record. Sufficit
-  legacy chan_sip is `voip.sufficit.com.br:26499` (UDP, numeric extension as
-  user); new PJSIP is `:26498` TCP with the endpoint GUID as user — see
+- SIP server: confirm it with the customer or the extension record. The Sufficit
+  profile is PJSIP `voip.sufficit.com.br:26498` (TCP; UDP only when the device
+  requires it) with the endpoint GUID without hyphens as user and auth user, or
+  the extension's short 10-digit login alias when the device cannot hold 32
+  characters — see
   [registration diagnostics](../sufficit-telephony-extensions/references/registration.md).
+  Port `26499` with the numeric `000…` title as user is legacy chan_sip, found
+  only on old devices not yet reprovisioned: recognize it, never configure it.
 - Credentials the customer posted are for this job only. Never repeat them in a
   group, an internal note visible to others, memory, a commit or a summary.
 

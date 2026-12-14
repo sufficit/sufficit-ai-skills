@@ -44,6 +44,9 @@ information; changes to the customer's PBX require their own authorized scope.
 - If the authorized scope includes routing an inbound number, select only a DID actually owned by this context. A single unambiguous inbound
   DID can be selected from the API; several candidates require the requester to
   select one. Do not ask again for a GUID or DID already provided or discoverable.
+- Settle the customer's area code (DDD preferencial) before finishing; see
+  "Customer area code" below. A customer without one cannot dial local numbers
+  without the area code unless all of its DIDs share a single area code.
 - Apply the approved new-extension standard: recording=true. There is no
   protocol choice (SIP and PJSIP are the same extension); do not ask about
   technology or recording again.
@@ -65,23 +68,16 @@ information; changes to the customer's PBX require their own authorized scope.
 
 ## Prepare customer telephony
 
-Read GET `/Telephony/EndPoint/Preparation?contextId=<GUID>` for the
-validated customer. Its response includes `contextId` and `telephonyPrepared`.
-A registered customer can be prepared with zero services. This operation uses
-the same customer-scoped `dialplanupdate` authorization as extension creation.
+FreePBX is retired: extension creation no longer depends on a FreePBX
+preparation, mapping, custom context or includes for the customer. A registered
+customer can get extensions with zero services; do not run a preparation step
+or a legacy checkup before creating them.
 
-When `telephonyPrepared=false`, POST the same URL with no body, then re-read
-GET and confirm `telephonyPrepared=true` for the same context. This ensures the
-customer's FreePBX mapping, context and includes. It leaves contracts and billing
-outside the workflow. On timeout or 503, reconcile with GET before retrying.
-If the deployed API lacks this route, report the actual response and identify
-preparation as pending for that API version. A commercial service or a full
-legacy checkup is outside the scope of this operation.
-
-Re-read `GET /Telephony/EndPoint/Creation/Preview?contextId=<GUID>&number=<number>`
-to obtain the server-generated title before each extension creation. A 409 for
-missing configuration indicates pending preparation. Read the extension list
-before creating anything, even when preparation was missing.
+Read `GET /Telephony/EndPoint/Creation/Preview?contextId=<GUID>&number=<number>`
+to obtain the server-generated title (the short number, e.g. `6001`) before each
+extension creation, and read the extension list before creating anything. If an
+older deployed API still answers 409 asking for preparation, report that API
+version gap with the actual response; do not prepare FreePBX by any other means.
 
 ## Ensure the customer default password
 
@@ -108,16 +104,16 @@ operation: report it and continue with server-generated passwords.
 
 Follow [provisioning.md](provisioning.md) once per intended number. Reuse correct
 existing endpoints without changing their passwords, even when they differ from
-the customer default. Keep stable request IDs,
+the customer default. Generate a new request ID per extension (never the
+customer contextId) and keep it stable across retries of that extension;
 confirm reads after each effect, and stop on a concrete failure. A partial result
 is resumable, not a reason to delete/recreate everything. Keep passwords out
 of onboarding reports and audit records. Handle any explicit SIP password
 request separately under [Credentials and secrets](../SKILL.md#credentials-and-secrets).
 
-After the FreePBX-backed creation batch, apply `fwconsole reload` once and verify
-each SIP peer and PJSIP endpoint as required by the
-[application step](provisioning.md#apply-the-freepbx-batch-before-handover).
-Do not declare onboarding ready while legacy SIP peers are missing.
+There is no `fwconsole reload` or chan_sip peer to check after the batch; follow
+[after creation](provisioning.md#after-creation) for the optional PJSIP endpoint
+check. Hand over the PJSIP profile (endpoint GUID without hyphens, port 26498).
 
 ## Create the waiting queue and members
 
@@ -200,6 +196,25 @@ before claiming missing write permission; do not retry the same stale ID or ask
 for broader access. Read the current document, preserve its existing content and
 write updates through the group's workspace tool. A failed read is not proof
 that the file is empty or that a write was refused.
+
+## Customer area code
+
+Local numbers dialed without area code (8-digit landline, 9-digit mobile) are
+completed with the customer's area code preference. Without a preference, the PBX
+uses the area code of the customer's DIDs when they all share one; with no DID or
+DIDs in different area codes the call fails as an invalid number.
+
+- Read the current value with GET `/Telephony/EndPoint/Property?contextId={guid}&key=areacode`.
+  A value with an empty context is the system default, not the customer's.
+- When the customer has no preference and no single DID area code, ask the
+  requester which area code the customer dials from (two digits, 11 to 99). Do not
+  guess from the address or name.
+- Write it for the whole customer with POST `/Telephony/EndPoint/AreaCode`,
+  body `{ "contextId": "<guid>", "number": <area code> }`, without `endPointId`;
+  an `endPointId` limits it to one extension. Read it back.
+- Managers can also set it in Blazor under Telefonia > Preferências > Código de área.
+- A customer reporting that calls "do not complete" when dialing without area
+  code usually lacks this preference: check it before blaming the carrier.
 
 ## Customer default outbound caller ID
 

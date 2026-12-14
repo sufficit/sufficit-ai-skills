@@ -10,14 +10,14 @@ Linphone QR code.
 
 ## Preferred registration stack
 
-Prefer PJSIP for provisioning whenever the authoritative endpoint has tech_pjsip
-(or Pjsip) enabled and the deployed device renderer supports it. That flag is only
-the provisioning profile selector: the PJSIP endpoint exists for every extension
-regardless of it (see sufficit-telephony-extensions, "Legacy technology fields"). Do not ask the
-technician to choose SIP versus PJSIP for routine supported provisioning.
+Since 2026-12-08 hardware provisioning always delivers the PJSIP profile: the
+PJSIP endpoint exists for every extension and the `tech_pjsip` flag is no longer
+consulted (see sufficit-telephony-extensions, "Legacy technology fields"). Do not ask the
+technician to choose SIP versus PJSIP.
 By default, Account/User and authentication Login use endpoint id in GUID N format; host
-voip.sufficit.com.br, port26498, default TCP. Use the actual configured PjsipServer
-if it differs. Keep the existing extension secret and friendly dial number.
+voip.sufficit.com.br, port 26498, default TCP (UDP only when the model requires it). Use the actual configured PjsipServer
+if it differs. Keep the existing extension secret and friendly dial number. Never
+use the ten-digit legacy title (`000…`) as user/login in a new configuration.
 HTTP/HTTPS/TFTP download transport is separate from the SIP account transport.
 
 The maintained physical profiles (Intelbras TIP125, Grandstream V1, Cisco SEP)
@@ -25,15 +25,15 @@ now select this PJSIP profile; Linphone already did. They must not combine a GUI
 account with a legacy SipServerSecondary/26499 fallback. A secondary is allowed
 only when explicitly configured as another compatible PJSIP server.
 
-If PJSIP is not enabled, preserve the supported legacy numeric SIP profile instead
-of inventing a GUID registration or changing technology flags behind the request.
-New extensions are always created with both legacy flags set, and the phone
-should use PJSIP first. This preference is preparation for retiring legacy SIP,
-not authorization to disable SIP globally, rotate passwords or migrate unrelated
-devices. Any actual technology activation must use a supported authorized domain
-operation, never direct SQL or generated-file edits.
+This is not authorization to disable SIP globally, rotate passwords or migrate
+unrelated devices; never use direct SQL or generated-file edits.
 
-Cisco SEP has a 31-character account limit. Use the endpoint’s enabled short PJSIP login when it fits. Without one, the renderer falls back to the legacy profile. Verify provisioning download and registration on the selected stack separately. A
+A model that cannot hold the 32-character GUID (Cisco SEP has a 31-character
+account limit) registers with the extension's short login alias: 10 digits in
+`0010000000`–`0099999999`, same password, enabled per extension by whoever manages
+the customer's extensions. Without it enabled, the renderer still falls back to the
+legacy numeric profile (port 26499), which only exists for devices not yet
+reprovisioned: enable the short login instead of delivering that fallback. Verify provisioning download and registration on the selected stack separately. A
 saved device, enabled checkbox or delivered document alone does not prove which
 stack the phone used. Do not fetch a customer's credential-bearing configuration
 to inspect it. If the serving node still runs an old SIP-only renderer, report

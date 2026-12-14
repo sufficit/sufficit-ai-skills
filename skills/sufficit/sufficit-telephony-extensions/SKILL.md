@@ -2,7 +2,7 @@
 name: sufficit-telephony-extensions
 description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -94,17 +94,21 @@ every extension and the API always creates both. Do not send or ask for a
 `recording=true`. The legacy `tech_sip`/`tech_pjsip` fields in API reads are not
 protocol switches; see [references/provisioning.md](references/provisioning.md#legacy-technology-fields).
 Never turn off an existing endpoint or reset its password to apply new defaults.
-After a FreePBX-backed creation batch, apply `fwconsole reload` once and verify
-legacy SIP peers and PJSIP endpoints before handover; follow the
-[application step](references/provisioning.md#apply-the-freepbx-batch-before-handover).
+FreePBX is retired: there is no `fwconsole reload`, no required chan_sip peer and
+no custom context to mirror. A new extension's title is just its short number
+(`6001`, unique inside the customer); verify the PJSIP endpoint before handover as in
+[after creation](references/provisioning.md#after-creation).
 
 ## Registering a device
 
-The standard PJSIP profile uses the ENDPOINT `id` without hyphens for account/auth/AOR, not the numeric
-extension title or customer GUID. New-device profile: `voip.sufficit.com.br:26498`,
-TCP and the existing endpoint password. For an explicit password request, follow
+The standard PJSIP profile uses the ENDPOINT `id` without hyphens for user/account/auth/AOR, not the
+extension title, number or customer GUID. New-device profile: `voip.sufficit.com.br:26498`,
+TCP (UDP only when the model requires it) and the existing endpoint password. For an explicit password request, follow
 [Credentials and secrets](#credentials-and-secrets).
-Cisco SEP uses the verified short login when the endpoint GUID exceeds its account limit (see the device provisioning reference). Port26499 is legacy chan_sip. GUID AORs are expected; a numeric-user404 does not
+A device that cannot hold the 32-character GUID (Cisco SEP and others) uses the extension's short login alias
+(10 digits, `0010000000`–`0099999999`) once enabled (see the device provisioning reference). Port 26499 and the
+ten-digit legacy title (`000…`) are legacy chan_sip, only for old devices not yet reprovisioned: never hand them
+out for a new setup. GUID AORs are expected; a numeric-user 404 does not
 prove broken generation. Masked helper fields cannot establish a password mismatch.
 Check [current registration on both protocols](references/registration.md#is-the-extension-active-now)
 before reporting a device offline, diagnosing a registration failure or proposing
@@ -158,8 +162,8 @@ not an imposition:
 For initial setup (extensions, a waiting queue and the incoming DID), read
 [references/customer-onboarding.md](references/customer-onboarding.md). Keep one
 customer-scoped checklist across the whole workflow; creating extensions alone
-does not complete onboarding. Use the same reference when extension preview reports
-missing telephony preparation. A registered customer can be prepared before contracting services.
+does not complete onboarding. Extension creation no longer depends on a FreePBX
+preparation or mapping of the customer; a registered customer can get extensions before contracting services.
 
 ## Tools and discovery
 
@@ -184,7 +188,7 @@ second login for the same connected API. For a separate provisioning management 
 2. Read before writing: list the company's extensions and inspect the target
    one. An extension number is an identifier, not a quantity; keep it exact.
 3. Inspect existing extensions when available, but an empty customer is a normal
-   onboarding case. Resolve the canonical login through Creation/Preview and let
+   onboarding case. Confirm the title through Creation/Preview and let
    the server assign credentials: the customer's default password when one is set
    (see "Customer default password"), otherwise a generated one. Do not demand existing extensions or invent
    a customer prefix. There is no protocol choice (SIP and PJSIP are the same

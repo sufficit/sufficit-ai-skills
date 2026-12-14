@@ -14,7 +14,7 @@ in this file as part of the change that first validated it.
    or unambiguous name. Ask only if the target is ambiguous or contradictory;
    an exact customer GUID does not need another permission question.
 3. When the scenario arrives as a **PBX central address** (host:port, for
-   example `35.198.6.30:26499`) instead of a company: that address is not an
+   example `35.198.6.30:26498`) instead of a company: that address is not an
    identifier. List the companies visible to the authenticated user and find
    the one whose central matches the given address or whose existing extensions
    match the numbering pattern given (for example 6011/6012). If more than one
@@ -28,8 +28,9 @@ in this file as part of the change that first validated it.
    (owner, last data, preferences) and let the authorizing user decide between
    re-enabling it and removing and recreating it.
 5. Inspect the existing naming choices when available. For an empty
-   customer, use the domain creation preview to obtain the canonical title;
-   never invent a prefix or require two existing extensions. Credentials are
+   customer, use the domain creation preview to obtain the title (for new
+   extensions the short number itself, e.g. `6001`); never invent a customer
+   prefix or require two existing extensions. Credentials are
    assigned by the server: the customer's default password when one is set,
    otherwise a generated one. Do not infer a password from other extensions.
 6. Map what the extension will serve: queue membership, attendance flows and
@@ -50,12 +51,21 @@ The authoritative sources are EndPointController.Creation.cs and EndPointCreatio
 in sufficit-endpoints; the product client is EndPointCreationClient.cs in sufficit-blazor.
 
 1. GET `/Telephony/EndPoint/Creation/Preview?contextId=<GUID>&number=6001`:
-   returns contextId, number and canonical title. Numbers are exactly four digits,
-   6000–6999 excluding 6500–6599 (reserved for queues). A 409 saying initial
-   telephony setup is missing calls for the customer-scoped
-   [preparation operation](customer-onboarding.md#prepare-customer-telephony).
+   returns contextId, number and title. A new extension's title is the short
+   number itself (`6001`), unique inside the customer; the ten-digit legacy title
+   (`000…`) exists only on old extensions and is never presented or used as a login.
+   Creation through this API accepts four digits, 6000–6999. No range is reserved
+   (there is no 6500–6599 queue range any more): internal numbers of any kind are
+   3 to 5 digits and unique inside the customer through the shared internal number
+   registry, so a number taken by a queue, IVR, alias, agent or mailbox is refused
+   with 409. Creation does not depend on a FreePBX preparation/mapping of the
+   customer; if an older deployed API still answers 409 asking for preparation,
+   report that version gap instead of preparing FreePBX by any other means.
 2. POST `/Telephony/EndPoint/Create` with JSON:
-   `requestId` (new stable GUID per intended extension), `contextId`, `number`,
+   `requestId` (a NEW GUID generated for this one intended extension, kept stable
+   across retries of that same extension; it becomes the extension id, so never
+   reuse the customer contextId, another extension's id or one requestId for two
+   numbers), `contextId`, `number`,
    `description` (may be empty), `recording` (standard: `true`, also the default
    when omitted) and `expectedTitle` exactly from preview. Retain requestId and the
    request before sending. Do not send `technology`: it is accepted only for old
@@ -74,8 +84,9 @@ in sufficit-endpoints; the product client is EndPointCreationClient.cs in suffic
    from a generic success response.
    Creation is insert-only and requestId identifies the created row. Read the
    response id/contextId/number/title/alreadyCreated; the API does not return the
-   password. `runtimeApplicationConfirmed=null` means application is unconfirmed,
-   not failure and not proof of registration or working audio.
+   password. The extension is not created "pending" and needs no later
+   application step. `runtimeApplicationConfirmed=null` means application is
+   unconfirmed, not failure and not proof of registration or working audio.
 
 Authorization: current creation accepts an internal manager or dialplanupdate
 for that customer (global domain grants apply to all authorized customers).
@@ -94,11 +105,9 @@ columns, not protocol switches, and never something to ask a person about or
 - PJSIP: the endpoint (GUID id, plus title and login aliases) exists for every
   extension regardless of `tech_pjsip`. Dialing, queues, hints and the panel ignore
   the flag.
-- `tech_pjsip` only selects the device provisioning profile: true delivers the
-  PJSIP profile (GUID over TCP 26498), false the legacy chan_sip profile. The
-  chan_sip to PJSIP migration toggles it per device
-  (sufficit-pabx-asterisk `docs/PLAN-CHANSIP-EXTENSIONS-PJSIP-MIGRATION.md`); do not
-  change it outside that work.
+- `tech_pjsip` no longer selects anything: since 2026-12-08 device provisioning
+  always delivers the PJSIP profile (GUID, or the short login alias for a
+  length-limited model, over TCP 26498). Do not change it.
 - `tech_sip` only keeps the chan_sip account generated while chan_sip is still
   loaded. Queues, the panel, call resolution and Datora no longer read any tech_*
   flag: every non-deleted extension is a SIP/PJSIP extension.
@@ -110,33 +119,22 @@ columns, not protocol switches, and never something to ask a person about or
 To know which stack a device actually uses, read the live registration
 (check-sync / device command report `technology`), never these flags.
 
-## Apply the FreePBX batch before handover
+## After creation
 
-After creating the intended extensions through the API and confirming their
-FreePBX-backed records, run `fwconsole reload` on the owning PBX through the
-provisioned server connection, once after the batch rather than once per extension.
-This is the required configuration-application step, not a substitute for API
-creation. Use it within the authorized provisioning scope and existing server
-approval policy; do not request another approval solely for this routine step.
-It regenerates/reloads shared PBX configuration, so report its actual scope and
-result. Do not restart Asterisk or promise zero call impact.
+FreePBX is retired. There is no `fwconsole reload`, no chan_sip peer to generate
+or check, no custom context to mirror the extension into and no batch application
+step: the PJSIP endpoint is served from the realtime data once the API creation
+succeeds. When a read-only check is wanted, use
+`asterisk -rx 'pjsip show endpoint <endpoint-id:N>'` through the authorized
+read-only diagnostic connection, or the registration read from
+[registration.md](registration.md). Do not reload or restart Asterisk for a new
+extension.
 
-Verify the command exit/output and then check both stacks independently:
-`asterisk -rx 'sip show peer <canonical-title>'` for legacy SIP and
-`asterisk -rx 'pjsip show endpoint <endpoint-id:N>'` for PJSIP. Both must exist
-while chan_sip is loaded. A valid PJSIP endpoint does not compensate for a missing
-legacy SIP peer. Legacy SIP remains supported: numeric canonical title as account
-and auth login, voip.sufficit.com.br:26499, transport from the actual published
-legacy profile. PJSIP uses the endpoint GUID profile from [registration.md](registration.md).
-Never rotate a password or migrate a phone merely to bypass missing SIP generation.
-
-A saved FreePBX row, HTTP200, pending=true or runtimeApplicationConfirmed=null
-is not proof of loaded peers. If reload fails, times out or loses its reply,
-inspect current peers and the application result before considering another run;
-do not blindly loop reloads. Report created-but-not-applied when still missing,
-preserve successful creations and continue investigation without SQL writes,
-generated-file edits or duplicate creations. Even successful reload and peer
-presence do not prove device registration or working audio.
+HTTP 200 or runtimeApplicationConfirmed=null do not prove a registered device or
+working audio. If the endpoint is not visible, preserve the successful creation,
+re-read it through the API and report the gap; never fix it with SQL writes,
+generated-file edits or duplicate creations, and never rotate a password or
+migrate a phone to work around it.
 
 ## Customer default password and later changes
 
@@ -173,7 +171,10 @@ Apply per-extension preferences (for example recording — see
 ## Handover
 
 1. Deliver the verified [device profile](registration.md) — PJSIP endpoint GUID
-   without hyphens as account/auth login, host, **port and transport**.
+   without hyphens as user/account/auth login (or the short login alias for a
+   device that cannot hold 32 characters), `voip.sufficit.com.br`, **port 26498
+   and transport** (TCP; UDP only when the model requires it). Name the
+   extension by customer + short number, never by the `000…` legacy title.
    Give the existing password only on an explicit request that meets
    [Credentials and secrets](../SKILL.md#credentials-and-secrets).
    Most softphones require both port and transport.
