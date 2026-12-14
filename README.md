@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 255 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 257 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -18,14 +18,14 @@ conteúdo importado.
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
 | Game development | 26 | `gamedev-skills/awesome-gamedev-agent-skills`, Apache-2.0 |
-| Sufficit | 28 | Sufficit, MIT-0 |
+| Sufficit | 38 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |
 | Meta / Instagram | 3 | Sufficit, MIT-0 |
 | Meta / Instagram (adaptação) | 3 | `Jakeschincariol/instagram-agent-skill` (adaptação Sufficit), MIT |
 | Meta | 2 | Sufficit, MIT-0 |
-| Videos | 2 | Sufficit, MIT-0 |
+| Videos | 3 | Sufficit, MIT-0 |
 | Asaas | 4 | Sufficit, MIT-0 |
 | QuePasa | 2 | Sufficit, MIT-0 |
 | IXC | 1 | Sufficit, MIT-0 |
@@ -79,6 +79,12 @@ A skill [`sufficit-chat-writing`](skills/sufficit/sufficit-chat-writing/SKILL.md
 tamanho, do layout e da marcação das mensagens de chat (WhatsApp, Instagram, Telegram, chat do site,
 grupos do Fleet e respostas pelo Hermes, que converte Markdown para cada canal).
 Entrega: [skill de escrita para chat](docs/activities/202611302130-sufficit-chat-writing.md).
+
+A skill [`sufficit-sales`](skills/sufficit/sufficit-sales/SKILL.md) orienta o atendimento
+comercial por voz e chat a quem procura a Sufficit. Usa a
+[wiki](skills/sufficit/sufficit-wiki/SKILL.md) para explicar os recursos de telefonia e
+reserva as condições de cada proposta para consulta comercial. Para buscar
+empresas em fontes públicas, use [`sufficit-prospect-qualify`](skills/sufficit/sufficit-prospect-qualify/SKILL.md).
 
 The [`instagram-video-download`](skills/meta/instagram/instagram-video-download/SKILL.md) skill saves Instagram
 videos locally with yt-dlp and verifies the resulting media streams. The

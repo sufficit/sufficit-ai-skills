@@ -3298,6 +3298,24 @@
       "version": "1.0.0"
     },
     {
+      "id": "sufficit-sales",
+      "name": "sufficit-sales",
+      "description": "Qualify inbound Sufficit telephony sales inquiries by voice or chat. Use for visitors asking about number portability, call handling, voice AI, quotes or a salesperson. Excludes outbound prospecting and technical support.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-sales",
+      "tags": [
+        "sales",
+        "telephony",
+        "voice",
+        "chat",
+        "portability"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "0a01002690b200063ae33945ee40c02f29bf4736275d0531d9c3205eb91a4ba7",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-service-reconciliation",
       "name": "sufficit-service-reconciliation",
       "description": "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes.",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 256,
+  "catalogEntries": 257,
   "sources": [
     {
       "id": "android",
@@ -2183,6 +2183,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-prospect-qualify",
       "path": "skills/sufficit/sufficit-prospect-qualify",
       "contentSha256": "682f704f33ea9d05cacb9ac1d422cbb4b7a0a1376f62dbb1b3efa29014f9e19a"
+    },
+    {
+      "id": "sufficit-sales",
+      "name": "sufficit-sales",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-sales",
+      "path": "skills/sufficit/sufficit-sales",
+      "contentSha256": "0a01002690b200063ae33945ee40c02f29bf4736275d0531d9c3205eb91a4ba7"
     },
     {
       "id": "sufficit-service-reconciliation",
