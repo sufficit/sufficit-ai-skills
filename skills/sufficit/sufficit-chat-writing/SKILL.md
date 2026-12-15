@@ -2,7 +2,7 @@
 name: sufficit-chat-writing
 description: "Write the replies people read in chat channels: WhatsApp (QuePasa or Meta), Instagram, Messenger, Telegram, the website chat widget and Fleet WhatsApp groups, sent directly or through Hermes. Covers the short default, when a longer reply is allowed, laying out data one item or group per line with bold labels, and the markup each channel really renders, including the Hermes Markdown conversion (**bold** becomes WhatsApp *bold*). Use for every customer or team chat reply, Hermes result.reply and Hermes private notes. Not for email, documentation or reports."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Sufficit"
 ---
 
@@ -16,6 +16,10 @@ Chat is read on a phone, between other messages. Give the answer, in a shape the
 - Leave out what you checked, the question repeated back, a recap, a generic "anything else?" offer, a greeting on every turn and a signature (the channel already shows your name).
 - Do not split one answer into several messages to stay under the limit, and do not squeeze a report into two long lines.
 - Keep uncertainty that changes the reader's decision; keep it to one short sentence.
+
+## React instead of writing
+
+When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation or a status the group already knows), react with one emoji instead of writing, when the channel offers a reaction tool (Fleet WhatsApp groups: `react`). Use 👍 for an acknowledgement or thanks and ✅ for done or confirmed. Do not add a text reply to the same message, and do not repeat a reminder already given. Write only when there is a new fact, a question or a next action for someone.
 
 ## Addressing people and attributing requests
 
