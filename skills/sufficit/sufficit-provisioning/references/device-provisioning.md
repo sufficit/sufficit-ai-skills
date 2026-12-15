@@ -28,12 +28,27 @@ only when explicitly configured as another compatible PJSIP server.
 This is not authorization to disable SIP globally, rotate passwords or migrate
 unrelated devices; never use direct SQL or generated-file edits.
 
-A model that cannot hold the 32-character GUID (Cisco SEP has a 31-character
-account limit) registers with the extension's short login alias: 10 digits in
-`0010000000`–`0099999999`, same password, enabled per extension by whoever manages
-the customer's extensions. Without it enabled, the renderer still falls back to the
-legacy numeric profile (port 26499), which only exists for devices not yet
-reprovisioned: enable the short login instead of delivering that fallback. Verify provisioning download and registration on the selected stack separately. A
+A model that cannot hold the 32-character GUID registers with the extension's short
+login alias: 10 digits in `0010000000`–`0099999999`, same password, enabled per
+extension by whoever manages the customer's extensions. Without it enabled there is
+no profile for an extension whose title is the short number (`6001`): the renderer
+refuses rather than hand out the legacy title. Enable the short login first.
+
+### Devices that need the short login (10 digits)
+
+| Device | Why | What to set |
+| --- | --- | --- |
+| Cisco SEP | 31-character account limit | Automatic (model limit); enable the short login |
+| Intelbras ATA 200 | 31-character account limit | Automatic (model limit); enable the short login |
+| Intelbras TIP 120 (firmware 2.x) | Downloads the GUID/TCP profile but never registers anywhere, although the manual allows 50 characters and TCP (seen 2026-12-15; it worked with a 10-digit user over UDP) | Device field "Usuário SIP" = "Login curto" (`account_max_length=20`) and transport UDP; enable the short login |
+| Any other phone whose user field holds fewer than 32 characters | Truncates or rejects the GUID | Same as TIP 120 |
+
+Recognize the TIP 120 case by a delivered configuration followed by no
+REGISTER from that device on any node. A TFTP `transfer-failed` right after a
+`delivered` for the same file is usually the phone repeating its read request: the
+first transfer completed. Public page: [wiki — Aparelhos que exigem login curto](https://wiki.sufficit.com.br/Sufficit/Telephony/short-login.html).
+
+Verify provisioning download and registration on the selected stack separately. A
 saved device, enabled checkbox or delivered document alone does not prove which
 stack the phone used. Do not fetch a customer's credential-bearing configuration
 to inspect it. If the serving node still runs an old SIP-only renderer, report
