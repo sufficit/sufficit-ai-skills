@@ -19,7 +19,7 @@ Chat is read on a phone, between other messages. Give the answer, in a shape the
 
 ## React instead of writing
 
-When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation or a status the group already knows), react with one emoji instead of writing, when the channel offers a reaction tool (Fleet WhatsApp groups: `react`). Use 👍 for an acknowledgement or thanks and ✅ for done or confirmed. Do not add a text reply to the same message, and do not repeat a reminder already given. Write only when there is a new fact, a question or a next action for someone.
+When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation or a status the group already knows), react with one emoji instead of writing, when the channel offers a reaction tool (Fleet WhatsApp groups: `send` with `operation=react`). Use 👍 for an acknowledgement or thanks and ✅ for done or confirmed. Do not add a text reply to the same message, and do not repeat a reminder already given. Write only when there is a new fact, a question or a next action for someone.
 
 ## Addressing people and attributing requests
 
