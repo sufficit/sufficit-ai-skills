@@ -40,8 +40,8 @@ refuses rather than hand out the legacy title. Enable the short login first.
 | --- | --- | --- |
 | Cisco SEP | 31-character account limit | Automatic (model limit); enable the short login |
 | Intelbras ATA 200 | 31-character account limit | Automatic (model limit); enable the short login |
-| Intelbras TIP 120 (firmware 2.x) | Downloads the GUID/TCP profile but never registers anywhere, although the manual allows 50 characters and TCP (seen 2026-12-15; it worked with a 10-digit user over UDP) | Device field "Usuário SIP" = "Login curto" (`account_max_length=20`) and transport UDP; enable the short login |
-| Any other phone whose user field holds fewer than 32 characters | Truncates or rejects the GUID | Same as TIP 120 |
+| Intelbras TIP 120 (firmware 2.x) | Downloads the GUID/TCP profile but never registers anywhere, although the manual allows 50 characters and TCP (seen 2026-12-15; it worked with a 10-digit user over UDP) | Register it as model `Intelbras/TIP120`: it asks for the TIP 125i file, the registered model renders it (short login only, UDP by default), and saving the device enables the extension's short login through the Endpoints API |
+| Any other phone whose user field holds fewer than 32 characters | Truncates or rejects the GUID | Device field "Usuário SIP" = "Login curto" (`account_max_length=20`); saving it also enables the short login |
 
 Recognize the TIP 120 case by a delivered configuration followed by no
 REGISTER from that device on any node. A TFTP `transfer-failed` right after a
