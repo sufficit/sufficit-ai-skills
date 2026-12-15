@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 257,
+  "catalogEntries": 258,
   "sources": [
     {
       "id": "android",
@@ -2643,6 +2643,16 @@
       "contentSha256": "3527b2ee68cf22fc53f9f1849b339b57713f877ed45485db5e1df0683cbccbf6",
       "path": "skills/sufficit/run/sufficit-executor-capacity",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/run/sufficit-executor-capacity"
+    },
+    {
+      "id": "sufficit-zabbix-voice-alerts",
+      "name": "sufficit-zabbix-voice-alerts",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-zabbix-voice-alerts",
+      "path": "skills/sufficit/sufficit-zabbix-voice-alerts",
+      "contentSha256": "61291a529c3055bd91c0d4c529424752f79199bf19231c66c5f3e2028bc176f3"
     }
   ]
 }

@@ -4041,7 +4041,25 @@
         "capacity"
       ],
       "version": "1.1.1"
+    },
+    {
+      "id": "sufficit-zabbix-voice-alerts",
+      "description": "Help a customer personalize what the Sufficit voice alert call says for each Zabbix problem: the sufficit_speech trigger tag, the parameters the Sufficit webhook sends, the most useful Zabbix macros, ready-made phrases per problem type and how to refresh an integration configured before the tag existed. Use for texto falado do alerta, mensagem da ligação do Zabbix, personalizar a fala do alarme, ligação muda ou falando em inglês. The customer edits their own Zabbix; nothing is stored at Sufficit.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-zabbix-voice-alerts",
+      "tags": [
+        "sufficit",
+        "zabbix",
+        "voice-alerts",
+        "monitoring",
+        "telephony"
+      ],
+      "name": "sufficit-zabbix-voice-alerts",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "61291a529c3055bd91c0d4c529424752f79199bf19231c66c5f3e2028bc176f3",
+      "version": "1.0.0"
     }
   ],
-  "catalogEntries": 255
+  "catalogEntries": 258
 }
