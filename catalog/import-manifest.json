@@ -2652,7 +2652,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-zabbix-voice-alerts",
       "path": "skills/sufficit/sufficit-zabbix-voice-alerts",
-      "contentSha256": "61291a529c3055bd91c0d4c529424752f79199bf19231c66c5f3e2028bc176f3"
+      "contentSha256": "73c53f019abf908c0fd445f6e61c918e6f0ae0fb475b3c958adc662a09efa7a5"
     }
   ]
 }

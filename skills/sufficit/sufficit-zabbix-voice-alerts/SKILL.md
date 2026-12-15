@@ -2,7 +2,7 @@
 name: sufficit-zabbix-voice-alerts
 description: "Help a customer personalize what the Sufficit voice alert call says for each Zabbix problem: the sufficit_speech trigger tag, the parameters the Sufficit webhook sends, the most useful Zabbix macros, ready-made phrases per problem type and how to refresh an integration configured before the tag existed. Use for texto falado do alerta, mensagem da ligação do Zabbix, personalizar a fala do alarme, ligação muda ou falando em inglês. The customer edits their own Zabbix; nothing is stored at Sufficit."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Sufficit"
 ---
 
@@ -90,6 +90,14 @@ The `Speech` parameter is added by `configure_zabbix`. For an integration config
 earlier, run the configuration again on the Blazor Zabbix setup page (it updates the
 managed media type), or add the parameter `Speech` = `{EVENT.TAGS.sufficit_speech}`
 to the media type and `speech: params.Speech` to its webhook payload by hand.
+
+Calling `POST /Gateway/Zabbix/Automation/Configure` directly: send the integration
+`id` and **always** the stored `minimum_severity` (snake_case, read it first with
+`GET /Gateway/Zabbix/Automation?id=`). Omitting it applies the default 3 (Average)
+and lowers the customer's action threshold. The Blazor page always sends it.
+
+On the Blazor Zabbix setup page the assistant has the read-only ability
+`speech_text_guide`, which returns this same guide in short form.
 
 ## Troubleshooting
 
