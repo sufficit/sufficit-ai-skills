@@ -225,6 +225,12 @@ inside the repository's documentation hierarchy.
 | [finding-google-skills](../skills/google/developers/finding-google-skills/SKILL.md) |  | Google LLC | Google platform decision and setup guidance, loaded on demand from Google's skill catalog. Use when a developer is choosing or setting up part of their stack... |
 | [retrieving-developer-knowledge](../skills/google/developers/retrieving-developer-knowledge/SKILL.md) |  | Google LLC | Searches, retrieves, and synthesizes official Google developer documentation across Google Cloud, AI/Gemini, Android, Chrome, Web, Flutter, Go, Firebase, and... |
 
+## googlechrome
+
+| Skill | Card | Source | Description |
+| --- | --- | --- | --- |
+| [modern-web-guidance](../skills/googlechrome/modern-web-guidance/SKILL.md) |  | Google Chrome | Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapid... |
+
 ## hermes
 
 | Skill | Card | Source | Description |

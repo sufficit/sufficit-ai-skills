@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 258 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 259 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -12,6 +12,7 @@ conteúdo importado.
 | --- | ---: | --- |
 | Android | 37 | `android/skills`, Apache-2.0 |
 | Google | 127 | `google/skills`, Apache-2.0 |
+| Google Chrome | 1 | `GoogleChrome/modern-web-guidance`, Apache-2.0 e CC BY 4.0 |
 | Refero | 1 | `referodesign/refero_skill`, MIT |
 | Unslop | 1 | `heydamir/unslop`, CC BY 4.0 |
 | Matt Pocock | 1 | `mattpocock/skills`, MIT |
@@ -49,6 +50,14 @@ e a correspondência verificável em
 [`catalog/import-manifest.json`](catalog/import-manifest.json).
 O [índice de skills](catalog/SKILLS.md) lista cada pacote com link para o
 seu `SKILL.md`.
+
+A [Modern Web Guidance](skills/googlechrome/modern-web-guidance/SKILL.md) reúne
+217 guias de HTML, CSS e JavaScript para consultar durante o desenvolvimento.
+Para testar, peça ao agente que use `modern-web-guidance` para verificar
+se uma landing page baixa o áudio antes de o visitante tocar em Reproduzir.
+O [guia de áudio e vídeo](skills/googlechrome/modern-web-guidance/guides/performance/lazy-load-video-and-audio.md)
+está disponível localmente. A busca via CLI usa Node.js 22 ou superior e
+precisa de acesso ao npm na primeira execução.
 
 A [skill de capacidade de executores](skills/sufficit/run/sufficit-executor-capacity/SKILL.md)
 orienta o ajuste da cota pessoal no Run, de CPU, RAM e disco por executor Genius

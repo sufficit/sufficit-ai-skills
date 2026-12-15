@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 258,
+  "catalogEntries": 259,
   "sources": [
     {
       "id": "android",
@@ -71,6 +71,13 @@
       "revision": "93d39af1870675611f2542b4aa417cd42b2314a0",
       "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "googlechrome",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "author": "Google Chrome",
+      "license": "Apache-2.0 AND CC-BY-4.0"
     }
   ],
   "skills": [
@@ -2653,6 +2660,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-zabbix-voice-alerts",
       "path": "skills/sufficit/sufficit-zabbix-voice-alerts",
       "contentSha256": "73c53f019abf908c0fd445f6e61c918e6f0ae0fb475b3c958adc662a09efa7a5"
+    },
+    {
+      "id": "modern-web-guidance",
+      "name": "modern-web-guidance",
+      "sourceId": "googlechrome",
+      "author": "Google Chrome",
+      "license": "Apache-2.0 AND CC-BY-4.0",
+      "upstreamSource": "https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance",
+      "path": "skills/googlechrome/modern-web-guidance",
+      "contentSha256": "4a8e7e15ff24af3a1bebb37455a97b05551bef6aff0c3f69a3e54e5ba7e7b090"
     }
   ]
 }

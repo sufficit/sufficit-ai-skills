@@ -18,6 +18,21 @@ Genius. A origem e o digest de cada pacote estão em
 - Revisão importada: `dbabd354ed3bba7ccd23c6be8261b24e3524d9a2`
 - Licença: [Apache License 2.0](licenses/google-skills-Apache-2.0.txt)
 
+## Modern Web Guidance
+
+- Autor — Google Chrome e colaboradores do projeto Modern Web Guidance
+- Origem — [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance)
+- Revisão importada — `f86bda736bdb4cf7391e097b74adb0c2c8b700d0`
+- [Licenças indicadas pelo projeto](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/README.md#license)
+  para o software ([Apache 2.0](licenses/google-skills-Apache-2.0.txt)) e para
+  a documentação e os guias ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+O [pacote](skills/googlechrome/modern-web-guidance/SKILL.md) preserva as instruções e
+os guias originais sem alterações. Parte da documentação deriva do
+[MDN Web Docs](https://developer.mozilla.org/) por colaboradores da Mozilla e
+das especificações do [W3C](https://www.w3.org/), do [WHATWG](https://whatwg.org/)
+e da [IETF](https://www.ietf.org/).
+
 ## Refero Skill
 
 - Autor: Refero

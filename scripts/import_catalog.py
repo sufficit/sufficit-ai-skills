@@ -15,6 +15,8 @@ from validate import digest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# The full Genius v2 catalog allows 4096 entries. Only the legacy feed is capped at 256.
+MAX_CATALOG_ENTRIES = 4096
 LINK = re.compile(r"\[[^]]*\]\(([^)]+)\)")
 
 
@@ -82,10 +84,10 @@ def destination_path(item: dict, source: dict) -> Path:
     source_id = item["sourceId"]
     if source_id == "android":
         destination = ROOT / "skills" / "android" / relative
-    elif source_id == "google":
+    elif source_id in {"google", "googlechrome"}:
         if not relative.parts or relative.parts[0] != "skills":
-            raise ValueError(f"{item['id']}: unexpected Google package path")
-        destination = ROOT / "skills" / "google" / Path(*relative.parts[1:])
+            raise ValueError(f"{item['id']}: unexpected {source_id} package path")
+        destination = ROOT / "skills" / source_id / Path(*relative.parts[1:])
     else:
         destination = ROOT / "skills" / "sufficit" / item["id"]
     return destination.resolve()
@@ -106,14 +108,18 @@ def add_case_compatibility_files(directory: Path) -> None:
             shutil.copyfile(matches[0], requested)
 
 
-def main() -> None:
-    args = arguments()
-    catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
-    if catalog.get("schemaVersion") != 2 or not 1 <= len(catalog.get("skills", [])) <= 256:
+def read_catalog(path: Path) -> dict:
+    catalog = json.loads(path.read_text(encoding="utf-8"))
+    if catalog.get("schemaVersion") != 2 or not 1 <= len(catalog.get("skills", [])) <= MAX_CATALOG_ENTRIES:
         raise ValueError("expected a valid reviewed Genius catalog v2")
     if len({item["id"] for item in catalog["skills"]}) != len(catalog["skills"]):
         raise ValueError("catalog contains duplicate skill ids")
+    return catalog
 
+
+def main() -> None:
+    args = arguments()
+    catalog = read_catalog(args.catalog)
     declared_sources = {item["id"]: item for item in catalog["sources"]}
     checkouts = parse_sources(args.source)
     for source_id, checkout in checkouts.items():
