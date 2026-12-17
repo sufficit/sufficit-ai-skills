@@ -37,7 +37,8 @@ prices consumption; it is not the purchase amount or monthly commitment.
 
 ## Classify the tariffed trunk before buying (mandatory)
 
-Read `GET /Sales/Contract/Search` for the verified customer `ContextId`. Check
+Use `GET /Sales/Contract/Search?contextId=<GUID>` for the verified customer.
+Omit status, active and automation filters to include expired contracts. Check
 status, effective dates, funding model and recurrence of each `TRONCO TARIFADO`.
 Confirm the recurrence from the contract, including `billing.recurrence.v1`
 when present. Six months of credit validity alone cannot establish the model.
@@ -45,13 +46,60 @@ when present. Six months of credit validity alone cannot establish the model.
 | Model | Evidence | Purchase flow |
 |---|---|---|
 | Monthly (mensal) | Active native prepaid contract, recurring monthly schedule and due day | [Extra recharge on the same contract](#extra-recharge-on-a-monthly-tariffed-trunk) |
-| Native on demand (avulso) | Active native prepaid contract with recurrence off | Use the supported quick recharge on the same contract if eligible. |
-| Legacy one-off (avulso) | Confirmed non-recurring `LegacySales` service | Check support for `POST /Sales/CallCreditPurchase` and verify the replacement leaves a single active one-off trunk. |
+| Monthly expired | `Expired` or past the agreed end, even with automation enabled | [Review the same monthly contract before buying](#antes-de-recarregar-um-mensal-vencido). |
+| Native on demand (avulso) | Active native prepaid contract with recurrence off and no monthly trunk | Use the supported quick recharge on the same contract if eligible. |
+| Legacy one-off (avulso) | Confirmed non-recurring `LegacySales` service and no monthly trunk | Only for a verified one-off purchase. Never use this flow to replace a monthly contract. |
 
-Never use `POST /Sales/CallCreditPurchase` on a monthly trunk. It can close the
-monthly contract and create a six-month legacy service. If several trunks are
-active or the model is unclear, stop and resolve the ambiguity first. With no
-existing service, check the initial-service flow separately.
+Para um tronco mensal, sempre recarregue o contrato existente. Nunca crie um
+novo serviço nem encerre o atual para estender o crédito. Em versões antigas,
+`POST /Sales/CallCreditPurchase` pode encerrar o mensal e criar um avulso.
+Prefira QuickRecharge após verificar o contrato. Use a rota de compra geral
+em um mensal somente se a versão implantada garantir a recarga no mesmo
+tronco. Se a API recusar a operação, não tente outro fluxo de compra.
+
+## Antes de recarregar um mensal vencido
+
+1. Guarde o ID do mensal, mesmo com status `Expired`. Leia
+   `GET /Sales/Contract?id=<ID>`, `GET /Sales/Contract/Periods?contractId=<ID>`
+   e `GET /Sales/Contract/Reconciliation?contractId=<ID>&full=true`.
+   Confira extrato, compras, débitos, entregas pendentes e saldo de chamadas.
+   Se já existir a compra ou houver outro tronco ativo, concilie antes de agir.
+2. Confira a [vigência acordada](recurring-contract-validity.md). Um fim
+   indevido em mensal `Native` por prazo indeterminado exige correção autorizada
+   no mesmo ID. Use `POST /Sales/Contract` com o contrato completo recém-lido,
+   a revisão atual, `end=null` e status `Active`. Preserve início, preço,
+   vencimento, parâmetros e recorrência. Se houver prazo determinado, pausa,
+   cancelamento, origem legada ou dúvida, peça revisão ao gestor. A recarga
+   sozinha não autoriza reativar o serviço.
+3. Releia contrato, períodos, conciliação e saldos. A reativação pode gerar
+   uma renovação. Se ela já cobrir o pedido, não compre de novo. Exija um
+   único mensal ativo e vigente. Em `GET /Sales/QuickRecharge?customerId=<GUID>`,
+   confirme `available=true`, o mesmo `contractId`, pagador e saldo suficiente.
+   Em caso de divergência ou HTTP 409, pare e informe o motivo ao gestor.
+4. Para uma [recarga adicional](#extra-recharge-on-a-monthly-tariffed-trunk)
+   aprovada, mantenha um único `operationId`. Se for exclusiva com saldo
+   próprio, informe o ID conferido em `ownBalanceContractId` e exija
+   `payerId` vazio. Nunca use a criação de serviço como alternativa.
+
+## Conferência de cobranças e correções
+
+Avise o gestor do valor e da data se uma competência `Projected` estiver
+perto da emissão. Em pré-pago, confira o início da cobertura antes de comprar.
+Uma recarga extra mantém o calendário da mensalidade e estende a validade
+do crédito. Releia o contrato, a conciliação, o identificador da compra e os
+dois saldos. Uma entrega pendente ou suspensa não autoriza nova recarga.
+Se a compra já foi vinculada à competência, confirme o lançamento uma única
+vez nessa linha do histórico. O retorno vazio de HistoryOwners é compatível
+com um único contrato.
+
+Para cortesia até uma data, use `POST /Sales/Contract/Period/Waive`.
+Não use TrialPlan, valor zero no contrato ou bônus avulso. Para erro em
+até 72 horas da criação, use `POST /Finance/Entries/{id}/Void` no ajuste
+financeiro independente ou `POST /Sales/Contract/Period/{id}/Void` na
+competência elegível. Escolha uma única origem. Depois de 72 horas, obtenha
+confirmação do gestor antes do estorno visível. Confira [os requisitos de
+Waive e Void](sales.md#cortesia-e-correção-de-lançamentos). Créditos de chamadas
+já entregues exigem a [correção específica da compra](call-credit-amount-correction.md).
 
 After a purchase, re-read the contracts. If the monthly contract closed or
 another trunk appeared, stop and report the discrepancy to the manager. Preserve

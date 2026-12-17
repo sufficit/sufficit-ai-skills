@@ -79,6 +79,60 @@ The portfolio returns aggregates only, never the customers' e-mail or phone. A r
 
 For "dia preferencial" or a customer-wide payment-day change, follow [the customer due-day flow](customer-due-day.md) before editing contract dates. It identifies the dedicated customer preference writer, concurrency expectation, independent verification and the separate contract alignment guard.
 
+## Cortesia e correção de lançamentos
+
+Confirme as rotas no OpenAPI publicado e valide o `contextId` do cliente.
+Leia contrato, competências, conciliação, extrato e saldo antes de gravar.
+Em pré-pago, a data de emissão é o início da cobertura. Avise o gestor sobre
+o valor e a data da cobrança projetada quando a emissão estiver próxima.
+Se a emissão ocorrer durante a análise, releia a competência e o débito.
+
+**Cortesia até uma data.** Use `POST /Sales/Contract/Period/Waive` com
+`contextId`, `contractId`, `operationId`, `reason` e uma única seleção.
+Informe `untilUtc` na fronteira final exclusiva, à meia-noite UTC, ou
+`periodIds` com os identificadores exatos de competências Open e Projected.
+Uma cortesia até 25/01 inclui a competência que termina em 25/01.
+A mensalidade integral volta no ciclo iniciado em 25/01. Preserve valor,
+vencimento, prazo e recorrência. Não use TrialPlan, valor zero no contrato,
+bônus avulso ou alterações artificiais nas datas para conceder cortesia.
+
+**Erro em até 72 horas.** Para um ajuste manual independente, use
+`POST /Finance/Entries/{id}/Void` com o UUID do lançamento, `contextId`,
+`reason` e `operationId`. Para uma competência, use
+`POST /Sales/Contract/Period/{id}/Void` com o UUID da competência e inclua
+também `contractId`. O débito vinculado é tratado junto. Nunca execute as
+duas anulações para o mesmo fato. Pagamentos, transferências, comissões e
+recargas entregues exigem conciliação na origem.
+
+**Prazo e autorização.** Gestores e administradores podem corrigir. A janela
+de 72 horas conta da criação original do lançamento. Alterar a data contábil
+não renova o prazo. Waive anula o débito elegível dentro da janela. Após o
+prazo, Void recusa com 409. Obtenha confirmação do gestor para o estorno
+visível. Em Waive, só então envie `confirmVisibleReversal: true`. Uma
+exceção extraordinária precisa de revisão administrativa específica.
+Não há parâmetro público para ignorar o prazo.
+
+Guarde o mesmo pedido e identificador em tentativas após resposta incerta.
+Consulte novamente `GET /Sales/Contract/Periods`, `GET /Sales/Contract/Reconciliation`,
+extrato e saldo. Verifique custo zero, ausência de duplicidade e preço do
+próximo ciclo. A auditoria é exclusiva de administradores em
+`GET /Sales/Contract/Period/Corrections/{operationId}/Audit` ou
+`GET /Finance/Entries/Corrections/{operationId}/Audit`.
+
+## Recarga do tronco tarifado mensal
+
+Use sempre o contrato mensal existente, mesmo que esteja `Expired`. Antes
+da compra, consulte `GET /Sales/Contract/Search?contextId=<GUID>` sem filtro
+de ativos. Confira o ID, a vigência, as competências, a conciliação e os
+dois saldos. Se houver também um avulso ativo, interrompa a compra e
+concilie os vínculos. Não crie outro serviço.
+
+Se o mensal venceu, siga a [revisão da vigência](telephony-credit.md#antes-de-recarregar-um-mensal-vencido).
+Só prossiga depois de verificar que o mesmo contrato está ativo, que a
+renovação não gerou a compra pedida e que `GET /Sales/QuickRecharge` devolve
+`available=true` e o mesmo `contractId`. Use [uma única operação de recarga](telephony-credit.md#extra-recharge-on-a-monthly-tariffed-trunk).
+A validade do crédito de chamadas é independente do fim do contrato.
+
 ## Initial zero-price period requested by a manager
 
 For a new service, interpret “leave the value at0 initially” as free initial
@@ -94,8 +148,8 @@ missing value, not for confirmation of the default. For example, activation on
 for cycles starting21November. For days29–31 absent in a month, use the last
 valid day while preserving the original preferred day for later months.
 
-Apply the initial waiver only to the first service period using an operation
-supported by the live API, and keep the following periods at the agreed price.
+Apply [Waive](#cortesia-e-correção-de-lançamentos) to the first service period
+and keep the following periods at the agreed price.
 Verify both periods and the next renewal. Do not create a separate financial
 bonus, permanently set the recurring price to0, or post a future debit now. If
 no deployed operation supports a period-scoped waiver, report that specific

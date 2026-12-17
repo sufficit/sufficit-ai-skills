@@ -2069,7 +2069,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "62557017b1d1e6c71529c18bdd2e9633e8534d97299d3c8d06732e43a68235ad"
+      "contentSha256": "33470fc028b0cb1d04a08e7a74a3756b0755f793d5044bc9b623d587f1c8d1da"
     },
     {
       "id": "sufficit-campaigns",
