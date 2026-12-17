@@ -713,6 +713,25 @@
       "version": "0.1.3"
     },
     {
+      "id": "asaas-webhooks",
+      "name": "asaas-webhooks",
+      "description": "Set up or review monitoring of Asaas payments and NFS-e events for a Sufficit Run or Fleet agent when the owner asks to be notified. Reuse an authorized webhook subscription, verify delivery, or use scoped polling when a webhook connection is unavailable.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/asaas/webhooks",
+      "tags": [
+        "asaas",
+        "webhooks",
+        "run",
+        "fleet",
+        "notas-fiscais",
+        "cobrancas"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "332214c2dbb1b09a1db62d46ab2e43ca074b4edd0e26d4ea18ef98ecdba6ab42",
+      "version": "0.1.0"
+    },
+    {
       "id": "asterisk-dialplan",
       "name": "asterisk-dialplan",
       "description": "Write, review and format traditional Asterisk dialplan with consistent conventions for context comments, TAB indentation, English text and change headers. Use for extensions.conf and dialplan includes, contexts, exten, same, priorities and subroutines; not for AEL, Lua or SIP/PJSIP peer configuration. Version 1.0.0.",
@@ -3284,7 +3303,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "d68073d199e59000fd8a8a8a0d733b4e3a18d33ce2d410a944e2ad55efb87d27",
+      "contentSha256": "aecad637fd9c55fb22af57f4fab264b4c9e238cd2f2362617b9f9772cf8a807e",
       "version": "1.0.1"
     },
     {
@@ -4092,5 +4111,5 @@
       "contentSha256": "4a8e7e15ff24af3a1bebb37455a97b05551bef6aff0c3f69a3e54e5ba7e7b090"
     }
   ],
-  "catalogEntries": 258
+  "catalogEntries": 260
 }

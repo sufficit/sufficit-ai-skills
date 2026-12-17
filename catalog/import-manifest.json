@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 259,
+  "catalogEntries": 260,
   "sources": [
     {
       "id": "android",
@@ -490,6 +490,16 @@
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/asaas/payments",
       "path": "skills/asaas/payments",
       "contentSha256": "de3c8ebdba4f2321bea1031be661f955c3cb164ba143e8ada3b58a85f6013a94"
+    },
+    {
+      "id": "asaas-webhooks",
+      "name": "asaas-webhooks",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/asaas/webhooks",
+      "path": "skills/asaas/webhooks",
+      "contentSha256": "332214c2dbb1b09a1db62d46ab2e43ca074b4edd0e26d4ea18ef98ecdba6ab42"
     },
     {
       "id": "asterisk-dialplan",
@@ -2179,7 +2189,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-provisioning",
       "path": "skills/sufficit/sufficit-provisioning",
-      "contentSha256": "d68073d199e59000fd8a8a8a0d733b4e3a18d33ce2d410a944e2ad55efb87d27"
+      "contentSha256": "aecad637fd9c55fb22af57f4fab264b4c9e238cd2f2362617b9f9772cf8a807e"
     },
     {
       "id": "sufficit-prospect-qualify",
