@@ -2,7 +2,7 @@
 name: sufficit-api
 description: "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.17"
+  version: "1.1.18"
 ---
 
 # Sufficit API
@@ -34,10 +34,11 @@ At Sufficit, **“lançar saldo” means buying telephony credit**. Read [the te
 credit workflow](references/telephony-credit.md) before purchasing, configuring
 recurring purchases, recording a commitment or correcting tariffed service history.
 Classify the trunk first, including expired contracts. Keep the monthly contract
-ID. For an expired monthly trunk, verify its authorized reactivation and check
-for a renewal before buying. The commitment counts eligible purchases across
-the cycle. Check the deployed operation's amount limits and funding rules
-before writing.
+ID. Never use `POST /Sales/CallCreditPurchase` for a monthly trunk. Stop and
+notify the manager if a second trunk appears. For an expired monthly trunk,
+verify its authorized reactivation and check for a renewal before buying.
+Eligible purchases above the cycle minimum count as extra credit on the
+same trunk. Check amount limits and funding rules before writing.
 Financial receipts belong exclusively to integrations. A commitment alone
 does not buy credit or create a service. Keep this flow separate from the
 generic credits/vouchers wallet.
@@ -108,8 +109,11 @@ validity with equal start/end instants; non-recurrence, separate billing and pay
 are independent facts. Do not hide validity or retain unified billing by default
 when the user requested a separate charge.
 
-Para cortesia com data final, anulação em até três dias ou estorno posterior,
-leia [Waive, Void e auditoria](references/sales.md#cortesia-e-correção-de-lançamentos).
+## Cortesia e anulação
+
+Para isentar competências, anular lançamentos em até 72 horas ou tratar um
+erro fora do prazo, leia [Waive, Void e auditoria](references/sales.md#cortesia-e-correção-de-lançamentos).
+Só use `Void` com pedido explícito do usuário para anular o lançamento identificado.
 
 ## Initial free service period
 
