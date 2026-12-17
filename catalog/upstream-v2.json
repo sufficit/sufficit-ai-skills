@@ -3086,8 +3086,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "62557017b1d1e6c71529c18bdd2e9633e8534d97299d3c8d06732e43a68235ad",
-      "version": "1.1.15"
+      "contentSha256": "9c163101a78c10790b4f929aecd96759c8a28bcc8cbc151d69d4e326d42582e6",
+      "version": "1.1.18"
     },
     {
       "id": "sufficit-campaigns",

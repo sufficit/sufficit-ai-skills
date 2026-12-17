@@ -25,7 +25,7 @@ part of that purchase, not a manual receipt.
 | Requested outcome | Effect |
 |---|---|
 | “Lançar R$ X de saldo” | One telephony credit purchase, with its commercial service, financial debit/funding and delivered call credit. |
-| “Lançar saldo” on a monthly tariffed trunk | Extra recharge on the same contract for the requested amount; schedule, periods and commitment unchanged. |
+| “Lançar saldo” on a monthly tariffed trunk | Recharge the requested amount on the same contract. Preserve the schedule, periods and commitment. |
 | “Firmar comprometimento de R$ X por mês” | Agreement only: amount, cycle and anniversary. No purchase, debit, call credit or automatic renewal is implied. |
 | “Comprar R$ X automaticamente todo mês” | Explicit recurring purchase with agreed amount and calendar; retain past purchases and receipts. |
 | Correct a previous purchase | Audited correction of the identified original operation; no compensating duplicate service. |
@@ -37,7 +37,8 @@ prices consumption; it is not the purchase amount or monthly commitment.
 
 ## Classify the tariffed trunk before buying (mandatory)
 
-Read `GET /Sales/Contract/Search` for the verified customer `ContextId`. Check
+Use `GET /Sales/Contract/Search?contextId=<GUID>` for the verified customer.
+Omit status, active and automation filters to include expired contracts. Check
 status, effective dates, funding model and recurrence of each `TRONCO TARIFADO`.
 Confirm the recurrence from the contract, including `billing.recurrence.v1`
 when present. Six months of credit validity alone cannot establish the model.
@@ -45,18 +46,61 @@ when present. Six months of credit validity alone cannot establish the model.
 | Model | Evidence | Purchase flow |
 |---|---|---|
 | Monthly (mensal) | Active native prepaid contract, recurring monthly schedule and due day | [Extra recharge on the same contract](#extra-recharge-on-a-monthly-tariffed-trunk) |
-| Native on demand (avulso) | Active native prepaid contract with recurrence off | Use the supported quick recharge on the same contract if eligible. |
-| Legacy one-off (avulso) | Confirmed non-recurring `LegacySales` service | Check support for `POST /Sales/CallCreditPurchase` and verify the replacement leaves a single active one-off trunk. |
+| Monthly expired | `Expired` or past the agreed end, even with automation enabled | [Review the same monthly contract before buying](#antes-de-recarregar-um-mensal-vencido). |
+| Native on demand (avulso) | Active native prepaid contract with recurrence off and no monthly trunk | Use the supported quick recharge on the same contract if eligible. |
+| Legacy one-off (avulso) | Confirmed non-recurring `LegacySales` service and no monthly trunk | Only for a verified one-off purchase. Never use this flow to replace a monthly contract. |
 
-Never use `POST /Sales/CallCreditPurchase` on a monthly trunk. It can close the
-monthly contract and create a six-month legacy service. If several trunks are
-active or the model is unclear, stop and resolve the ambiguity first. With no
-existing service, check the initial-service flow separately.
+**Nunca use `POST /Sales/CallCreditPurchase` em tronco tarifado mensal.**
+O fluxo de compra avulsa já criou um serviço separado e pode encerrar o
+mensal em versões antigas. Mesmo quando a API anuncia proteção para o
+mensal nativo, recarregue apenas o [contrato existente](#extra-recharge-on-a-monthly-tariffed-trunk).
+Se o modelo for incerto, houver mais de um tronco ativo ou a API recusar a
+recarga, pare e avise o gestor.
 
-After a purchase, re-read the contracts. If the monthly contract closed or
-another trunk appeared, stop and report the discrepancy to the manager. Preserve
-the original operation for investigation. Do not delete a contract, buy again,
-or create a bonus, receipt or separate service to offset the error.
+Depois da compra, releia os contratos. **Se aparecer um segundo tronco ou
+o mensal for encerrado, pare e avise o gestor imediatamente.** Informe os
+IDs dos contratos e da operação. Preserve o histórico. Não exclua serviços
+nem repita a compra. Nunca lance bônus ou recebimento para compensar.
+
+## Antes de recarregar um mensal vencido
+
+1. Guarde o ID do mensal, mesmo com status `Expired`. Leia
+   `GET /Sales/Contract?id=<ID>`, `GET /Sales/Contract/Periods?contractId=<ID>`
+   e `GET /Sales/Contract/Reconciliation?contractId=<ID>&full=true`.
+   Confira extrato, compras, débitos, entregas pendentes e saldo de chamadas.
+   Se já existir a compra ou houver outro tronco ativo, concilie antes de agir.
+2. Confira a [vigência acordada](recurring-contract-validity.md). Um fim
+   indevido em mensal `Native` por prazo indeterminado exige correção autorizada
+   no mesmo ID. Use `POST /Sales/Contract` com o contrato completo recém-lido,
+   a revisão atual, `end=null` e status `Active`. Preserve início, preço,
+   vencimento, parâmetros e recorrência. Se houver prazo determinado, pausa,
+   cancelamento, origem legada ou dúvida, peça revisão ao gestor. A recarga
+   sozinha não autoriza reativar o serviço.
+3. Releia contrato, períodos, conciliação e saldos. A reativação pode gerar
+   uma renovação. Se ela já cobrir o pedido, não compre de novo. Exija um
+   único mensal ativo e vigente. Em `GET /Sales/QuickRecharge?customerId=<GUID>`,
+   confirme `available=true`, o mesmo `contractId`, pagador e saldo suficiente.
+   Em caso de divergência ou HTTP 409, pare e informe o motivo ao gestor.
+4. Para uma [recarga adicional](#extra-recharge-on-a-monthly-tariffed-trunk)
+   aprovada, mantenha um único `operationId`. Se for exclusiva com saldo
+   próprio, informe o ID conferido em `ownBalanceContractId` e exija
+   `payerId` vazio. Nunca use a criação de serviço como alternativa.
+
+## Conferência de cobranças e correções
+
+Avise o gestor do valor e da data se uma competência `Projected` estiver
+perto da emissão. Em pré-pago, confira o início da cobertura antes de comprar.
+Uma recarga extra mantém o calendário da mensalidade e estende a validade
+do crédito. Releia o contrato, a conciliação, o identificador da compra e os
+dois saldos. Uma entrega pendente ou suspensa não autoriza nova recarga.
+Se a compra já foi vinculada à competência, confirme o lançamento uma única
+vez nessa linha do histórico. O retorno vazio de HistoryOwners é compatível
+com um único contrato.
+
+Para corrigir o valor de uma recarga já entregue, siga a
+[correção específica da compra](call-credit-amount-correction.md).
+Não aplique `Waive` ou `Void` à recarga. Para outros serviços e ajustes
+financeiros independentes, consulte [cortesia e anulação](sales.md#cortesia-e-correção-de-lançamentos).
 
 ## Make one credit purchase
 
@@ -151,12 +195,18 @@ below zero and the financial balance is positive:
 
 ## Extra recharge on a monthly tariffed trunk
 
-A manager can request a positive amount below, equal to or above the monthly
-commitment, even after meeting it. Preserve the schedule, periods and commitment.
-For a R$ 39,00 commitment, eligible purchases of R$ 15,00 and R$ 24,00 in the same
-cycle meet the minimum. Check `GET /Telephony/Billing/Commitment/Assessment`
-for the relevant cycle and customer. A shortfall alone does not authorize a
-purchase or a change to the requested amount.
+**O compromisso mensal é o mínimo do ciclo.** Some as recargas elegíveis
+desse ciclo. Tudo o que exceder o mínimo é recarga extra, sem marcação,
+especificação especial ou compra à parte. Com compromisso de R$ 60,00 e
+uma única recarga de R$ 65,00 no ciclo, R$ 5,00 são extras. Para esse
+pedido, use uma compra de R$ 65,00 via `QuickRecharge` se elegível.
+Não separe o excedente nem aumente a mensalidade.
+
+O cliente pode recarregar várias vezes no mês, inclusive depois de atingir o
+mínimo, sempre no mesmo tronco e no mesmo histórico. Por exemplo, R$ 15,00
+e R$ 24,00 no mesmo ciclo cumprem um compromisso de R$ 39,00. Confira o
+ciclo em `GET /Telephony/Billing/Commitment/Assessment`. Uma diferença a
+cumprir não autoriza comprar ou mudar o valor solicitado.
 
 Choose one supported operation **before** submitting. Confirm its availability,
 permissions, limits and contract in the deployed OpenAPI.
@@ -164,12 +214,14 @@ permissions, limits and contract in the deployed OpenAPI.
 - **Quick recharge.** For a manager requesting a variable amount, check
   `GET /Sales/QuickRecharge?customerId=<GUID>`. Require `available` and match
   `contractId` to the customer's single eligible native prepaid trunk. Check the
-  payer, funding and `maxAmount`. The suggested amount is optional. The current
+  payer, funding and `maxAmount`. Obtain individual approval for the customer,
+  trunk, payer and total before each purchase. The suggested amount is optional.
   `POST /Sales/QuickRecharge` takes `customerId`, `amount` (positive, up to two
   decimal places) and `operationId`. The server resolves the commercial authority.
   With a negative call balance, it may allocate part of the recharge to earlier
   cycles. Reconcile the sum of the parts against the requested amount.
-- **Contract-specific extra.** `POST /Sales/CallCreditPurchase/Extra` requires
+- **Contract-specific extra.** The commercial excess never requires this
+  endpoint. `POST /Sales/CallCreditPurchase/Extra` requires
   an eligible automated recurring contract. The implementation checks equality
   with the monthly value. Use only for an amount the deployed operation accepts,
   with the current contract revision, catalog, cutover and commercial epoch
