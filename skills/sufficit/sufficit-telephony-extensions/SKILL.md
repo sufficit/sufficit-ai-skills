@@ -1,8 +1,8 @@
 ---
 name: sufficit-telephony-extensions
-description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND) or fila nao toca. Not for raw Asterisk PJSIP peer files."
+description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND), fila nao toca or ONT Nokia/Alcatel que faz mas nao recebe chamadas. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -125,6 +125,9 @@ For silent or one-way calls, compare the affected call with the
 before recommending a network change.
 One-way audio or video, the CGNAT switch and video codecs (SIP devices and the Chrome
 softphone) are explained in [nat-and-video.md](references/nat-and-video.md).
+An extension on a Nokia or Alcatel-Lucent ONT that places calls but never receives
+them needs qualify, the original contact host and a fresh registration; follow
+[ONT Nokia / Alcatel-Lucent](references/nat-and-video.md#ont-nokia--alcatel-lucent-places-calls-but-does-not-receive).
 Silent or one-way audio only on calls forwarded between voice servers, and the per-extension
 channel variables (managers only: `pjsip.node_relay_media`, generic `pjsip.var.NAME`) are in
 [channel-variables.md](references/channel-variables.md).
