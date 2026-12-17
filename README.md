@@ -51,6 +51,13 @@ e a correspondência verificável em
 O [índice de skills](catalog/SKILLS.md) lista cada pacote com link para o
 seu `SKILL.md`.
 
+Cada arquivo de uma skill de autoria ou coautoria da Sufficit pode ter
+**até 400 linhas**. Ao dividir uma referência, mantenha o caminho original
+como índice por assunto, com links relativos e um caminho de volta em cada
+página. O [validador](scripts/validate.py) verifica o limite também em scripts
+e dados. Consulte os índices de [vendas](skills/sufficit/sufficit-api/references/sales.md),
+[IXC](skills/ixc/api/SKILL.md#start-here) e [QuePasa](skills/quepasa/api/SKILL.md#complete-api-reference).
+
 A [Modern Web Guidance](skills/googlechrome/modern-web-guidance/SKILL.md) reúne
 217 guias de HTML, CSS e JavaScript para consultar durante o desenvolvimento.
 Para testar, peça ao agente que use `modern-web-guidance` para verificar

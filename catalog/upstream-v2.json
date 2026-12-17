@@ -2827,8 +2827,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "41d81ecef47d4b22aac218886c6a396cf78e07228faed3f576c93b5a0b0885ea",
-      "version": "1.0.2"
+      "contentSha256": "6df103cb897739a5e97738d8c3546dc31ad3441abf6775ec5df650f401fa1400",
+      "version": "1.0.4"
     },
     {
       "id": "mattpocock-prototype",
@@ -2943,8 +2943,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "c28cc1e6bac5e1e24614e4bf5e43633bb16e485fbcaca8f4a4c6a3c5129a6f02",
-      "version": "0.2.1"
+      "contentSha256": "c963e9ad8a97b8ed12a869f2b2618fad8317a52c59f27e05d5446778a77a2a55",
+      "version": "0.2.2"
     },
     {
       "id": "quepasa-production",
@@ -3086,8 +3086,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "9c163101a78c10790b4f929aecd96759c8a28bcc8cbc151d69d4e326d42582e6",
-      "version": "1.1.18"
+      "contentSha256": "29d839fa5d36d3e705b7b23c06359184bc2c3b94b47b4df978576492ae0f0eee",
+      "version": "1.1.19"
     },
     {
       "id": "sufficit-campaigns",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-17
+
+- Split the customer, finance, inventory, network and support references into
+  tables, actions and workflows. Each module keeps its original entry point.
+
 ## 1.0.2 — 2026-11-14
 
 - Checked read-only against a production IXC: mechanics, field names and read tool bodies confirmed.

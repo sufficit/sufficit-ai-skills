@@ -1,6 +1,6 @@
 {
   "name": "ixc-api",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "repository": "https://github.com/sufficit/sufficit-ai-skills",
   "path": "skills/ixc/api",
   "license": "MIT-0"
