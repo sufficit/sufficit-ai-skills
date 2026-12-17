@@ -3380,7 +3380,7 @@
     },
     {
       "id": "sufficit-telephony-dialplan",
-      "description": "Design and manage Sufficit Telephony call routing: attendance flows, applications and destinations, queues and members, voicemail as a destination, inbound DID numbers, carrier SIP line onboarding, SIP REGISTER tests and outbound trunk selection, through the live corporate API and the product semantics. Use when a request mentions fluxo de atendimento, aplicacoes e destinos, filas, URA, IVR, tronco, testar registro SIP, DID, numero de entrada, horario de atendimento or caixa postal como destino. Not for editing raw Asterisk extensions.conf.",
+      "description": "Manage Sufficit PBX call routing, attendance flows, applications, destinations, queues, members, voicemail greetings, inbound DIDs, carrier SIP onboarding, SIP REGISTER tests and outbound trunk selection through the corporate API. Publish or troubleshoot announcements and IVR audio, including partial delivery during maintenance. Use for fluxo de atendimento, aplicações e destinos, filas, áudio da URA, aviso de indisponibilidade, caixa postal, número de entrada, horário de atendimento, tronco or testar registro SIP. Use asterisk-dialplan for raw extensions.conf edits.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "tags": [
         "sufficit",
@@ -3391,14 +3391,18 @@
         "queues",
         "did",
         "trunk",
-        "voicemail"
+        "voicemail",
+        "audio",
+        "ura",
+        "ivr",
+        "announcements"
       ],
       "name": "sufficit-telephony-dialplan",
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "0d43040deda371ba54400ad854fd18815c179a6fdddfa2039c4c0e6498473b1f",
-      "version": "0.8.19"
+      "contentSha256": "d8e39dc4957eb0ee12949302ed9a2addf134404a0966fb0c1edbfe8b88da01e3",
+      "version": "0.8.20"
     },
     {
       "id": "sufficit-telephony-extensions",

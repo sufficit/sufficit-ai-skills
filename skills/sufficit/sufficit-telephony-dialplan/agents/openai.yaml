@@ -1,4 +1,4 @@
 interface:
   display_name: "Sufficit Telephony Dialplan"
-  short_description: "Call routing, queues, DIDs, trunks and SIP REGISTER tests"
-  default_prompt: "Use $sufficit-telephony-dialplan to diagnose call delivery, manage a route, onboard a carrier SIP line or test a customer interconnection's SIP REGISTER."
+  short_description: "Call routing, PBX audio, queues, DIDs, trunks and SIP REGISTER"
+  default_prompt: "Use $sufficit-telephony-dialplan to verify delivery of an IVR announcement, manage call routing, onboard a SIP line or test SIP REGISTER."

@@ -1,8 +1,8 @@
 ---
 name: sufficit-telephony-dialplan
-description: "Design and manage Sufficit Telephony call routing: attendance flows, applications and destinations, queues and members, voicemail as a destination, inbound DID numbers, carrier SIP line onboarding, SIP REGISTER tests and outbound trunk selection, through the live corporate API and the product semantics. Use when a request mentions fluxo de atendimento, aplicacoes e destinos, filas, URA, IVR, tronco, testar registro SIP, DID, numero de entrada, horario de atendimento or caixa postal como destino. Not for editing raw Asterisk extensions.conf."
+description: "Manage Sufficit PBX call routing, attendance flows, applications, destinations, queues, members, voicemail greetings, inbound DIDs, carrier SIP onboarding, SIP REGISTER tests and outbound trunk selection through the corporate API. Publish or troubleshoot announcements and IVR audio, including partial delivery during maintenance. Use for fluxo de atendimento, aplicações e destinos, filas, áudio da URA, aviso de indisponibilidade, caixa postal, número de entrada, horário de atendimento, tronco or testar registro SIP. Use asterisk-dialplan for raw extensions.conf edits."
 metadata:
-  version: "0.8.19"
+  version: "0.8.20"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -16,8 +16,8 @@ never assume a method, path or parameter from memory.
 ## Scope and boundaries
 
 - Covers attendance flows (fluxos), the applications they run, their
-  destinations, queues and members, voicemail **as a destination**, inbound DID
-  numbers and outbound trunk behavior.
+  destinations, queues and members, voicemail **as a destination**, PBX announcements
+  and greetings, inbound DID numbers and outbound trunk behavior.
 - Creating or changing extensions (ramais) and their preferences is
   [sufficit-telephony-extensions](../sufficit-telephony-extensions/SKILL.md).
 - Attendant-style reads of call recordings and voicemail messages start at
@@ -147,13 +147,14 @@ the track is added by reference to the attachment's signed URL. Preserve current
 invent a recording-catalog approval or ask for a second portal upload. Existing
 queue-to-class mappings determine scope; an audio upload alone is not live playback.
 
-## Audio publication stuck on an unavailable node
+## Publish or replace PBX audio
 
-When a new announcement, IVR or voicemail greeting stays pending because one PBX
-node is in maintenance or not answering, read
-[forcing an audio publication](references/audio-publication-force.md). Force only
-with the current version, after at least one node installed it, and report the new
-audio as live only on nodes that show it available.
+For announcements, IVR prompts and voicemail greetings, follow
+[audio publication and delivery checks](references/audio-publication.md).
+Publish once even during maintenance. The first verified installation activates
+the revision. Until then the request stays queued and any previous revision stays
+active. Name pending nodes and explain that each retries automatically.
+Never force activation or ask for another upload just because a node is offline.
 
 ## AI voice agents and queues: overflow by default
 
@@ -179,8 +180,8 @@ The same applies to a DID or IVR option: routing it straight to the agent has no
   [references/applications-and-destinations.md](references/applications-and-destinations.md).
 - Queues, inbound DIDs and outbound trunks:
   [references/queues-dids-trunks.md](references/queues-dids-trunks.md).
-- Forcing an audio publication while a node is unavailable:
-  [references/audio-publication-force.md](references/audio-publication-force.md).
+- PBX audio, including urgent ISP announcements and partial delivery — see
+  [publication and availability](references/audio-publication.md).
 
 ## Validation
 
