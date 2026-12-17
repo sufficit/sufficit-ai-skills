@@ -41,7 +41,7 @@ a real cancellation/pause and a one-off purchase.
   legacy renewal writer, recreate a purchase or mark a payment to bypass a cap.
 - LegacySales service: the legacy service row's `end` may be the current purchased
   coverage, mirrored into its contract projection. Follow the
-  [legacy renewal flow](sales.md#renewing-a-legacy-monthly-service). Do not clear
+  [legacy renewal flow](sales-renewals.md#renewing-a-legacy-monthly-service). Do not clear
   every legacy `end`, reinterpret its projection as a native indefinite contract,
   or migrate it merely because the manager said “renew”.
 - A genuinely fixed-term recurring service retains its agreed contract end.

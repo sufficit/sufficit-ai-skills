@@ -1939,7 +1939,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/ixc/api",
       "path": "skills/ixc/api",
-      "contentSha256": "41d81ecef47d4b22aac218886c6a396cf78e07228faed3f576c93b5a0b0885ea"
+      "contentSha256": "6df103cb897739a5e97738d8c3546dc31ad3441abf6775ec5df650f401fa1400"
     },
     {
       "id": "mattpocock-prototype",
@@ -1999,7 +1999,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/quepasa/api",
       "path": "skills/quepasa/api",
-      "contentSha256": "c28cc1e6bac5e1e24614e4bf5e43633bb16e485fbcaca8f4a4c6a3c5129a6f02"
+      "contentSha256": "c963e9ad8a97b8ed12a869f2b2618fad8317a52c59f27e05d5446778a77a2a55"
     },
     {
       "id": "quepasa-production",
@@ -2069,7 +2069,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "9c163101a78c10790b4f929aecd96759c8a28bcc8cbc151d69d4e326d42582e6"
+      "contentSha256": "29d839fa5d36d3e705b7b23c06359184bc2c3b94b47b4df978576492ae0f0eee"
     },
     {
       "id": "sufficit-campaigns",

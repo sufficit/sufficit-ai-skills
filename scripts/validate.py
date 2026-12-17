@@ -11,17 +11,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/sufficit/sufficit-ai-skills"
+MAX_SKILL_LINES = 400
 LINK = re.compile(r"\[[^]]*\]\(([^)]+)\)")
 FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", re.MULTILINE | re.DOTALL)
 
 
+def package_files(directory: Path):
+    for path in sorted(item for item in directory.rglob("*") if item.is_file()):
+        if "__pycache__" not in path.relative_to(directory).parts:
+            yield path
+
+
+def validate_line_limit(directory: Path, item: dict) -> None:
+    """Cover Sufficit packages and co-authored adaptations, including scripts and data."""
+    authors = {name.strip() for name in item["author"].split("/")}
+    if not (item["sourceId"].startswith("sufficit-") or "Sufficit" in authors):
+        return
+    for path in package_files(directory):
+        lines = len(path.read_bytes().splitlines())
+        if lines > MAX_SKILL_LINES:
+            raise AssertionError(
+                f"{path}: {lines} lines (limit {MAX_SKILL_LINES}). "
+                "Split by topic and link the new files from the original page or skill index."
+            )
+
+
 def digest(directory: Path) -> str:
     value = hashlib.sha256()
-    for path in sorted(item for item in directory.rglob("*") if item.is_file()):
-        package_path = path.relative_to(directory)
-        if "__pycache__" in package_path.parts:
-            continue
-        relative = package_path.as_posix().encode()
+    for path in package_files(directory):
+        relative = path.relative_to(directory).as_posix().encode()
         value.update(len(relative).to_bytes(4, "big"))
         value.update(relative)
         content = path.read_bytes()
@@ -78,6 +96,7 @@ def main() -> None:
         assert item["name"] == catalog_item["name"], f"name provenance differs: {skill_id}"
         assert item["sourceId"] == catalog_item["sourceId"], f"source provenance differs: {skill_id}"
         assert item["upstreamSource"] == catalog_item["source"], f"upstream URL differs: {skill_id}"
+        validate_line_limit(directory, item)
         assert item["contentSha256"] == digest(directory), f"content digest differs: {skill_id}"
         validate_document(directory, item["name"])
         expected_documents.add((directory / "SKILL.md").resolve())

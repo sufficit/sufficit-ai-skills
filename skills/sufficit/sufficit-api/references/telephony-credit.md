@@ -100,7 +100,7 @@ com um único contrato.
 Para corrigir o valor de uma recarga já entregue, siga a
 [correção específica da compra](call-credit-amount-correction.md).
 Não aplique `Waive` ou `Void` à recarga. Para outros serviços e ajustes
-financeiros independentes, consulte [cortesia e anulação](sales.md#cortesia-e-correção-de-lançamentos).
+financeiros independentes, consulte [cortesia e anulação](sales-corrections.md).
 
 ## Make one credit purchase
 
@@ -120,7 +120,7 @@ financeiros independentes, consulte [cortesia e anulação](sales.md#cortesia-e-
    or last purchase. Resolve only materially missing customer/amount/resource data.
 4. Keep one `operationId` and the same payload for this purchase. Obtain any
    required `cutoverId` and authority headers through the
-   [commercial session flow](sales.md#renewing-a-legacy-monthly-service).
+   [commercial session flow](sales-renewals.md#renewing-a-legacy-monthly-service).
    Use only fields and headers required by the selected operation. On an
    authority or revision conflict, read fresh state and reconcile before another
    write. Never change operation identity to escape a conflict.

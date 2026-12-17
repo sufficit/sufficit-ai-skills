@@ -2,7 +2,7 @@
 name: quepasa-api
 description: "Use the QuePasa HTTP API (gateway WhatsApp in Go) the right way — send text and media, list conversations and groups, manage groups, read and set the options of a session, download shared media and contacts, check history and configure/interpret webhooks — with the session token (X-QUEPASA-TOKEN) and never the user key outside your scope. Use when the request involves QuePasa, WhatsApp via gateway, WhatsApp groups, Hermes/Chatwoot message or integration webhooks with QuePasa."
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # QuePasa API
@@ -11,7 +11,8 @@ QuePasa exposes a WhatsApp session (one number) per token. This skill teaches th
 
 ## Complete API reference
 
-QuePasa generates the description of its own API from its source. The twelve files below are that reference, copied unchanged for version `5.26.1125.1212`. Each lists the operations of one family, with the request fields and the response schema:
+These twelve route families cover QuePasa `5.26.1125.1212`. Open a family for its operations and access rules.
+For longer families, follow the JSON schema links at the top to read just the fields you need.
 
 - [Sessions and pairing](references/api/sessions.md)
 - [Chats and conversation history](references/api/chats.md)

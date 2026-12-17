@@ -68,7 +68,7 @@ before writing. Each requires its own permission. Check the deployed schema
 and follow the [customer write safeguards](customer-write-context.md).
 
 1. Read `GET /Sales/Customers/{contextId}/DirectBillingPolicy` for `enabled`
-   and `revision`. Read [assignments](sales.md#managing-representatives-management-only)
+   and `revision`. Read [assignments](sales-representatives.md#managing-representatives-management-only)
    for that customer with `includeEnded=true`. Match customer, representative,
    assignment ID, roles and effective dates. Separate current, ended and
    scheduled links. Flag a scheduled payer that could block future issuance.

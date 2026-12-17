@@ -2,13 +2,22 @@
 name: sufficit-api
 description: "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.18"
+  version: "1.1.19"
 ---
 
 # Sufficit API
 
 Operate the real system as intended by the user and account permissions already connected to Genius. The deployed API is the authority on paths, parameters and formats; this skill adds secure flow and business semantics.
 
+
+## Índice de vendas e cobranças
+
+[Todos os assuntos de vendas](references/sales.md) ·
+[Cortesia e anulação](references/sales-corrections.md) ·
+[Após 72 horas](references/sales-corrections.md#após-72-horas) ·
+[Auditoria interna](references/sales-corrections.md#auditoria-interna) ·
+[Recargas](references/telephony-credit.md) ·
+[Outros assuntos da API](#domains)
 
 ## Who changed a resource? (quem fez a alteração?)
 
@@ -112,15 +121,15 @@ when the user requested a separate charge.
 ## Cortesia e anulação
 
 Para isentar competências, anular lançamentos em até 72 horas ou tratar um
-erro fora do prazo, leia [Waive, Void e auditoria](references/sales.md#cortesia-e-correção-de-lançamentos).
+erro fora do prazo, leia [Waive, Void e auditoria](references/sales-corrections.md).
 Só use `Void` com pedido explícito do usuário para anular o lançamento identificado.
 
 ## Initial free service period
 
-For a new service that the manager asks to leave at0 initially, default to free
+For a new service that the manager asks to leave at 0 initially, default to free
 coverage only until the next preferred due date, then the agreed normal price,
 unless the manager explicitly says otherwise. Read [the initial free-period
-flow](references/sales.md#initial-zero-price-period-requested-by-a-manager) before
+flow](references/sales-services.md#initial-zero-price-period-requested-by-a-manager) before
 applying it; missing regular price or preference still needs resolution.
 
 ## Reconciling services and financial history
@@ -139,7 +148,7 @@ credit delivery, and keep historical decisions separate from currently active se
 
 Before renewing or changing expiry, read [contract validity versus period ends](references/recurring-contract-validity.md). An indefinite native recurring contract keeps `end: null`; each monthly period has its own finite end. Never copy that period end into the contract to record a renewal. Preserve explicit fixed terms and handle LegacySales through its own writer.
 
-For a service renewal request, read [the sales renewal flow](references/sales.md#renewing-a-legacy-monthly-service) before deciding that renewal is unavailable. Customers can have legacy and native services together: route each requested service using its contract `source`, not the screen, expiry date or customer name. `canRenew=false` on the native writer handoff is not a ban on legacy renewal. A legacy authority `409` is a request-state problem; recover the session headers as documented, rather than sending the operator to the old system or proposing migration.
+For a service renewal request, read [the sales renewal flow](references/sales-renewals.md#renewing-a-legacy-monthly-service) before deciding that renewal is unavailable. Customers can have legacy and native services together: route each requested service using its contract `source`, not the screen, expiry date or customer name. `canRenew=false` on the native writer handoff is not a ban on legacy renewal. A legacy authority `409` is a request-state problem; recover the session headers as documented, rather than sending the operator to the old system or proposing migration.
 
 ## Authorisation and failures
 
