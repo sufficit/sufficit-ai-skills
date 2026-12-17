@@ -2,7 +2,7 @@
 
 ## Identity and discovery
 
-Contacts are identified exclusively by GUID. Search the live OpenAPI by `contact search`, `contact attribute`, `contact important` or `contact delete` before calling. Use the default authenticated user context; inform `contextId` only when the user has clearly chosen another context he is allowed to manage. The server only answers for the caller's own context, contexts granted to it by entitlement, and any context for managers; `403` means that context is not accessible, so report it instead of trying other contexts or GUIDs.
+Contacts are identified exclusively by GUID. Search the live OpenAPI by `contact search`, `contact attribute`, `contact important` or `contact delete` before calling. Use the authenticated user's default directory unless the user has chosen another authorized directory. The search parameter `contextId` scopes that directory. On `403`, check the request and report the refused operation and scope. Never try unrelated directories or GUIDs.
 
 The usual attribute keys are:
 
@@ -16,8 +16,26 @@ The usual attribute keys are:
 | Campaign note | `campanha_<campaign>` | outcome or summary in `value`; label such as `aceite`, `recusa`, `retorno` in `description` — the same `key` may repeat with different labels, one attribute per outcome. Custom keys like this do not appear in the standard Blazor contact fields; read them through the attribute API |
 | Tag | `marcador` | category in `value`; tag label in `description` |
 | Owner | `idproprietario` | link managed by server in creation |
+| Group | `idgrupo` | directory group membership |
 
 Do not invent keys for known data. Preserve the received spelling in existing custom attributes.
+
+## Find a customer by name
+
+Keep any trusted customer binding. For a name lookup use `contact_search` or
+`POST /Contact/Search`. Filter by name with `value.keys` and project just the
+title with the outer `keys` so unrelated directory identifiers stay out of the result.
+
+```json
+{"value":{"text":"ACME","keys":["titulo"]},"keys":["titulo"]}
+```
+
+For one unambiguous customer, use the top-level `id` as a candidate customer
+`contextId`. Never substitute an attribute's `value` or `description`, including
+`idproprietario` and `idgrupo`. If matches are ambiguous or conflict with the binding,
+resolve the discrepancy before proceeding. Confirm the candidate in an authorized
+read of the requested resource, checking both its identity and its customer.
+Apply the [write checks](customer-write-context.md) separately.
 
 ## Resolve a customer's name from a known context GUID
 

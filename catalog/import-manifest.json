@@ -2059,7 +2059,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "ba31f731a917fb7dbb99d09b02a31b337487cd9e389572b1ac09d64769bc9de4"
+      "contentSha256": "62557017b1d1e6c71529c18bdd2e9633e8534d97299d3c8d06732e43a68235ad"
     },
     {
       "id": "sufficit-campaigns",
@@ -2229,7 +2229,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "bf3b28a086f7ea18791ac0e9c02aec8a9789e1e822cf15deca766e9a77e51b4f"
+      "contentSha256": "0d43040deda371ba54400ad854fd18815c179a6fdddfa2039c4c0e6498473b1f"
     },
     {
       "id": "sufficit-telephony-extensions",

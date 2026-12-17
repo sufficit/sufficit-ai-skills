@@ -34,9 +34,9 @@ In .NET, use `APIClientService.Telephony.Queue` from Sufficit.Client
   node and use its explicit `/nodes/{nodeId}` route. An empty node list can
   coexist with a working shared catalog.
 - Writes require `dialplanupdate` for the customer or global manager access.
-  Cross-customer agent search requires global manager access. A 403 is a
-  permission result from the selected operation. Report it with the affected
-  context and operation.
+  Cross-customer agent search requires global manager access. On 403 check
+  the supplied IDs and parameters against the customer binding and the response.
+  Report the refusal for that specific context and operation.
 
 ## Internal queue numbers and migrated FreePBX callers
 

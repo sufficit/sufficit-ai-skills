@@ -3067,8 +3067,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "fa65c5049742eba2417886cb0cef8e36e41c32e54a1c69c83b6b48c8c5ce84bf",
-      "version": "1.1.13"
+      "contentSha256": "62557017b1d1e6c71529c18bdd2e9633e8534d97299d3c8d06732e43a68235ad",
+      "version": "1.1.15"
     },
     {
       "id": "sufficit-campaigns",
@@ -3378,8 +3378,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "de3eae4e5f6b50898aa8be14e3f8b4d2891874a5e2a272e2e6aa73e97e97bdb0",
-      "version": "0.8.17"
+      "contentSha256": "0d43040deda371ba54400ad854fd18815c179a6fdddfa2039c4c0e6498473b1f",
+      "version": "0.8.19"
     },
     {
       "id": "sufficit-telephony-extensions",

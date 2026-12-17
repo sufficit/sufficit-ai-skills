@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Design and manage Sufficit Telephony call routing: attendance flows, applications and destinations, queues and members, voicemail as a destination, inbound DID numbers, carrier SIP line onboarding, SIP REGISTER tests and outbound trunk selection, through the live corporate API and the product semantics. Use when a request mentions fluxo de atendimento, aplicacoes e destinos, filas, URA, IVR, tronco, testar registro SIP, DID, numero de entrada, horario de atendimento or caixa postal como destino. Not for editing raw Asterisk extensions.conf."
 metadata:
-  version: "0.8.17"
+  version: "0.8.19"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -29,6 +29,20 @@ never assume a method, path or parameter from memory.
   administered with
   [sufficit-hermes-agents](../sufficit-hermes-agents/SKILL.md); queues
   route calls to extensions, not to agents.
+
+## Customer selection
+
+Keep the authenticated customer binding when one is supplied. For an authorized
+lookup by name, use `contact_search` with `{"value":{"text":"ACME","keys":["titulo"]},"keys":["titulo"]}`.
+Use the unambiguous contact's top-level `id` as a candidate `contextId`.
+Never substitute `idproprietario` (directory owner) or `idgrupo` (membership).
+Resolve ambiguous matches or a conflict with the binding before proceeding.
+
+For a DID, prefer the [customer read](references/customer-scoped-requests.md)
+and verify both the returned `contextId` and the requested number. A `403` applies
+to the submitted request. Check the response, parameters and source of the ID
+before diagnosing permissions. A refused administrative search does not establish
+whether the caller can read the customer's DIDs.
 
 ## Customer-bound writes
 

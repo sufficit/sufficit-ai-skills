@@ -2,7 +2,7 @@
 name: sufficit-api
 description: "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.13"
+  version: "1.1.15"
 ---
 
 # Sufficit API
@@ -44,6 +44,15 @@ For an incorrect **amount** on an already delivered purchase, follow
 [call-credit amount correction](references/call-credit-amount-correction.md).
 Only administrators can apply a supported correction. Escalate if the route is
 unavailable. Never compensate with a new purchase, bonus or manual SQL.
+
+## Resolve the customer
+
+Keep the trusted customer binding supplied by the host. When a lookup by name
+is needed and allowed, request only the title with [contact search](references/contacts.md#find-a-customer-by-name).
+Use the matched contact's top-level `id` as a candidate `contextId`. The directory's
+`idproprietario` and `idgrupo` describe ownership and group membership. Never use
+either to select the customer. Verify the candidate against the requested resource
+in an authorized read. Resolve ambiguity before proceeding.
 
 ## Customer context before every write
 
@@ -125,7 +134,7 @@ For a service renewal request, read [the sales renewal flow](references/sales.md
 
 ## Authorisation and failures
 
-- `403` means that the authenticated user’s roles do not allow operation. Inform which call has been refused; do not ask the user to sign in again.
+- A `403` records a refusal of that request. Check the response, method, route, parameters and source of the identifiers. A wrong target or invalid request can also trigger a refusal. Report the affected operation and scope. Only attribute it to a missing permission when the evidence supports that conclusion for the verified target. Do not change identities, probe other customers or request another login.
 - `401` means that the credentials were rejected or expired. Ask the user to reconnect their Sufficit session once and preserve the task to resume. Contact writes are an exception: read [references/contacts.md](references/contacts.md#when-a-contact-write-is-refused) first.
 - `409` usually represents state conflict or idempotency; read the current state before deciding whether you have completed or require correction.
 - `422` indicates invalid data. Fix only fields determined by request or contract; do not relax scope, value, validity or recipient.
