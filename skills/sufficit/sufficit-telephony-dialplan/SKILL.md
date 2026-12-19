@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Manage Sufficit PBX call routing, attendance flows, applications, destinations, queues, members, voicemail greetings, inbound DIDs, carrier SIP onboarding, SIP REGISTER tests and outbound trunk selection through the corporate API. Publish or troubleshoot announcements and IVR audio, including partial delivery during maintenance. Use for fluxo de atendimento, aplicações e destinos, filas, áudio da URA, aviso de indisponibilidade, caixa postal, número de entrada, horário de atendimento, tronco or testar registro SIP. Use asterisk-dialplan for raw extensions.conf edits."
 metadata:
-  version: "0.8.20"
+  version: "0.8.21"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -173,6 +173,17 @@ When someone asks to "put agent X in queue Y" (coloque o agente na fila), they a
 4. Read the queue back and report the configured wait and the final destination or member list.
 
 The same applies to a DID or IVR option: routing it straight to the agent has no one-call limit.
+
+## Transfer from the voice agent to a person
+
+When the AI already answered and must hand the caller to a team, use the agent's
+[Fleet transfer setting](../sufficit-voice-agents/references/api.md#inbound-voice-settings).
+Keep queue membership, overflow and inbound destinations intact. Resolve the requested active DID in the same
+company and trace the path through menus, time conditions and queue exits. Fleet rejects a direct return to the
+agent. An indirect route can still loop, for example if the team's queue overflows to the same agent.
+
+Check `transferEditable` before setting `transferNumber`. Preserve custom routes. The agent's instructions
+determine when to transfer. Confirm the team actually receives the call in an authorized inbound test.
 
 ## References
 

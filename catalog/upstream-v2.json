@@ -2827,7 +2827,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "6df103cb897739a5e97738d8c3546dc31ad3441abf6775ec5df650f401fa1400",
+      "contentSha256": "d3973ec50c971ae51f245c11f03dd288f3b1b4973611b4312d6f69cb0ebce2df",
       "version": "1.0.4"
     },
     {
@@ -3086,7 +3086,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "29d839fa5d36d3e705b7b23c06359184bc2c3b94b47b4df978576492ae0f0eee",
+      "contentSha256": "ccb6214faa8a89e99c6a8fc94cf1770edcab628e3cee966626ed7aa0e3ab6d03",
       "version": "1.1.19"
     },
     {
@@ -3303,7 +3303,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "aecad637fd9c55fb22af57f4fab264b4c9e238cd2f2362617b9f9772cf8a807e",
+      "contentSha256": "d68073d199e59000fd8a8a8a0d733b4e3a18d33ce2d410a944e2ad55efb87d27",
       "version": "1.0.1"
     },
     {
@@ -3401,8 +3401,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "d8e39dc4957eb0ee12949302ed9a2addf134404a0966fb0c1edbfe8b88da01e3",
-      "version": "0.8.20"
+      "contentSha256": "0550287062b2b788adadfef9a233381f3d89dca67c5b5530a3575b8e0a439b94",
+      "version": "0.8.21"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -3445,20 +3445,21 @@
     {
       "id": "sufficit-voice-agents",
       "name": "sufficit-voice-agents",
-      "description": "Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, ElevenLabs voice agent, SIP number, virtual extension, training publication, test calls, training proposals and HTTP tools that call your own systems (for example an ERP such as IXC). Use when asked to set up, change, publish, test or diagnose a voice agent of a Sufficit telephony customer. Includes how to check for and apply updates of this skill.",
+      "description": "Create, change, publish, test or diagnose Sufficit AI voice agents through Fleet APIs. Use for phone greetings, DTMF keypad timeouts, human transfers, CPF/CNPJ or mobile validation, duplicate HTTP calls, WhatsApp confirmation, persona, SIP numbers, virtual extensions, training, test calls and customer integrations such as IXC. Includes how to check for and apply updates of this skill.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-voice-agents",
       "tags": [
         "voice",
         "agents",
-        "elevenlabs",
+        "dtmf",
         "telephony",
-        "api"
+        "api",
+        "http-tools"
       ],
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "6728781fbcb0e47d456596c0c42fd1d5cb0dfc6a0e11d44a8030ebd1a3f2da6a",
-      "version": "1.7.6"
+      "contentSha256": "abc5e83449c631269444f7cc95e2fe07090e9d573e369c94ed39fdccc4568fc5",
+      "version": "1.8.0"
     },
     {
       "id": "svg-vectorization",

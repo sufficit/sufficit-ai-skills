@@ -1939,7 +1939,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/ixc/api",
       "path": "skills/ixc/api",
-      "contentSha256": "6df103cb897739a5e97738d8c3546dc31ad3441abf6775ec5df650f401fa1400"
+      "contentSha256": "d3973ec50c971ae51f245c11f03dd288f3b1b4973611b4312d6f69cb0ebce2df"
     },
     {
       "id": "mattpocock-prototype",
@@ -2069,7 +2069,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-api",
       "path": "skills/sufficit/sufficit-api",
-      "contentSha256": "29d839fa5d36d3e705b7b23c06359184bc2c3b94b47b4df978576492ae0f0eee"
+      "contentSha256": "ccb6214faa8a89e99c6a8fc94cf1770edcab628e3cee966626ed7aa0e3ab6d03"
     },
     {
       "id": "sufficit-campaigns",
@@ -2189,7 +2189,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-provisioning",
       "path": "skills/sufficit/sufficit-provisioning",
-      "contentSha256": "aecad637fd9c55fb22af57f4fab264b4c9e238cd2f2362617b9f9772cf8a807e"
+      "contentSha256": "d68073d199e59000fd8a8a8a0d733b4e3a18d33ce2d410a944e2ad55efb87d27"
     },
     {
       "id": "sufficit-prospect-qualify",
@@ -2239,7 +2239,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "d8e39dc4957eb0ee12949302ed9a2addf134404a0966fb0c1edbfe8b88da01e3"
+      "contentSha256": "945578330727bdbb6dadf4b9fc63ad866e0a1106d4202bd35761787279a898e2"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -2269,7 +2269,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-voice-agents",
       "path": "skills/sufficit/sufficit-voice-agents",
-      "contentSha256": "834fe65bdc234c54cc26b426b0675b34dc3abd7ac110f11150f2f2de62f86130"
+      "contentSha256": "abc5e83449c631269444f7cc95e2fe07090e9d573e369c94ed39fdccc4568fc5"
     },
     {
       "id": "svg-vectorization",

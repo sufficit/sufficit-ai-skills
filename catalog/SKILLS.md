@@ -55,7 +55,7 @@ inside the repository's documentation hierarchy.
 | [asaas-customers](../skills/asaas/customers/SKILL.md) | [card](../skills/asaas/customers/skill-card.md) | Sufficit | Query, search, register, and update customers in the ASAAS production account using asaas\_customers\_list, asaas\_customers\_create, and asaas\_customers\_update... |
 | [asaas-invoices](../skills/asaas/invoices/SKILL.md) | [card](../skills/asaas/invoices/skill-card.md) | Sufficit | Query and schedule production ASAAS NFS-e invoices with asaas\_invoices\_list, asaas\_services\_list, and asaas\_invoices\_create; cancel with asaas\_invoices\_cance... |
 | [asaas-payments](../skills/asaas/payments/SKILL.md) | [card](../skills/asaas/payments/skill-card.md) | Sufficit | List and query charges in the ASAAS production account, including payments, invoices, overdue and received amounts, using asaas\_payments\_list in Sufficit AI... |
-| [asaas-webhooks](../skills/asaas/webhooks/SKILL.md) |  | Sufficit | Set up or review monitoring of Asaas payments and NFS-e events for a Sufficit Run or Fleet agent when the owner asks to be notified. Reuse an authorized webh... |
+| [asaas-webhooks](../skills/asaas/webhooks/SKILL.md) |  | Sufficit | Monitor Asaas charge and NFS-e events using an authorized subscription on Run or Fleet. |
 
 ## asterisk
 
@@ -334,7 +334,7 @@ inside the repository's documentation hierarchy.
 | [sufficit-telephony-extensions](../skills/sufficit/sufficit-telephony-extensions/SKILL.md) | [card](../skills/sufficit/sufficit-telephony-extensions/skill-card.md) | Sufficit | Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a ne... |
 | [sufficit-telephony-n1-support](../skills/sufficit/sufficit-telephony-n1-support/SKILL.md) |  | Sufficit | Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the \*43 echo test. Check the custo... |
 | [sufficit-telephony-reports](../skills/sufficit/sufficit-telephony-reports/SKILL.md) |  | Sufficit | Direct customers to Sufficit portal telephony reports with customer and period prefilled, and generate reports through the corporate API. Use for ligacoes ta... |
-| [sufficit-voice-agents](../skills/sufficit/sufficit-voice-agents/SKILL.md) |  | Sufficit | Create and operate Sufficit AI voice agents (phone agents) for your company entirely through the Sufficit APIs: agent, persona, AI voice provider agent, SIP... |
+| [sufficit-voice-agents](../skills/sufficit/sufficit-voice-agents/SKILL.md) |  | Sufficit | Create, change, publish, test or diagnose Sufficit AI voice agents through Fleet APIs. Use for phone greetings, DTMF keypad timeouts, human transfers, CPF/CN... |
 | [sufficit-wiki](../skills/sufficit/sufficit-wiki/SKILL.md) |  | Sufficit | Search and cite the public Sufficit wiki (wiki.sufficit.com.br), the canonical public explanation of how Sufficit products behave: telephony, voicemail, queu... |
 | [sufficit-zabbix-voice-alerts](../skills/sufficit/sufficit-zabbix-voice-alerts/SKILL.md) |  | Sufficit | Help a customer personalize what the Sufficit voice alert call says for each Zabbix problem: the sufficit\_speech trigger tag, the parameters the Sufficit web... |
 

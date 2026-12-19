@@ -26,7 +26,7 @@ tables and actions of each module, and the safety rules for acting on an ISP's l
 | Radius logins (`radusuarios`), online status, consumption, disconnect, clear MAC, trust unblock, fiber ONU/OLT, POPs, IP pools, ACS, InMap, VoIP, MVNO | [network](references/network.md) |
 | Stock, assets, transfers, products, purchasing, sales and invoices out, fleet | [inventory and sales](references/inventory-sales.md) |
 | Company, branches, users and API users, logs, HR, reports | [administration](references/administration.md) |
-| Ready tools and persona for Sufficit Fleet voice/chat agents | [Fleet tool pack](references/fleet-tools.md) |
+| Tools and instructions for Sufficit Fleet agents, keypad input and confirmed voice requests | [Fleet tool pack](references/fleet-tools.md) |
 
 3. Confirm field names against the customer's installation with a small read (`rp` 1) before relying on them.
    IXC versions differ; the official per-form wiki is `https://wikiapiprovedor.ixcsoft.com.br/`.

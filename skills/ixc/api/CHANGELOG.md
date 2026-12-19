@@ -5,6 +5,11 @@
 - Split the customer, finance, inventory, network and support references into
   tables, actions and workflows. Each module keeps its original entry point.
 
+## 1.0.3 — 2026-12-15
+
+- Align Fleet tool management with the current routes. Separate keypad validation from IXC document formatting
+  and cover confirmed writes, duplicate prevention and safe testing on voice calls.
+
 ## 1.0.2 — 2026-11-14
 
 - Checked read-only against a production IXC: mechanics, field names and read tool bodies confirmed.

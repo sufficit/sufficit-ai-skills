@@ -41,6 +41,18 @@ Written on every voice node. Queues skip `dnd` and `unavailable`. Usage, access 
 and the confirmed vs likely Do not disturb diagnosis are in the extensions skill
 [presence reference](../../sufficit-telephony-extensions/references/presence.md).
 
+## Phone agent settings
+
+For a voice agent's first message, keypad timeout or handoff to a human, follow
+[Fleet inbound settings](../../sufficit-voice-agents/references/api.md#inbound-voice-settings).
+Use the authorized Fleet operator and agent GUID for `GET` then `PUT agents/voice/settings?agentId={agentId}`
+on the Fleet API. Fleet calls Telephony internally to validate an active inbound line of that company.
+The customer does not call the provisioning service or need a provider credential.
+
+Use the DID lookup below to check a proposed transfer path. Preserve the DID destination unless the customer
+also requested routing changes. For incomplete keypad input and repeated writes, check the
+[Fleet HTTP tool definition](../../sufficit-voice-agents/references/http-tools.md#digit-validation-and-duplicate-requests).
+
 ## Inbound number routing
 
 When asked to check inbound routes, keep the selected customer context and the numbers from the conversation. Read the DID configuration, not just SIP registration, the destination catalog or call history. Those sources answer different questions.

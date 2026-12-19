@@ -5,7 +5,7 @@ fields in the live OpenAPI. Agents and system users cannot create, change or tes
 
 ## Credential
 
-`POST credentials?contextId={contextId}`
+`POST Credentials?contextId={contextId}`
 
 ```json
 { "id": null, "expectedRevision": null, "name": "IXC API", "integration": "ixc", "kind": "basic",
@@ -17,8 +17,11 @@ never returned. To rotate, send the same `id` with the current `expectedRevision
 
 ## Tool definition
 
-`PUT contexts/{contextId}/http-tools/{toolId}` (new `toolId` Guid, `expectedRevision: null` to create; to edit, send
-the `revision` you read).
+List `GET contexts/http/tools?contextId={contextId}` and identify the intended tool by ID. To edit, read
+`GET contexts/http/tools/item?contextId={contextId}&toolId={toolId}`, then `PUT` the full writable definition
+to that URL. Copy its `revision` to `expectedRevision`. Preserve unrelated parameters, templates, credential
+references, response fields and flags. Check other agents sharing the tool before changing it. For creation use
+a new tool GUID and `expectedRevision: null`.
 
 | Field | Rule |
 |---|---|
@@ -30,11 +33,12 @@ the `revision` you read).
 | `query` | object name → template |
 | `headers` | object of non-secret headers; `Authorization`, `Cookie`, `Host` and similar are refused |
 | `body` | JSON template (not for GET/DELETE). A string that is exactly `"{{param}}"` becomes the typed value |
-| `parameters` | up to 20: `{ name, type: string|number|integer|boolean, description, required, enum?, maxLength? }` |
+| `parameters` | up to 20 entries with `name`, `type` (string, number, integer or boolean), `description`, `required` and optional `enum`, `maxLength`, `digitLengths` |
 | `credentialId` + `auth` | `{ kind: none }`, `{ kind: basic, field, passwordField }`, `{ kind: bearer, field }`, `{ kind: header, name, field }`, `{ kind: query, name, field }` — `field` names a credential field |
 | `responseFields` | dotted paths kept from a JSON response (arrays are mapped); empty keeps everything |
 | `timeoutSeconds` | 1–10 |
 | `effect` | `read` or `write` |
+| `oncePerVoiceConversation` | top-level boolean, defaults to false on creation. Omission preserves the saved value. |
 | `enabled` | turn off without deleting |
 
 Rules enforced by Fleet:
@@ -45,15 +49,74 @@ Rules enforced by Fleet:
 - Responses are cut to the selected fields and to 8 KB. Up to 60 calls per minute per tool.
 - Every call is audited (tool, agent, status, duration), without the request or response content.
 
+## Digit validation and duplicate requests
+
+Merge these examples into existing definitions. Each is a fragment. Keep other required fields and use the
+parameter names expected by the destination. On voice, Fleet prefixes tool names with `http_`.
+
+For a regional outage lookup that accepts either CPF or CNPJ as digits, keep leading zeros by using a string.
+
+```json
+{
+  "name": "parada_regiao",
+  "effect": "read",
+  "parameters": [
+    {
+      "name": "cpf", "type": "string", "required": true,
+      "description": "CPF com 11 ou CNPJ com 14 dígitos, sem pontuação.",
+      "maxLength": 14, "digitLengths": [11, 14]
+    }
+  ]
+}
+```
+
+`required: true` rejects missing and null values. `digitLengths` accepts 1–20 positive lengths bounded by
+`maxLength` (default 500), only on string parameters. Fleet requires ASCII digits and an allowed length before
+dispatch. This checks format only. It cannot verify a checksum, distinguish a partial CNPJ from a complete CPF,
+or establish who typed the digits. For an ERP requiring punctuation, see the [IXC example](#example-ixc-customer-lookup-by-cpfcnpj-read).
+
+For a WhatsApp contact request, require the mobile and a confirmation value. Keep the confirmation out of the
+outgoing body when the destination expects only the number. Use the [read-back instructions](prompting.md#keypad-and-confirmation).
+
+```json
+{
+  "name": "abrir_contato_whatsapp",
+  "effect": "write",
+  "oncePerVoiceConversation": true,
+  "parameters": [
+    {
+      "name": "celular_alternativo", "type": "string", "required": true,
+      "description": "Celular digitado e confirmado, com DDD, sem código do país.",
+      "maxLength": 11, "digitLengths": [11]
+    },
+    {
+      "name": "confirmacao", "type": "string", "required": true,
+      "description": "Informe confirmado apenas após ler o número e receber confirmação explícita.",
+      "enum": ["confirmado"]
+    }
+  ],
+  "body": { "celular_alternativo": "{{celular_alternativo}}" }
+}
+```
+
+The model reports confirmation. Fleet validates the declared value and cannot verify spoken consent.
+If the tool is limited to one dispatch, Fleet reserves it for that voice conversation after validation and
+before contacting the destination. Invalid arguments leave the attempt available. A failed or uncertain
+delivery stays reserved, even after restart. A repeat returns a tool result with `status: 409` and
+`body.alreadyRequested: true` without a second HTTP request. Check the earlier outcome. Never resend or
+claim success based on the duplicate result. Chat and manual tests fall outside this voice limit.
+
 ## Test, grant, publish
 
-- `POST contexts/{contextId}/http-tools/{toolId}/test` `{ "parameters": { … } }` →
-  `{ status, success, body, truncated, durationMs }`. `status: 0` means the call did not reach your system (network
-  refused or timeout); `body` says why.
-- `PUT agents/{agentId}/http-tools` `{ "tools": [ { "toolId": "…", "allowWrite": false } ] }` replaces the agent's
-  list. `GET` reads it.
-- Voice agents: run `POST agents/{agentId}/voice/publish` after granting, changing or revoking tools.
-- `DELETE contexts/{contextId}/http-tools/{toolId}` only after removing it from every agent.
+- `POST contexts/http/tools/test?contextId={contextId}&toolId={toolId}` with `{ "parameters": { … } }`
+  can really send a message or create a ticket. Use an authorized test destination. Inspect `status`, `success`,
+  `body`, `truncated` and `durationMs`. A timeout (`status: 0`) can leave the outcome unknown.
+- Read `GET agents/http/tools?agentId={agentId}` first. `PUT` to that URL replaces the whole list
+  (`{ "tools": [ { "toolId": "…", "allowWrite": false } ] }`). Preserve other grants. A write needs
+  `allowWrite: true` and, for public callers, binding `publicAccess: "full"`. Never widen access automatically.
+- After granting, changing or revoking tools, publish via `POST agents/voice/publish?agentId={agentId}`.
+  Verify the receipt and the grants. A manual test cannot exercise the voice conversation limit.
+- `DELETE contexts/http/tools/item?contextId={contextId}&toolId={toolId}` only after removing it from every agent.
 
 ## How a voice call uses a tool
 
@@ -93,15 +156,15 @@ prefix. The agent sees them as conversation variables.
 
 - Use them in any template: `{{sufficit_caller_number}}` in path, query, headers or body. They are reserved: a
   parameter named `sufficit_*` is refused, and the model cannot set them.
-- In `test`, simulate them in the same object: `{ "parameters": { "documento": "123", "sufficit_caller_number":
+- In `test`, simulate them in the same object: `{ "parameters": { "cpf": "00000000000", "sufficit_caller_number":
   "+5521999990000" } }`.
 - **Call audio never goes through Fleet.** Media flows directly between the PBX and the voice provider. Relaying audio
   through Fleet adds latency and the conversation stops being fluid, so do not design or propose features that route
   call audio via Fleet (including the internal AudioSocket bridge for new flows). Fleet handles configuration, call
   variables and HTTP tools (webhooks), not media.
-- Typed keys (DTMF) are handled only between the voice services: the PBX sends RFC 4733 digits to the provider, whose
-  DTMF input delivers the sequence to the agent as text. For calls from outside this is still being validated; do not
-  promise it to customers until confirmed. Declare parameters that receive keys as `string` to keep leading zeros.
+- The PBX sends RFC 4733 digits to the provider. The agent receives a text sequence after the
+  [configured pause or hash key](api.md#inbound-voice-settings). Verify DTMF on the intended inbound path.
+  Keep leading zeros and exclude the terminating `#` from arguments.
 - JSON only: the request body is your JSON template; the reply to the agent is your API's JSON. A non-JSON reply
   becomes `{ "error": "A resposta da API não é JSON válido.", "text": "<first 1000 chars>" }`.
 
@@ -116,10 +179,10 @@ prefix. The agent sees them as conversation variables.
   "pathTemplate": "/cliente",
   "headers": { "ixcsoft": "listar" },
   "body": { "qtype": "cliente.cnpj_cpf", "query": "{{documento}}", "oper": "=", "page": "1", "rp": "5" },
-  "parameters": [ { "name": "documento", "type": "string", "description": "CPF ou CNPJ, com ou sem pontuação, como a pessoa disse", "maxLength": 18 } ],
+  "parameters": [ { "name": "documento", "type": "string", "required": true, "description": "CPF ou CNPJ completo, com a pontuação exigida pelo IXC.", "maxLength": 18 } ],
   "credentialId": "<id da credencial IXC>",
   "auth": { "kind": "basic", "field": "username", "passwordField": "password" },
-  "responseFields": [ "total", "registros.id", "registros.razao", "registros.ativo" ],
+  "responseFields": [ "type", "message", "total", "registros.id", "registros.razao", "registros.ativo" ],
   "timeoutSeconds": 8,
   "effect": "read",
   "enabled": true,

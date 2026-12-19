@@ -170,6 +170,8 @@ For a service renewal request, read [the sales renewal flow](references/sales-re
 - For customer WhatsApp/QuePasa call-session diagnostics, read [references/whatsapp-gateway.md](references/whatsapp-gateway.md). More than four linked devices besides the phone makes call delivery unpredictable; check the device count before other causes.
 - For notification contacts and event subscriptions in general (who receives a voicemail, subscribe or remove a contact, TEXT or JSON delivery format, pending or blocked contacts), use the `sufficit-notifications` skill.
 - For inbound DID-to-destination routing, queues, extensions, SIP password requests identified by email, voicemail, inbound numbers and telephone support conversations, read [references/telephony.md](references/telephony.md).
+- For a phone agent's greeting, keypad timing, human transfer or duplicate HTTP requests, follow
+  [voice agent settings in Fleet](references/telephony.md#phone-agent-settings).
 
 - For balances, transactions, top-ups, and voucher management, read [references/credits.md](references/credits.md).
 - To resolve a customer name from a known context GUID, or search, create, update, mark or delete contacts, record a social network handle or diagnose a refused contact write, read [references/contacts.md](references/contacts.md).

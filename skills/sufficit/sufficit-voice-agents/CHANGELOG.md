@@ -2,6 +2,12 @@
 
 Newest first. **required** marks updates to apply before the next voice operation.
 
+## 1.8.0 — 2026-12-15
+
+- Manage an existing agent's greeting, DTMF timeout and transfer line through [Fleet settings](references/api.md#inbound-voice-settings).
+- Validate keypad input and limit a voice tool to one dispatch per conversation with [HTTP tool constraints](references/http-tools.md#digit-validation-and-duplicate-requests).
+- Add [read-back, confirmation and transfer checks](references/prompting.md#keypad-and-confirmation) and align the management routes with Fleet OpenAPI.
+
 ## 1.7.6 — 2026-12-08
 
 - HTTP tools: call variables `sufficit_*` (caller number, conversation id, call kind and other PBX data) usable as

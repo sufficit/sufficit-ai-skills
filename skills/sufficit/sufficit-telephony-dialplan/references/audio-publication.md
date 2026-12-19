@@ -58,3 +58,21 @@ the approved message immediately to the existing audio reference. For example,
 when Central A confirms availability and Central B still awaits delivery, say
 “O novo aviso está disponível na Central A. A Central B ainda pode tocar o
 aviso anterior. A sincronização é automática e você não precisa reenviar o áudio.”
+
+## Production routing and queue playback
+
+Check the PBX that runs the call flow. Google may register a legacy handset
+and relay the call to Eveo Alpha. In that case check availability on
+`eveo-alpha`. If the original Google channel runs an IVR through remote
+FastAGI, Google still plays the WAV locally. Check the exact revision and
+the common playback path on Google too. Keep Google in the delivery list
+until the remaining local calls have migrated.
+The API delivers directly to Alpha from central storage. A failed delivery
+to another node does not require copying files between PBXs.
+
+For greetings, periodic announcements and agent announcements on Alpha,
+compare the owner and audio ID with the active revision and its local receipt.
+The queue controller resolves published revisions during catalogue refresh.
+The stored queue options can contain an older revision. Check the runtime
+catalogue before editing a queue. Keep approved shared recordings and music
+on hold separate. An audio that was never published needs a verified source.

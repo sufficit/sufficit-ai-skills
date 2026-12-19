@@ -1,16 +1,18 @@
 # IXC tool pack for Sufficit Fleet agents
 
 Ready-made declarative HTTP tools that let a Sufficit voice or chat agent answer an ISP's customers from IXC. They
-use Fleet customer HTTP tools (`PUT contexts/{contextId}/http-tools/{toolId}`); field rules, credentials, testing,
-grants and publication are in the
+use Fleet customer HTTP tools (`PUT contexts/http/tools/item?contextId={contextId}&toolId={toolId}`).
+Find field rules, credentials, testing, grants and publication in the
 [voice agents HTTP tools reference](../../../sufficit/sufficit-voice-agents/references/http-tools.md).
 Request mechanics are in [requests](requests.md).
 
 Status: field names and bodies come from IXC's official collection and from flows a Sufficit customer runs in
 production. On 2026-11-14 the bodies of every read tool except `ixc_pix_fatura` were run against a production IXC
 (read-only): all `responseFields` exist, each call took 0.45–1.6 s, and a CPF search with digits only returned
-nothing while the masked form matched. Write tools and `get_pix` were not exercised. **Run `POST …/http-tools/{toolId}/test` against the customer's IXC for every tool before granting it**,
-and adjust `responseFields` to what that installation returns.
+nothing while the masked form matched. Write tools and `get_pix` were not exercised.
+Use `POST contexts/http/tools/test?contextId={contextId}&toolId={toolId}` with an authorized test account
+and adapt `responseFields` to that installation. Tests contact IXC and can create tickets or unblock service.
+Use a controlled destination and explicit authorization for writes.
 
 ## Before creating the tools
 
@@ -45,6 +47,11 @@ Always include `type` and `message` in `responseFields`: IXC answers errors with
 ## Read tools
 
 ### `ixc_buscar_cliente` — customer by CPF/CNPJ
+
+For voice keypad input, collect 11 digits for CPF or 14 for CNPJ. Keep leading zeros. An early `#` or timeout
+with incomplete input requires a fresh attempt before lookup. Format the complete identifier for the IXC
+installation. The example below requires punctuation, so leave `digitLengths` off `documento`.
+Only use `digitLengths: [11, 14]` on a required string parameter when the receiving API accepts raw digits.
 
 ```json
 {
@@ -170,6 +177,11 @@ customer's chat channel or read the `linha_digitavel` digit by digit.
 
 ## Write tools (grant with `allowWrite: true`, only when the ISP asked for them)
 
+Confirm the specific action with the caller. If the ISP allows only one request of this kind per voice
+conversation, set `oncePerVoiceConversation: true` on that tool. This also blocks a second legitimate action
+through the same tool in that conversation. Check the earlier result after a timeout or duplicate instead of
+retrying. See [Fleet voice limits](../../../sufficit/sufficit-voice-agents/references/http-tools.md#digit-validation-and-duplicate-requests).
+
 ### `ixc_abrir_atendimento` — open a ticket
 
 ```json
@@ -219,7 +231,7 @@ The official collection documents `POST /desbloqueio_confianca` with `{ "id": "<
 Typebot flow uses `PUT /desbloqueio_confianca/<id_contrato>` with the same body. IXC enforces the ISP's limits
 (how many unblocks, how many days); the `message` explains a refusal and must be relayed as is.
 
-## Agent instructions block (persona)
+## Agent instructions block
 
 Add to the agent's instructions (Portuguese, to match the callers):
 
@@ -235,14 +247,16 @@ Atendimento IXC:
   ferramenta, desbloqueio de confiança. Ativo → veja ixc_status_conexao; offline → peça para reiniciar o
   equipamento e, se persistir, abra atendimento.
 - Antes de abrir atendimento ou desbloquear, leia o resumo e espere a confirmação.
-- Em voz, leia números (CPF, linha digitável, protocolo) em grupos de dígitos, devagar; não leia códigos PIX.
+- Em voz, leia a linha digitável ou o protocolo em grupos de dígitos, devagar. Não leia o CPF nem códigos PIX.
 - Transfira para humano quando a pessoa pedir, quando houver cobrança contestada, cancelamento ou mudança de plano.
 ```
 
 ## Rollout checklist
 
-1. Create credentials → tools (disabled grants) → `test` every tool with a real test customer the ISP indicates.
+1. Create credentials and tools. Before granting them, test against an authorized destination as described above.
 2. Record the latency of each `test` (`durationMs`); IXC searches above 5 s need a smaller `rp` or a narrower
    filter.
-3. Grant read tools; internal test call or chat; only then write tools, one at a time.
+3. Grant read tools first. Verify them internally before adding authorized writes one at a time.
+   For voice, publish after changes with `POST agents/voice/publish?agentId={agentId}` and verify the receipt.
+   A manual HTTP test cannot establish that a caller confirmed the action or that duplicate suppression works.
 4. Keep this pack as the source: when a tool changes for one ISP, note why in the agent's records.
