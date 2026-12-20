@@ -3644,6 +3644,25 @@
       "version": "1.3.0"
     },
     {
+      "id": "sufficit-telephony-call-forward",
+      "description": "Handle a Sufficit call-forward destination change (siga-me, troca de número, desvio de chamadas) for one verified customer. Trace the incoming line to the existing rule, preserve routing settings, and verify the result with a real inbound test call or a private handoff.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-call-forward",
+      "tags": [
+        "sufficit",
+        "telephony",
+        "support",
+        "siga-me",
+        "call-forward",
+        "call-test"
+      ],
+      "name": "sufficit-telephony-call-forward",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "57bcdf6a6c61e6ba2369fa0d92b6049d5fe339b83e67883e25834d5d5b7739a4",
+      "version": "1.0.0"
+    },
+    {
       "id": "sufficit-telephony-n1-support",
       "description": "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
@@ -3659,8 +3678,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "266268312852d1127a560cc68be71b7773aa07a07203ad877f6942bf878e0269",
-      "version": "1.3.0"
+      "contentSha256": "1a7f6e8be77ef12b129849c740ecc706649b88b22cf7979c75c804b1271e3e10",
+      "version": "1.4.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",
@@ -4116,5 +4135,5 @@
       "contentSha256": "4a8e7e15ff24af3a1bebb37455a97b05551bef6aff0c3f69a3e54e5ba7e7b090"
     }
   ],
-  "catalogEntries": 260
+  "catalogEntries": 261
 }

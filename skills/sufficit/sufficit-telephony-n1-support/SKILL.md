@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Silent or one-way calls
@@ -55,6 +55,14 @@ incluir um ramal ativo do cliente numa fila, pausar ou retomar um atendente; fai
 existente e forçar aberto, fechado ou automático. Nada destrutivo: não remova atendente, fila, horário nem
 número. Confirme com o cliente antes de alterar, leia de novo depois e informe o resultado real. O que não
 for possível vai ao especialista configurado pela consulta privada.
+
+# Siga-me and test calls
+
+Follow [call-forward change and inbound test](https://github.com/sufficit/sufficit-ai-skills/blob/main/skills/sufficit/sufficit-telephony-call-forward/SKILL.md).
+Use the latest confirmed destination and trace the incoming DID to the existing
+siga-me rule. The DID destination setter changes a different resource. If the
+session lacks rule editing or inbound call origination, use private consultation
+or human handoff for that step. Report a test result only with call evidence.
 
 # Música de espera: atendimento N1 por APIs
 

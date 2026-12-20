@@ -1,6 +1,6 @@
 # Sufficit AI Skills
 
-Espelho público e versionado de 260 skills preparadas para o catálogo v2 do
+Espelho público e versionado de 261 skills preparadas para o catálogo v2 do
 Sufficit AI Genius. A publicação no Genius depende de sincronizar uma revisão
 imutável deste repositório. Os pacotes mantêm instruções e recursos sob demanda; o
 manifesto registra a origem, a revisão, a autoria, a licença e o digest de cada
@@ -19,7 +19,7 @@ conteúdo importado.
 | MikroTik | 1 | `tikoci/routeros-skills` (adaptação Sufficit), MIT |
 | Hermes | 2 | `Sufficit`, MIT-0 |
 | Game development | 26 | `gamedev-skills/awesome-gamedev-agent-skills`, Apache-2.0 |
-| Sufficit | 39 | Sufficit, MIT-0 |
+| Sufficit | 40 | Sufficit, MIT-0 |
 | Sufficit / Fleet | 2 | Sufficit, MIT-0 |
 | Asterisk | 1 | Sufficit, MIT-0 |
 | Images | 1 | Sufficit, MIT-0 |

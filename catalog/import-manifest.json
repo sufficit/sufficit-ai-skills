@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogEntries": 260,
+  "catalogEntries": 261,
   "sources": [
     {
       "id": "android",
@@ -2372,6 +2372,16 @@
       "contentSha256": "934f5e0bcc16f31af0bc038c7d414fb16004556b8abbf8ecc2203e0104629de8"
     },
     {
+      "id": "sufficit-telephony-call-forward",
+      "name": "sufficit-telephony-call-forward",
+      "sourceId": "sufficit-genius",
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-call-forward",
+      "path": "skills/sufficit/sufficit-telephony-call-forward",
+      "contentSha256": "57bcdf6a6c61e6ba2369fa0d92b6049d5fe339b83e67883e25834d5d5b7739a4"
+    },
+    {
       "id": "sufficit-telephony-n1-support",
       "name": "sufficit-telephony-n1-support",
       "sourceId": "sufficit-genius",
@@ -2379,7 +2389,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "266268312852d1127a560cc68be71b7773aa07a07203ad877f6942bf878e0269"
+      "contentSha256": "1a7f6e8be77ef12b129849c740ecc706649b88b22cf7979c75c804b1271e3e10"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",
