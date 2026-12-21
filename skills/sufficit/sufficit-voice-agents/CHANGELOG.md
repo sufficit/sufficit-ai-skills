@@ -2,6 +2,11 @@
 
 Newest first. **required** marks updates to apply before the next voice operation.
 
+## 1.9.0 — 2026-12-20
+
+- **required** Choose and verify an explicit voice for the spoken persona. Confirm the saved voice ID and listen to an internal test before external calling.
+- Create the disabled voice binding before asking for an extension number.
+
 ## 1.8.0 — 2026-12-15
 
 - Manage an existing agent's greeting, DTMF timeout and transfer line through [Fleet settings](references/api.md#inbound-voice-settings).

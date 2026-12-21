@@ -33,9 +33,9 @@ Catalog responses return `{ revision, configuration }`; keep `revision` for the 
 
 | Step | Route | Body / result |
 |---|---|---|
-| Create provider | `POST agents/voice/provider?agentId={agentId}` | `{ firstMessage?, voiceId?, voicemailDetection? }` (language pt-br and timezone America/Sao_Paulo are fixed) → `{ providerAgentId, phoneNumberId, sipUri, toolIds, created }` |
+| Create provider | `POST agents/voice/provider?agentId={agentId}` | `{ voiceId, firstMessage?, voicemailDetection? }` (language pt-br and timezone America/Sao_Paulo are fixed) → `{ providerAgentId, phoneNumberId, sipUri, toolIds, created }` |
 | Read provider | `GET agents/voice/provider?agentId={agentId}` | same shape, or empty when not created |
-| Setup | `GET agents/voice/setup?agentId={agentId}` | `{ telephonyContextId, customerName, number, providerAgentId, phoneNumberId, ready }` |
+| Setup | `GET agents/voice/setup?agentId={agentId}` | Read after saving the disabled binding to obtain `{ telephonyContextId, customerName, number, providerAgentId, phoneNumberId, ready }`. |
 | Binding | `GET` / `PUT agents/voice?agentId={agentId}` | see below |
 | Inbound settings | `GET` / `PUT agents/voice/settings?agentId={agentId}` | [Greeting, DTMF and transfer](#inbound-voice-settings) with a separate revision |
 | Virtual extension | `POST agents/voice/provision?agentId={agentId}` | `{ telephonyContextId, number, expectedRevision }` → `{ id, contextId, number, title, virtual, canRegister }` |
@@ -72,6 +72,21 @@ Binding body (`PUT agents/voice?agentId={agentId}`):
 - Changing the binding while a call is running answers 409; retry after the call.
 - `voice/calls` `number`: an internal extension (`6xxx`) or 10–15 digits with area code. A previous `uncertain` call in
   the last 20 minutes blocks a new one: read the state first.
+
+## Voice selection and verification
+
+Choose the voice from the provider catalog and audition an introduction with
+the persona's spoken name in Brazilian Portuguese. Treat `voiceId` as required
+for the provisioning workflow. The API accepts omission and then inherits the
+template's voice. The create operation applies it only on initial creation.
+For an existing profile, a voice operator must use the authorized provider
+settings to update the voice for the registered agent and read back the saved
+TTS voice ID and language.
+
+Keep the intended voice ID and the listening result in the test record. Before
+the first external call or after a voice change, verify the voice, spoken name
+and pronunciation on an authorized internal call. A synthesis preview helps
+choose the voice. The internal call checks the configured telephone path.
 
 ## Inbound voice settings
 

@@ -2269,7 +2269,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-voice-agents",
       "path": "skills/sufficit/sufficit-voice-agents",
-      "contentSha256": "abc5e83449c631269444f7cc95e2fe07090e9d573e369c94ed39fdccc4568fc5"
+      "contentSha256": "ec792c44efbe37c563266c7667c3d9b655c3563734fae70839c1e09e3de0cf40"
     },
     {
       "id": "svg-vectorization",

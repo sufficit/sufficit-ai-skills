@@ -2,7 +2,7 @@
 name: sufficit-voice-agents
 description: "Create, change, publish, test or diagnose Sufficit AI voice agents through Fleet APIs. Use for phone greetings, DTMF keypad timeouts, human transfers, CPF/CNPJ or mobile validation, duplicate HTTP calls, WhatsApp confirmation, persona, SIP numbers, virtual extensions, training, test calls and customer integrations such as IXC. Includes how to check for and apply updates of this skill."
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # Sufficit voice agents
@@ -74,27 +74,31 @@ All paths are relative to `https://fleet.sufficit.com.br/api/fleet/v1`. Use the 
    never edit the prompt in the voice provider dashboard. Use `PUT agents/persona?id={agentId}` (who the agent is, tone, what it may and may not say) and
    `PUT agents/instructions?id={agentId}`. Read first and send the current `expectedRevision` (`"initial"` on the first
    persona save). This is the training source.
-3. **Voice provider agent and SIP number.** `POST agents/voice/provider?agentId={agentId}` with optional `firstMessage`, `voiceId`,
-   and `voicemailDetection` (only for agents that call out). Language (Portuguese, Brazil), timezone (São Paulo) and
+3. **Voice provider agent and SIP number.** Choose and audition a Brazilian Portuguese voice that matches the
+   spoken persona. Pass its `voiceId` to `POST agents/voice/provider?agentId={agentId}` with optional `firstMessage`
+   and, for outbound agents, `voicemailDetection`. Language (Portuguese, Brazil), timezone (São Paulo) and
    the provider name (the agent Id) are set by Sufficit and kept on every publication. It creates the provider agent
    from the Sufficit-tuned template, its SIP number and its tools, and registers them to your company. It is
    idempotent: after any error or timeout, call it again; it never creates a second agent or number.
-4. **Free extension.** `GET agents/voice/setup?agentId={agentId}` returns your telephony context and a suggested free extension.
-5. **Voice binding, disabled.** `PUT agents/voice?agentId={agentId}` with `telephonyContextId` (your company id), `templateId`,
-   `providerAgentId` and `phoneNumberId` from step 3, `extension` from step 4 (optional: the agent's Id always
-   identifies its virtual extension; a number only makes it dialable by number), `allowedExtensions` (your extensions
+4. **Voice binding, disabled.** `PUT agents/voice?agentId={agentId}` with `telephonyContextId` (your company id), `templateId`,
+   `providerAgentId` and `phoneNumberId` from step 3, optional `extension` (the agent ID always
+   identifies its virtual extension), `allowedExtensions` (your extensions
    treated as trusted staff), `mode: "synchronized"`, `memoryAccess` (`none` or `read`; `write` only when the user
    asks; ignored for voice-only agents, see below), `publicAccess` (see below), `whisperApproval` (`manual` default or `auto`, see "Training by whisper"), `enabled: false`, `expectedRevision: null` on creation.
-6. **Virtual extension.** `POST agents/voice/provision?agentId={agentId}` with `telephonyContextId`, `number` (the extension) and
-   the binding `revision` as `expectedRevision`. The extension appears in your PBX pointing at the agent.
-7. **Publish training.** `POST agents/voice/publish?agentId={agentId}`. It turns persona and instructions into an immutable
+5. **Virtual extension.** For a dialable number, read `GET agents/voice/setup?agentId={agentId}` after the disabled
+   binding exists. Save the suggested number as `extension` using the binding revision. Call
+   `POST agents/voice/provision?agentId={agentId}` with `telephonyContextId`, the saved number or null for an ID-only
+   extension, and the latest binding `revision` as `expectedRevision`. Verify the resulting endpoint for the agent.
+6. **Publish training.** `POST agents/voice/publish?agentId={agentId}`. It turns persona and instructions into an immutable
    version and publishes it to the provider agent with read-back. Repeat after every persona or instruction change;
    verify the returned `state` and `versionId`. Optional `model` pins the conversation model.
-8. **Enable.** `PUT agents/voice?agentId={agentId}` again with `enabled: true` and the current `expectedRevision`. Enabling checks
+7. **Enable.** `PUT agents/voice?agentId={agentId}` again with `enabled: true` and the current `expectedRevision`. Enabling checks
    that the SIP number, the extension and the published training all point to the same agent; a failure names the
    step to redo.
-9. **Test.** `POST agents/voice/calls?agentId={agentId}` with a new `requestId`, `number` (an internal extension of your company
-   first) and `purpose`. Then call the agent's extension from an allowed extension.
+8. **Test.** After the voice operator confirms the saved voice ID, place an authorized internal call with
+   `POST agents/voice/calls?agentId={agentId}`, a new `requestId`, the internal `number` and the `purpose`.
+   Listen for the expected voice, spoken name and Brazilian Portuguese pronunciation before placing an external call.
+   Repeat the check after a voice change. See [voice selection and verification](references/api.md#voice-selection-and-verification).
 
 ## Voice-only agents
 
