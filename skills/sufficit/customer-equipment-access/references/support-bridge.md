@@ -1,7 +1,8 @@
 # Support bridge (customer's local network)
 
 Use the bridge when a device (phone, ONT, router, ATA, PBX) is only reachable
-inside the customer's local network. The customer runs a small portable program
+inside the customer's local network. The customer's own computer is out of reach.
+The customer runs a small portable program
 on a computer of that network. By default the session is **full network**: you
 reach every private network that computer reaches, through any adapter, including
 devices behind internal routers/NAT. Every session is audited, limited in time
@@ -19,8 +20,9 @@ available. Note model, MAC and last known IP: they tell you what to look for.
 
 ## 2. Agree with the customer
 
-One message: a program will be downloaded, a code pasted, the window kept open
-during the support; closing it ends the access at any time. Wait for the go-ahead.
+One message: a program will be downloaded and will ask for permission once; during
+the support only an icon stays near the clock, and the customer can end the access
+there at any time. Wait for the go-ahead.
 
 ## 3. Open the session
 
@@ -41,24 +43,32 @@ Public reply, in plain words:
 
 1. Download: `https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge.exe`
    (no installation, no administrator rights).
-2. Open it, paste the code `<bridgeCode>` and press Enter.
-3. Keep the window open; closing it ends the access.
+2. Copy the whole message with the code `<bridgeCode>` and open the program: it reads
+   the code by itself (if it does not, it asks for the code).
+3. Answer *Sim* to the only question. Nothing else stays on the screen: the Sufficit
+   icon near the clock (it may be behind the `^` arrow) is grey while waiting and
+   pulses orange while support is connected.
+4. To end earlier: click the icon → *Encerrar o acesso*. *Ver o registro de acessos*
+   shows what support accessed.
 
 If SmartScreen warns: *Mais informações → Executar assim mesmo*. Never ask the
-customer to disable antivirus or firewall.
+customer to disable antivirus or firewall: if the antivirus removes the program, stop
+and tell N2 (the program is not digitally signed yet).
 
 ## 5. Connect from your shell
 
 ```bash
 cd /tmp && curl -fsSLo sufficit-bridge https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge-linux-amd64 \
-  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.2.0 or newer for full network
+  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.3.0 or newer
 read -r SUFFICIT_BRIDGE_AGENT_CODE   # paste agentCode (keeps it out of history)
 export SUFFICIT_BRIDGE_AGENT_CODE
 ./sufficit-bridge agent -socks 127.0.0.1:1080 -api 127.0.0.1:8081 > /tmp/bridge-agent.log 2>&1 &
 unset SUFFICIT_BRIDGE_AGENT_CODE
 ```
 
-When the customer says the window shows *Conectado*, inspect the network through
+`agentCode` works for a single start: if the agent stops, open a new session. The
+order does not matter; the log shows *Conectado à rede do cliente* when both sides
+are in. Then inspect the network through
 the local API (it answers from the customer's computer):
 
 ```bash

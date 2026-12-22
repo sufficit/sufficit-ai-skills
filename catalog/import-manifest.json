@@ -529,7 +529,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/customer-equipment-access",
       "path": "skills/sufficit/customer-equipment-access",
-      "contentSha256": "d607ad24417114b18c8b389497e64558f2cfdace3160f60d83a54159db00a23e"
+      "contentSha256": "42133e92813890efd009e5dca906d41745cb956f6e6a33d5b758bab90e667b59"
     },
     {
       "id": "android-device-testing",
