@@ -1,7 +1,8 @@
 # Support bridge (customer's local network)
 
 Use the bridge when a device (phone, ONT, router, ATA, PBX) is only reachable
-inside the customer's local network. The customer's own computer is out of reach.
+inside the customer's local network. The customer's own computer is out of reach
+(only a session opened by an operator in the panel can offer to include it).
 The customer runs a small portable program
 on a computer of that network. By default the session is **full network**: you
 reach every private network that computer reaches, through any adapter, including
@@ -45,7 +46,7 @@ Public reply, in plain words:
    (no installation, no administrator rights).
 2. Copy the whole message with the code `<bridgeCode>` and open the program: it reads
    the code by itself (if it does not, it asks for the code).
-3. Answer *Sim* to the only question. Nothing else stays on the screen: the Sufficit
+3. Choose what to allow in the only question. Nothing else stays on the screen: the Sufficit
    icon near the clock (it may be behind the `^` arrow) is grey while waiting and
    pulses orange while support is connected.
 4. To end earlier: click the icon → *Encerrar o acesso*. *Ver o registro de acessos*
@@ -59,15 +60,16 @@ and tell N2 (the program is not digitally signed yet).
 
 ```bash
 cd /tmp && curl -fsSLo sufficit-bridge https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge-linux-amd64 \
-  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.3.0 or newer
+  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.4.0 or newer
 read -r SUFFICIT_BRIDGE_AGENT_CODE   # paste agentCode (keeps it out of history)
 export SUFFICIT_BRIDGE_AGENT_CODE
 ./sufficit-bridge agent -socks 127.0.0.1:1080 -api 127.0.0.1:8081 > /tmp/bridge-agent.log 2>&1 &
 unset SUFFICIT_BRIDGE_AGENT_CODE
 ```
 
-`agentCode` works for a single start: if the agent stops, open a new session. The
-order does not matter; the log shows *Conectado à rede do cliente* when both sides
+Both codes are 64-character random passwords, valid while the session is open: if a
+program stops, start it again with the same code. Five wrong codes block your address
+for one minute (HTTP 429): wait, do not loop. The start order does not matter; the log shows *Conectado à rede do cliente* when both sides
 are in. Then inspect the network through
 the local API (it answers from the customer's computer):
 
