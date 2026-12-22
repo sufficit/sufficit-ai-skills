@@ -108,6 +108,12 @@ customer's scope returns 404, which is not proof that the MAC is unknown.
   device (unknown MAC, wrong path, static files). Rows written before
   2026-11-11 18:20 UTC have no transport/outcome.
 - `GET /api/management/v1/diagnostics/summary?window_hours=24`: totals.
+- `GET /api/management/v1/diagnostics/policy?mac=<MAC>&test_ip=<IP>`: networks
+  learned for the device and whether that public IP would be accepted now.
+- `DELETE /api/management/v1/diagnostics/policy/networks?mac=<MAC>`: forgets the
+  learned networks. The next valid download is accepted from any network and
+  becomes the new reference. Returns 409 when the device uses a fixed list
+  (`Enforcing`), which an administrator maintains by hand.
 - `GET /api/management/v1/discoveries?window_hours=24`: physical MACs that
   requested a file but are not registered, and Linphone installations without
   an extension. Use it when the technician does not know the MAC.
@@ -190,13 +196,37 @@ without `unregistered=true`) in the window of the test. Map what you see:
 | No request at all from the device or site IP | The device is not reaching the server: wrong server name, protocol/port, path field empty, provisioning disabled on the device, DNS or firewall at the site | Ask for the exact values on the device screen and compare with the table above; HTTPS 443 is the safest choice |
 | `outcome=no-model` | Path does not match any model (typo, wrong folder or file name; letter case does not matter) | Show the `requestedFile` received next to the expected pattern |
 | `outcome=device-unresolved` | MAC not registered, disabled or without extension | Register or fix the link (Acting for the technician, step 2) |
-| `outcome=policy-blocked` | Credentials withheld: the device came from a network outside the one learned for it (`detail`) | Do not change the policy yourself; report MAC, old and new IP to an administrator |
+| `outcome=policy-blocked` | Credentials withheld: the public IP belongs to an internet provider not known for this device nor for the customer's other devices (`detail`) | Follow [Release a blocked network](#release-a-blocked-network) |
 | `outcome=credential-error` / `credential-missing` | The extension secret could not be read | Check the extension exists and is enabled; otherwise engineering |
 | `outcome=empty` | The model produced no document | Engineering |
 | `outcome=delivered` then `transfer-failed` (tftp) | The generated file was handed to TFTP and the transfer failed | Check the error detail and service log. A static firmware transfer can produce a standalone transfer-failed row without a MAC. Correlate by time and path before attributing it to a device |
 | `outcome=delivered` over http/https, extension not registered | Provisioning worked; the problem is SIP registration | Diagnose registration (credentials, network), not provisioning |
 | Many `static`/204 rows for generic files (e.g. `tip125system.xml`) | Normal model housekeeping | Ignore |
 | 5xx on device or management routes | Server failure | Report status and time; engineering |
+
+### Release a blocked network
+
+A device is accepted from any address of an internet provider already seen on it
+or on another device of the same customer. An IP change inside the same provider
+is not blocked. A block usually means the customer changed provider or moved the
+device; it can also be someone else using that MAC.
+
+1. List the refusals with `GET .../diagnostics/requests?mac=<MAC>&outcome=policy-blocked`
+   and note `client` (origin IP), time and `detail` (known networks).
+2. Check with `GET .../diagnostics/policy?mac=<MAC>&test_ip=<client>`.
+3. Confirm that the new network belongs to the customer: an extension of that
+   customer is registered from the same public IP, or an authorized contact
+   confirms the change of provider or location. A blocked request alone is not
+   confirmation.
+4. If confirmed and your access allows it, call `DELETE .../policy/networks` for
+   one device that is online on the new network. Without write access, send the
+   MAC, origin IP and evidence to an administrator.
+5. Restart or resync that device soon after, because until its next delivery it
+   accepts any network. Verify a new `outcome=delivered` from the expected IP.
+   The customer's other devices are then accepted from that provider, without
+   clearing each one.
+6. If the network is not confirmed, clear nothing and report the MAC, origin IP
+   and times.
 
 General rules:
 
