@@ -11,7 +11,7 @@ An authorized operator with Endpoints REST access can use these routes under
 | Route | Use |
 | --- | --- |
 | `POST /Telephony/CallForward/Search` | Search active rules in the verified customer context. Read the full saved object. |
-| `POST /Telephony/CallForward` | Upsert the existing object with its original nonempty rule ID and context. The caller needs `dialplanupdate` for that context or manager access. The API accepts the full object and offers no compare-and-set. Alter only `destination`. An unexpected 201 is a reason to investigate before testing. |
+| `POST /Telephony/CallForward` | Upsert the existing object with its original nonempty rule ID and context. The caller needs `telephony.dialplan.update` for that context or manager access. The API accepts the full object and offers no compare-and-set. Alter only `destination`. An unexpected 201 is a reason to investigate before testing. |
 | `GET /Telephony/CallForward/Check?callforwardid=…` | Read the persisted destination, timeout and Caller ID. |
 | `GET /Telephony/CallForward/AsteriskProbe?callforwardid=…` | Verify the Asterisk route is present when that diagnostic is needed. |
 
