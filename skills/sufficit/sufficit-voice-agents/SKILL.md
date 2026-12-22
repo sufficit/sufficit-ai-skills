@@ -2,7 +2,7 @@
 name: sufficit-voice-agents
 description: "Create, change, publish, test or diagnose Sufficit AI voice agents through Fleet APIs. Use for phone greetings, DTMF keypad timeouts, human transfers, CPF/CNPJ or mobile validation, duplicate HTTP calls, WhatsApp confirmation, persona, SIP numbers, virtual extensions, training, test calls and customer integrations such as IXC. Includes how to check for and apply updates of this skill."
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
 ---
 
 # Sufficit voice agents
@@ -38,7 +38,7 @@ requests the same way. It is a two-way channel with Sufficit, with the same toke
 ## Access
 
 - Send `Authorization: Bearer <token>`. The token is a personal Fleet token of a user of your company, created at
-  `https://fleet.sufficit.com.br/api-tokens` (scope `fleet.api`). Keep it in your secret store, never in prompts,
+  `https://fleet.sufficit.com.br/tokens` (scope `fleet.api`). Keep it in your secret store, never in prompts,
   URLs, logs or files you share.
 - The user needs the AI permission (entitlement) in your company context. Agents and system users cannot manage voice:
   a human user's token is required for every route below.

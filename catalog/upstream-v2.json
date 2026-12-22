@@ -3459,7 +3459,7 @@
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
       "contentSha256": "ec792c44efbe37c563266c7667c3d9b655c3563734fae70839c1e09e3de0cf40",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "id": "svg-vectorization",
