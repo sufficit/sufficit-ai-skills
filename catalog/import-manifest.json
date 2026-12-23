@@ -2389,7 +2389,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "d1a02f937253f112f1490199ca2506bcd4bdb710541379caecdac02258109f08"
+      "contentSha256": "8830262a0d33abcae9610ee5fc555d9cf560891cfb76de81fe6e5bcb650e8844"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",
