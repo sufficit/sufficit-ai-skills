@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # First-level telephony support
@@ -18,7 +18,7 @@ that depend on it.
 
 | The customer says | Page | Also |
 |---|---|---|
-| The call connects, but it is silent or one-way | https://wiki.sufficit.com.br/Sufficit/Telephony/echo.html | Ask who hears whom and whether the sound stops after a while. A good echo clears only that path; a bad one does not prove the cause. |
+| The call connects, but it is silent or one-way | https://wiki.sufficit.com.br/Sufficit/Telephony/echo.html | Ask who hears whom and whether the sound stops after a while. A good echo clears only that path; a bad one does not prove the cause. Answered and silent both ways: see below. |
 | Cannot call, or does not receive calls | https://wiki.sufficit.com.br/Sufficit/Telephony/troubleshooting.html | Dialed without the area code? See below. |
 | How many outbound calls or channels do I have? | https://wiki.sufficit.com.br/Sufficit/Telephony/Outbound/limits.html | Read the services first with `telephony_outbound_services_list`. The channels on record are the real limit. If the service is inactive or expired, say outbound calls may be blocked; do not promise release. |
 | Change the number that receives forwarded calls | siga-me skill | |
@@ -27,6 +27,12 @@ that depend on it.
 **Dialed without the area code:** ask from which area code they call and suggest dialing with it for now.
 `telephony_area_code_get` shows the area code on record. If it is empty or wrong, ask the specialist to set it; you
 cannot change it. Do not guess it from the address.
+
+**Answered, but silent both ways:** one `*43` without sound is enough. Consult the specialist at once, before asking for
+another test, network or device: only the exchange shows whether the audio arrives. Send the extension, the time and
+the app. Read the recent calls of every extension the customer named, and do not ask again for a test already there.
+Tell the customer you are checking the audio on our side. Do not ask them to close an app or browser extension that
+still works for them.
 
 ## Extension password
 
