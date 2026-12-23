@@ -2664,8 +2664,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "e35154d3274fd0469cdf154526df3118480d9fd948d266daa4115c8d9cce3dc5",
-      "version": "0.6.4"
+      "contentSha256": "53509f14ec0e87896c2998d888cb7370c13e721e1bc504535e8b54ef1185a9fd",
+      "version": "0.7.0"
     },
     {
       "id": "hermes-triage",

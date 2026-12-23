@@ -1849,7 +1849,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/hermes/api",
       "path": "skills/hermes/api",
-      "contentSha256": "e35154d3274fd0469cdf154526df3118480d9fd948d266daa4115c8d9cce3dc5"
+      "contentSha256": "53509f14ec0e87896c2998d888cb7370c13e721e1bc504535e8b54ef1185a9fd"
     },
     {
       "id": "hermes-triage",

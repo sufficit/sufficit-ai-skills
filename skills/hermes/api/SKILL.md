@@ -2,7 +2,7 @@
 name: hermes-api
 description: "Connect your own Hermes (Chatwoot) account: conectar Hermes, pegar token de acesso, onde obter e salvar token no Vault, configurar ou verificar conexao. Use the Hermes helpdesk API for contacts, attendances, messages/PDF and Kanban (funis, etapas, cartões, relatórios e operações em lote). Discover the native tools or use the authorized API."
 metadata:
-  version: "0.6.4"
+  version: "0.7.0"
 ---
 
 # Hermes API
@@ -47,7 +47,8 @@ staff group can be a colleague's report. Attribute a request to the customer
 only when the participant and wording establish that. Report partial coverage.
 
 In a customer-facing attendance, inspect the account, conversation and channel
-before acting. Read text, caption and attachment metadata. Use the authorized
+before acting. Read the contact description and the individual contact notes before the
+first answer (`references/mcp-conversation-requests.md`). Read text, caption and attachment metadata. Use the authorized
 original for contents; indicate when the file could not be interpreted. Use
 the connector's outgoing text or multipart attachment operation for the actual
 file (audio, image, video or document). A private note, a quoted message and
