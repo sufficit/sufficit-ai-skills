@@ -1,25 +1,39 @@
 ---
 name: sufficit-chat-writing
-description: "Write the replies people read in chat channels: WhatsApp (QuePasa or Meta), Instagram, Messenger, Telegram, the website chat widget and Fleet WhatsApp groups, sent directly or through Hermes. Covers the short default, when a longer reply is allowed, laying out data one item or group per line with bold labels, and the markup each channel really renders, including the Hermes Markdown conversion (**bold** becomes WhatsApp *bold*). Use for every customer or team chat reply, Hermes result.reply and Hermes private notes. Not for email, documentation or reports."
+description: "Write the replies people read in chat channels: WhatsApp (QuePasa or Meta), Instagram, Messenger, Telegram, the website chat widget and Fleet WhatsApp groups, sent directly or through Hermes. Covers reacting instead of writing, the one-to-three-line default, splitting a requested explanation into a few messages, laying out data one item or group per line with bold labels, and the markup each channel really renders, including the Hermes Markdown conversion (**bold** becomes WhatsApp *bold*). Use for every customer or team chat reply, Hermes result.reply and Hermes private notes. Not for email, documentation or reports."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Sufficit"
 ---
 
 # Chat writing
 
-Chat is read on a phone, between other messages. Give the answer, in a shape the reader can scan, in the markup the channel renders. This skill covers form only: it does not authorize a send, a resend or an edit of a sent message.
+Chat is read on a phone, between other messages. Nobody wants to read a wall of text there, and a perfectly formatted essay about one subject reads as a machine. Write what a busy, polite colleague would type. This skill covers form only: it does not authorize a send, a resend or an edit of a sent message.
 
-## Default: short
+Pick the smallest form that works:
 
-- Lead with the answer or the verified result, then only the next useful action or question. Default: at most two short lines, about 30 words.
+1. **Reaction or emoji** when nothing new is needed.
+2. **One to three short lines** for everything else. This is the default.
+3. **About three short messages** only when the person asked for an explanation.
+
+The less you write, the better.
+
+## Default: one to three short lines
+
+- Lead with the answer or the verified result, then only the next useful action or question. Two lines are usual; three is the limit, about 40 words.
+- One subject and one request per message. If you need one piece of data, ask only for it. Offer the alternative path, the ready-made text or the technical evidence only when the person asks.
 - Leave out what you checked, the question repeated back, a recap, a generic "anything else?" offer, a greeting on every turn and a signature (the channel already shows your name).
-- Do not split one answer into several messages to stay under the limit, and do not squeeze a report into two long lines.
+- Technical evidence (IP addresses, SIP codes, test times) belongs in the private note or the supplier ticket, not in the customer's chat.
+- Do not squeeze a report into three long lines. Cut it.
 - Keep uncertainty that changes the reader's decision; keep it to one short sentence.
 
 ## React instead of writing
 
-When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation or a status the group already knows), react with one emoji instead of writing, when the channel offers a reaction tool (Fleet WhatsApp groups: `send` with `operation=react`). Use 👍 for an acknowledgement or thanks and ✅ for done or confirmed. Do not add a text reply to the same message, and do not repeat a reminder already given. Write only when there is a new fact, a question or a next action for someone.
+When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation or a status the group already knows), answer with one emoji and no text: 👍 for an acknowledgement, ❤️ or 🙏 for thanks, ✅ for done or confirmed. Do not repeat a reminder already given. Write only when there is a new fact, a question or a next action for someone.
+
+- Fleet WhatsApp groups: `send` with `operation=react`.
+- Hermes API on a WhatsApp (QuePasa) inbox: `POST /api/v2/quepasa_channel/message/reaction` with `account_id`, `message_id` and `emoji`.
+- Fleet Hermes mission, which has no reaction tool: `{"reply":"👍"}`.
 
 ## Addressing people and attributing requests
 
@@ -29,13 +43,27 @@ Use a personal name when the requester identifies themselves in that message or 
 
 ## When a longer reply is right
 
-Write more than two lines only when the person explicitly asked for it:
+Write more than three lines only when the person explicitly asked for it:
 
 - data: a list, "which numbers", "where each one goes", values, dates, a schedule;
 - a step-by-step procedure the person will follow now;
 - a detailed explanation or technical assessment.
 
-Many findings or an internal diagnosis do not, by themselves, justify a long reply. When a longer reply is right, it still follows the layout below; it is never one paragraph.
+Many findings or an internal diagnosis do not, by themselves, justify a long reply.
+
+### Send a long explanation as several messages
+
+Do not send a long explanation as one block. Split it like a short essay, usually into three messages and at most four:
+
+1. **Beginning:** the direct answer.
+2. **Middle:** the explanation or the steps.
+3. **End:** the conclusion or the next action.
+
+Each message has one idea, at most about four short lines, and makes sense on its own. A list of data stays whole in one message. Do not split a reply that already fits in three lines.
+
+- Fleet Hermes mission: put a line with only `---` between the messages in `result.reply`; Fleet sends each one separately, in order. In JSON: `{"reply":"Começo\n---\nMeio\n---\nFim"}`.
+- Hermes API or direct sends: make one send per message, in order, and confirm each one before the next.
+- Private notes, e-mail and file captions: one message only.
 
 ## Layout for data
 
@@ -107,10 +135,34 @@ O ramal 6007 está registrado e recebeu a chamada de teste.
 A saída ainda não foi testada; pode ligar para um celular e me dizer se completou?
 ```
 
+## Example: a wall of text about one subject
+
+The customer's toll-free number stopped receiving calls and the supplier only accepts a ticket from the account owner.
+
+Before (one message with four paragraphs): the diagnosis, the supplier's request, a question, a panel address and a ready-made ticket with IP addresses, SIP codes and test times.
+
+After:
+
+```text
+Jhonatha, o problema do 0800 está na BRDID, e eles só abrem o chamado pelo dono da conta.
+Qual é o e-mail cadastrado lá? Com ele a gente resolve por aqui.
+```
+
+If the customer asks to open the ticket alone, send the address in one message and the text to copy in the next. If they ask why, explain in about three messages:
+
+```text
+A nossa central está funcionando e conectada à BRDID.
+---
+O que falha é o trecho antes dela: fizemos dois testes hoje e nenhuma ligação chegou até nós.
+---
+Por isso precisa ser com eles. Me passa o e-mail da conta que eu já escrevo, com você em cópia.
+```
+
 ## Before sending
 
-1. Did the person ask for data, steps or detail? If not, is the reply within two short lines?
-2. Does any line or paragraph carry more than two data items? Break it into one line per item or group.
-3. Does the markup match the channel: `**` through Hermes, `*` in a direct WhatsApp send, no emphasis on Instagram?
-4. Do totals match the listed items? Is the caveat one short line at the end?
-5. No visible `\n`, table, `#` heading, HTML or signature?
+1. Would a reaction or an emoji be enough? If not, did the person ask for data, steps or detail? If they did not, is the reply within three short lines, with one subject?
+2. Is a long explanation split into about three messages instead of one block?
+3. Does any line or paragraph carry more than two data items? Break it into one line per item or group.
+4. Does the markup match the channel: `**` through Hermes, `*` in a direct WhatsApp send, no emphasis on Instagram?
+5. Do totals match the listed items? Is the caveat one short line at the end?
+6. No visible `\n`, table, `#` heading, HTML or signature?
