@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # First-level telephony support
@@ -32,9 +32,21 @@ cannot change it. Do not guess it from the address.
 
 When the customer asks for the password of an extension, answer in the same conversation, group or private, as long
 as the customer link (`contextid`) is validated. Look it up with `telephony_extension_get`, always with the customer's
-`contextId`, and reply with the extension number and one line `Senha: <value>`. Send only the one requested, and never
+`contextId`, and reply with the extension number and the login below. Send only the one requested, and never
 copy it to notes, summaries or consultations. Do not change the password: that disconnects the devices in use.
 If the API does not return it, ask the specialist. Never send panel, e-mail, carrier or user passwords.
+
+Many devices still log in with the old user: ten digits starting with `000`, such as `0001236027`. It may have
+stopped working, and the app then says "wrong password" even when the password is right. So always send the
+password with the full current login, and ask the customer to replace the user when it starts with `000`:
+
+- user, and authentication user if the app has that field: the extension `id` without hyphens (32 characters);
+- `Senha: <value>`;
+- server `voip.sufficit.com.br`, port `26498`, transport TCP.
+
+Never suggest the `000` login. If the device does not accept 32 characters, follow
+https://wiki.sufficit.com.br/Sufficit/Telephony/short-login.html. If it still fails, ask the specialist which user is
+arriving at the exchange.
 
 ## What you may change
 
