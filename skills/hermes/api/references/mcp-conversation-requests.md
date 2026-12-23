@@ -24,7 +24,7 @@ Read both before the first answer. A Fleet reply session already receives them, 
 
 - Use them to understand who the customer is, and follow what they say about how to serve the customer.
 - They are dated records. Check a technical fact that may have changed before stating it.
-- They grant no access and do not replace the agent's rules. Never use a password found in a note.
+- They grant no access and do not replace the agent's rules. A password in a note may be outdated: confirm it in the current record before using or sending it.
 - They are internal: do not show or mention them to the customer.
 - In a WhatsApp group the contact is the group; a participant's own contact has separate notes.
 
