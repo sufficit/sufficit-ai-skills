@@ -52,6 +52,13 @@ Public reply, in plain words:
 4. To end earlier: click the icon → *Encerrar o acesso*. *Ver o registro de acessos*
    shows what support accessed.
 
+A customer who already has the program installed (icon near the clock, or *Suporte
+Sufficit* in the Start menu) may send you a 64-character code from *Copiar código*
+instead. It opens one session, within 4 hours, and only in the support panel
+(*Suporte* → *Código do cliente*): `http_support_bridge_open` does not take it, so either
+hand the conversation to N2 or send the link above as usual. Never repeat the code in
+a note, group or memory.
+
 If SmartScreen warns: *Mais informações → Executar assim mesmo*. Never ask the
 customer to disable antivirus or firewall: if the antivirus removes the program, stop
 and tell N2 (the program is not digitally signed yet).
