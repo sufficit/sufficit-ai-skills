@@ -33,7 +33,7 @@ When a message asks for nothing new (thanks, "ok", "resolvido", a confirmation o
 
 - Fleet WhatsApp groups: `send` with `operation=react`.
 - Hermes API on a WhatsApp (QuePasa) inbox: `POST /api/v2/quepasa_channel/message/reaction` with `account_id`, `message_id` and `emoji`.
-- Fleet Hermes mission, which has no reaction tool: `{"reply":"👍"}`.
+- Fleet Hermes mission: `{"reply":"👍"}`. A reply with only an emoji becomes a reaction to the customer's last message on WhatsApp (QuePasa); on other channels it goes as a message.
 
 ## Addressing people and attributing requests
 
