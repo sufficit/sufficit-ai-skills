@@ -114,10 +114,21 @@ Follow the normal flow: read before writing, minimal change, read back.
 ## 6. The customer's screen (Windows, program 1.8.0 or newer)
 
 Use it only for what must be done on the computer itself, such as setting up a softphone.
-`"screenAllowed": true` in `/info` means the customer allowed it. If it is false, ask the
-customer to install the program, click the Sufficit icon near the clock, choose *Permitir ver e
-usar a tela*, close anything private and send the code from *Copiar código*, which you use in
-`customer_code` (section 4). Never insist.
+`"screenAllowed": true` in `/info` means the customer allowed it. If it is false, first tell the
+customer in the conversation what you need and why, ask them to close anything private, and then
+make the question appear on their computer:
+
+```bash
+curl -sS -m 100 -X POST 'http://127.0.0.1:8081/ask?for=screen'     # the screen, mouse and keyboard
+curl -sS -m 100 -X POST 'http://127.0.0.1:8081/ask?for=computer'   # network services of the computer itself
+```
+
+It waits up to 90 seconds. `200`: allowed, for this session only. `403`: the customer said no:
+respect it and offer another way. `408`: nobody answered: talk to the customer before asking
+again. `409`: a question is already open. `429`: three questions without a yes: do not ask again
+in this session. `404`: the program is older than 1.9.0: the customer clicks the Sufficit icon,
+chooses *Permitir ver e usar a tela* and sends a new code. Never insist, and never ask for more
+than the task needs. The session itself always starts with the customer's code.
 
 ```bash
 A=http://127.0.0.1:8081
