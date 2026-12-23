@@ -2,7 +2,7 @@
 name: sufficit-api
 description: "Use the Sufficit corporate API as the authenticated user for bank slips (boleto), direct billing restrictions (cobrança direta), telephony credit purchases (lançar saldo), commitments, preferred due days, service billing, low-balance alerts, wallets, vouchers and contacts. Coordinate requested Hermes attendance and PDF delivery. Resolve alert amount and primary channel from customer evidence before asking optional questions. Do not use to change source code, access the database directly or invent routes outside the deployed OpenAPI."
 metadata:
-  version: "1.1.19"
+  version: "1.1.20"
 ---
 
 # Sufficit API

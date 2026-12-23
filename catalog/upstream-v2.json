@@ -3086,8 +3086,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "ccb6214faa8a89e99c6a8fc94cf1770edcab628e3cee966626ed7aa0e3ab6d03",
-      "version": "1.1.19"
+      "contentSha256": "560c70ea89ba3f6832689948427333c1f3a2fa598501d865fb45592da8435445",
+      "version": "1.1.20"
     },
     {
       "id": "sufficit-campaigns",
@@ -3421,8 +3421,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "65839ded79c567267263e6e7eac84e399a0196d2f1a73c8e6f12b1c25e519731",
-      "version": "0.15.0"
+      "contentSha256": "cdbd49a49208b27f0416273eb722282a9cb54964229e1d4a47dddca74a6e484a",
+      "version": "0.16.0"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -3678,8 +3678,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "5707348f4bce7b0234b2876cc2bb12eaf4e172cfcac9029b986b786bd9e71447",
-      "version": "1.7.0"
+      "contentSha256": "d1de008c549d9e356da7e3269296422154abdda3bde7f7308669575966a74409",
+      "version": "1.8.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

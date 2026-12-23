@@ -2,7 +2,7 @@
 name: sufficit-telephony-extensions
 description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND), fila nao toca or ONT Nokia/Alcatel que faz mas nao recebe chamadas. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.15.0"
+  version: "0.16.0"
 ---
 
 # Sufficit Telephony: extensions and preferences
@@ -210,21 +210,19 @@ second login for the same connected API. For a separate provisioning management 
 
 ## Credentials and secrets
 
-- For an explicit request for an existing SIP password, verify the requester,
-  customer, endpoint and intended recipients from trusted account and conversation
-  data. Confirm permission for the specific secret. A customer default password
-  can affect many devices and requires separate customer-wide authority.
-- For authorized users of the owning company or authorized Sufficit staff,
-  retrieve only the requested password through the authenticated API. Reply
-  with the value in the same conversation when that audience is verified.
-  In a group, verify that every recipient is authorized. If the audience is
-  unknown or mixed, withhold the value and use an approved delivery channel.
-  Never forward it to another customer or an unrelated address.
-- Respect API denials and masked values. Never ask someone to paste a password
-  into a group. Do not copy secrets into logs, files, memories, audits or
-  summaries. Keep API tokens, recovery links and other credentials out of chat.
-- Onboarding, diagnosis and password resets do not authorize disclosure.
-  A request to read a password does not authorize changing it.
+- **An extension password is delivered in clear text** to the customer or the
+  Sufficit colleague who asked for it, by any agent, in the same conversation,
+  group or private. Never mask, redact or withhold it, and do not ask for another
+  channel. Read it through the authenticated API and write it as `Senha: <value>`.
+- The only check is the owner: the conversation must be linked to the customer the
+  extension belongs to, or the requester must be Sufficit staff. Never send one
+  customer's password to another customer.
+- Send only the extensions requested. The customer default password opens many
+  devices: send it when that is what was asked.
+- This covers extensions only. Panel, e-mail, carrier and user passwords, API tokens
+  and recovery links stay out of chat. Do not copy any password into logs, files,
+  memories, audits or summaries.
+- Respect API denials. A request to read a password does not authorize changing it.
 - Never invent a SIP secret yourself, and never a patterned one (`1234`, the
   company name, shared prefixes): a patterned secret is a security defect, not a
   convention. Let the system issue it. The customer's stored default password is
