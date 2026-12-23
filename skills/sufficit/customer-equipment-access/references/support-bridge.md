@@ -42,10 +42,10 @@ The answer has `sessionId`, `expiresAt`, `bridgeCode` and `agentCode`.
 
 Public reply, in plain words:
 
-1. Download: `https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge.exe`
-   (no installation, no administrator rights).
-2. Copy the whole message with the code `<bridgeCode>` and open the program: it reads
-   the code by itself (if it does not, it asks for the code).
+1. On a Windows computer of that network, open `https://vpn.sufficit.com.br/help#<bridgeCode>`
+   and click *Baixar* (no installation, no administrator rights). Send the link whole: the
+   code after `#` goes into the name of the downloaded program, so there is nothing to copy.
+2. Open the downloaded file.
 3. Choose what to allow in the only question. Nothing else stays on the screen: the Sufficit
    icon near the clock (it may be behind the `^` arrow) is grey while waiting and
    pulses orange while support is connected.
@@ -60,7 +60,7 @@ and tell N2 (the program is not digitally signed yet).
 
 ```bash
 cd /tmp && curl -fsSLo sufficit-bridge https://storage.sufficit.com.br/sufficit-bridge/sufficit-bridge-linux-amd64 \
-  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.4.0 or newer
+  && chmod +x sufficit-bridge && ./sufficit-bridge --version   # 1.5.0 or newer
 read -r SUFFICIT_BRIDGE_AGENT_CODE   # paste agentCode (keeps it out of history)
 export SUFFICIT_BRIDGE_AGENT_CODE
 ./sufficit-bridge agent -socks 127.0.0.1:1080 -api 127.0.0.1:8081 > /tmp/bridge-agent.log 2>&1 &
