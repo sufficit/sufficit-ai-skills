@@ -2,7 +2,7 @@
 name: sufficit-telephony-extensions
 description: "Manage Sufficit Telephony extensions (ramais) and their preferences through the live corporate API: list and inspect the extensions of a company, create a new extension with SIP credentials, change per-extension preferences such as call recording, and verify each change. Diagnose silent or one-way audio with the *43 echo test and NAT checks. Use when a request mentions ramais, provisioning de ramal, SIP extension credentials, preferencias do ramal, ligar/desligar gravacao, presenca do ramal, nao perturbe (DND), fila nao toca or ONT Nokia/Alcatel que faz mas nao recebe chamadas. Not for raw Asterisk PJSIP peer files."
 metadata:
-  version: "0.16.0"
+  version: "0.16.1"
 ---
 
 # Sufficit Telephony: extensions and preferences

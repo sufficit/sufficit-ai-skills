@@ -33,7 +33,7 @@ In .NET, use `APIClientService.Telephony.Queue` from Sufficit.Client
   ingress verification, use `GET /nodes` to select the relevant authorized
   node and use its explicit `/nodes/{nodeId}` route. An empty node list can
   coexist with a working shared catalog.
-- Writes require `dialplanupdate` for the customer or global manager access.
+- Writes require `telephony.dialplan.update` for the customer or global manager access.
   Cross-customer agent search requires global manager access. On 403 check
   the supplied IDs and parameters against the customer binding and the response.
   Report the refusal for that specific context and operation.

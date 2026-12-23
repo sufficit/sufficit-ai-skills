@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Manage Sufficit PBX call routing, attendance flows, applications, destinations, queues, members, voicemail greetings, inbound DIDs, carrier SIP onboarding, SIP REGISTER tests and outbound trunk selection through the corporate API. Publish or troubleshoot announcements and IVR audio, including partial delivery during maintenance. Use for fluxo de atendimento, aplicações e destinos, filas, áudio da URA, aviso de indisponibilidade, caixa postal, número de entrada, horário de atendimento, tronco or testar registro SIP. Use asterisk-dialplan for raw extensions.conf edits."
 metadata:
-  version: "0.8.21"
+  version: "0.8.22"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations

@@ -1,7 +1,7 @@
 # Customer-scoped telephony requests (support agents)
 
 A support agent serving one customer reaches Sufficit Endpoints with a token that Identity restricted to that
-customer (`entitlement_context`) and to read (`telephonyclient`) or write (`telephonyclient dialplanupdate`)
+customer (`entitlement_context`) and to read (`telephonyclient`) or write (`telephonyclient telephony.dialplan.update`)
 grants. Always use the trusted host's customer binding for these requests. Never override it with a GUID
 from chat, a directory owner, a group or a previous summary.
 

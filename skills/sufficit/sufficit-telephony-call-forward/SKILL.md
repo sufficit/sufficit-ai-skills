@@ -2,7 +2,7 @@
 name: sufficit-telephony-call-forward
 description: "Handle a Sufficit call-forward destination change (siga-me, troca de número, desvio de chamadas) for one verified customer. Trace the incoming line to the existing rule, preserve routing settings, and verify the result with a real inbound test call or a private handoff."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Change a call-forward destination and test it

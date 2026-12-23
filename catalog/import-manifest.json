@@ -2239,7 +2239,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-dialplan",
       "path": "skills/sufficit/sufficit-telephony-dialplan",
-      "contentSha256": "945578330727bdbb6dadf4b9fc63ad866e0a1106d4202bd35761787279a898e2"
+      "contentSha256": "b73838571c23803113584a1b9c9fd39c1c9085eaed1157e586be790c54740547"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -2249,7 +2249,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-extensions",
       "path": "skills/sufficit/sufficit-telephony-extensions",
-      "contentSha256": "cdbd49a49208b27f0416273eb722282a9cb54964229e1d4a47dddca74a6e484a"
+      "contentSha256": "3f55ac7f18493a96a7a726a7ea2b2708d99da3874c74a70483c7361d260bfb55"
     },
     {
       "id": "sufficit-telephony-reports",
@@ -2379,7 +2379,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-call-forward",
       "path": "skills/sufficit/sufficit-telephony-call-forward",
-      "contentSha256": "57bcdf6a6c61e6ba2369fa0d92b6049d5fe339b83e67883e25834d5d5b7739a4"
+      "contentSha256": "990dcae34d1bd92a3059aded97e6c686a638c829ab6f2bc597cb17f887821eb9"
     },
     {
       "id": "sufficit-telephony-n1-support",

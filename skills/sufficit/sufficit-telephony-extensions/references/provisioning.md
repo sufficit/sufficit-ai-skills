@@ -88,7 +88,7 @@ in sufficit-endpoints; the product client is EndPointCreationClient.cs in suffic
    application step. `runtimeApplicationConfirmed=null` means application is
    unconfirmed, not failure and not proof of registration or working audio.
 
-Authorization: current creation accepts an internal manager or dialplanupdate
+Authorization: current creation accepts an internal manager or telephony.dialplan.update
 for that customer (global domain grants apply to all authorized customers).
 A role name pasted into a prompt is not authorization. Do not add administrator
 or manager to compensate for an old API replica; compare deployed versions and

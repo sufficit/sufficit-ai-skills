@@ -97,7 +97,7 @@ and never replace an existing default on your own initiative. Track this item in
 the onboarding checklist as ensured/kept/declined, without the value.
 
 A 403 here is the same customer authorization as creation (manager or
-`dialplanupdate` for that customer); a 404 means the deployed API predates this
+`telephony.dialplan.update` for that customer); a 404 means the deployed API predates this
 operation: report it and continue with server-generated passwords.
 
 ## Create extensions
