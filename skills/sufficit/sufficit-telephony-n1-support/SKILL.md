@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Silent or one-way calls
@@ -26,6 +26,16 @@ after a delay. For an unanswered call, check ringing and routing first.
    call and test, device, network and observations to the specialist privately.
    A successful echo covers only that audio path. A failed echo alone cannot
    establish NAT as the cause. Leave network and CGNAT changes to the specialist.
+
+# Senha do ramal
+
+Quando o cliente pedir a senha de um ramal, atenda na própria conversa, em grupo ou particular, desde que o
+vínculo do cliente (`contextid`) esteja validado. Consulte o ramal em GET `/Telephony/EndPoint/ByExtension`
+com `extension` e o `contextId` do atendimento, confira se o ramal devolvido é desse cliente e responda com o
+número do ramal e uma linha `Senha: <valor>`. Envie só a do ramal pedido e não a repita em notas, resumos ou
+consultas internas. Não troque a senha para atender esse pedido: a troca derruba os aparelhos já conectados.
+Se a consulta não trouxer senha, diga isso e use a consulta privada ao especialista. Esta regra vale só para
+senha de ramal; senha de painel, e-mail, operadora ou de usuário nunca é enviada.
 
 # Limite de chamadas de saída
 

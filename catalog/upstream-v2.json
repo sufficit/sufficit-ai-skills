@@ -3678,8 +3678,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "1a7f6e8be77ef12b129849c740ecc706649b88b22cf7979c75c804b1271e3e10",
-      "version": "1.4.0"
+      "contentSha256": "d1a02f937253f112f1490199ca2506bcd4bdb710541379caecdac02258109f08",
+      "version": "1.5.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",
