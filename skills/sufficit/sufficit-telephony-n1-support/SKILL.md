@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
 ---
 
 # First-level telephony support
@@ -19,10 +19,25 @@ that depend on it.
 | The customer says | Page | Also |
 |---|---|---|
 | The call connects, but it is silent or one-way | https://wiki.sufficit.com.br/Sufficit/Telephony/echo.html | Ask who hears whom and whether the sound stops after a while. A good echo clears only that path; a bad one does not prove the cause. Answered and silent both ways: see below. |
-| Cannot call, or does not receive calls | https://wiki.sufficit.com.br/Sufficit/Telephony/troubleshooting.html | Dialed without the area code? See below. |
+| Cannot call, or does not receive calls | https://wiki.sufficit.com.br/Sufficit/Telephony/troubleshooting.html | Does not receive: follow the number to its extension, see below. Dialed without the area code? See below. |
 | How many outbound calls or channels do I have? | https://wiki.sufficit.com.br/Sufficit/Telephony/Outbound/limits.html | Read the services first with `telephony_outbound_services_list`. The channels on record are the real limit. If the service is inactive or expired, say outbound calls may be blocked; do not promise release. |
 | Change the number that receives forwarded calls | siga-me skill | |
 | The phone does not connect | customer equipment skill | See first whether it is connected: `telephony_extension_get` gives the `id`, `telephony_extension_registration_get` shows the device and address. |
+
+**Does not receive calls:** follow the customer's number to the extension where the call ends, and check that one.
+Another extension being connected proves nothing.
+
+1. `telephony_did_list` gives the current destination of the number.
+2. Follow each step: the members of a queue (`telephony_queue_member_list`), the destination valid now in the business
+   hours (`telephony_time_condition_list`). The API does not show what comes after an announcement or a menu: ask the
+   specialist which extension it ends at.
+3. Read the connection of the final extension with `telephony_extension_registration_get`. It may be the customer's own
+   telephone exchange, connected as an extension.
+4. If it is not connected, that is the likely cause: the caller hears the announcement, if any, and the call drops. Do
+   not wait for more answers from the customer. Ask the specialist whether the exchange is refusing its login. Refused:
+   send the password and login as below. No attempt arriving: ask the customer to check that device's power and network.
+
+An inactive outbound service affects only calls the customer makes; never use it to explain missing incoming calls.
 
 **Dialed without the area code:** ask from which area code they call and suggest dialing with it for now.
 `telephony_area_code_get` shows the area code on record. If it is empty or wrong, ask the specialist to set it; you
