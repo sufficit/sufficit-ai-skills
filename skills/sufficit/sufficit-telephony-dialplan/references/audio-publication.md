@@ -4,11 +4,50 @@ Use this flow for native audio in announcements, IVR menus, business hours and
 voicemail greetings. Queue music supplied in chat follows the separate
 [hold music procedure](hold-music-attachments.md).
 
+## Global audio is never customer audio
+
+A flow can play an audio that does not belong to its customer. Compare the audio's own
+`contextId` with the customer's `contextId` **before every change**, even when the
+announcement, IVR or queue itself belongs to that customer.
+
+| Audio `contextId` | What it is | What an agent may do |
+| --- | --- | --- |
+| The customer's | The customer's own recording | Replace it with the customer's authorization |
+| Empty (`00000000-0000-0000-0000-000000000000`) | Global system audio, heard by many customers | Read and reference only |
+| Any other company, Sufficit included | Shared audio, heard by many customers | Read and reference only |
+
+- Global and shared audio stays generic. It never contains a company name, business
+  hours, department, phone number, address, offer or anything else that is true for a
+  single customer. Example: "No momento não há atendentes disponíveis, deixe seu recado
+  que entraremos em contato."
+- Never publish, mix, generate speech into, restore, withdraw or rename global or shared
+  audio to serve a customer request. Every other customer would hear it. This holds
+  even when the signed-in person is a manager and the API accepts the write.
+- Only Sufficit's owner orders a change to global audio. "Change my message" from a
+  customer or an operator is not that order. A 403 here is the intended protection:
+  do not look for another route or credential.
+
+When a customer that uses a global audio asks for a personalized message:
+
+1. Create an audio in the **customer's** context:
+   `POST /Telephony/Audio/PlaceHolder?placeHolderName={title}&contextId={contextId}`.
+   A title already in use returns 409; choose another.
+2. Upload the recording with the same `contextId` and publish it to the **new** audio ID
+   by the steps below. Wait until `activeRevisionId` is set.
+3. Point only that customer's announcement, IVR or queue to the new audio ID, keeping
+   destination and options. If this write is refused, hand it to Sufficit support.
+4. Read both back: the customer's flow references the new audio, and the global audio
+   still has the same `activeRevisionId` as before.
+
+If global audio already carries one customer's message, report it to Sufficit at once
+with the audio ID and revision. Do not restore it on your own.
+
 ## Replace the recording once
 
 1. Confirm the customer, the announcement or greeting in use, and the exact
-   `audioId` it references. Check for other consumers before replacing a shared
-   recording. Preserve the reference and routing when only the audio changes.
+   `audioId` it references. Read the audio and stop unless its `contextId` is the
+   customer's; otherwise follow the section above. Preserve the reference and
+   routing when only the customer's own audio changes.
 2. Verify write access to the audio owner and read access to the source file.
    Check `GET /Telephony/Audio/Publication/Capabilities?contextId={contextId}`.
    An offline PBX node does not disable native publication.
@@ -54,7 +93,8 @@ An installation receipt or a preview alone cannot confirm current playback.
 ## Urgent ISP outage notice
 
 If an ISP asks to replace an outage notice while a PBX is offline, publish
-the approved message immediately to the existing audio reference. For example,
+the approved message immediately to the existing audio reference, provided that audio
+belongs to the ISP. Urgency does not allow replacing a global audio. For example,
 when Central A confirms availability and Central B still awaits delivery, say
 “O novo aviso está disponível na Central A. A Central B ainda pode tocar o
 aviso anterior. A sincronização é automática e você não precisa reenviar o áudio.”

@@ -3401,8 +3401,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "0550287062b2b788adadfef9a233381f3d89dca67c5b5530a3575b8e0a439b94",
-      "version": "0.8.22"
+      "contentSha256": "8484894c37e84685cf65a369bec236fe56a7816b156c4666a153eb4db4eebd0d",
+      "version": "0.8.23"
     },
     {
       "id": "sufficit-telephony-extensions",
