@@ -44,36 +44,33 @@ with the audio ID and revision. Do not restore it on your own.
 
 ## Never invent customer audio
 
-The customer decides what their callers hear. Create, replace or generate speech for a
-customer's audio only when that customer, or their authorized representative, ordered
-that change and approved the exact text. An explicit order from Sufficit's owner for that
-customer and text also counts.
+The customer decides what their callers hear. Separate a neutral greeting from any
+statement about how the company operates.
 
-These are **not** an order:
+| Situation | What an agent may do |
+| --- | --- |
+| No greeting exists: the recording is missing, silent or unpublished | Prepare a neutral greeting. Publish it after a Sufficit operator approves the text |
+| The customer already has a working greeting | Replace it only with the customer's order and approved text |
+| The text mentions hours, dates, holidays, recess, closing or lack of staff | Publish only what the customer explicitly authorized |
 
-- a missing, silent or unpublished recording, or a monitoring alert about one;
-- a holiday, a recess or opening hours learned from a conversation, a website or a record;
-- a request for a different change, or a text the agent considers better.
+A neutral greeting has the company name and, when a menu exists, its real options.
+Example: "Olá! Você ligou para a Empresa Exemplo. Aguarde um momento, já vamos atender você."
 
-**Never announce that nobody is available on your own initiative.** This covers holidays,
-recess, closing times, staff shortages, queues and delays. Many customers prefer to let
-the phone ring on a holiday rather than say there is no service. How a company presents
-its availability is its commercial decision, even when the information is true.
+**Never invent opening hours or availability.** A holiday, a recess or a return date
+learned from a conversation, a website or a record is not an authorization, even when it
+is true. Many customers prefer to let the phone ring on a holiday rather than say there
+is no service. That is their commercial decision.
 
-When a recording is missing or seems outdated:
-
-1. Leave the current audio and routing as they are.
-2. Tell the team what callers hear now, with the customer, the flow and the audio ID.
-3. Ask the customer for the text. You may suggest a draft, marked as a suggestion.
-   If the draft mentions closing or absence, ask about that sentence explicitly.
-4. Publish only the approved text. No answer means no change.
-
-If invented audio is already live, tell Sufficit at once and propose restoring the previous
-revision. Do not replace it with another text of your own.
+- If a draft mentions closing or absence, ask the customer about that exact sentence.
+  No answer means it stays out.
+- After publishing a neutral greeting, record it for the team as provisional and ask the
+  customer whether they want another text.
+- If an unauthorized schedule is already live, tell Sufficit at once and propose restoring
+  the previous revision.
 
 ## Replace the recording once
 
-1. Confirm the customer, their order and approved text, the announcement or greeting
+1. Confirm the customer, the approval required above, the announcement or greeting
    in use, and the exact `audioId` it references. Read the audio and stop unless its `contextId` is the
    customer's; otherwise follow the section above. Preserve the reference and
    routing when only the customer's own audio changes.
