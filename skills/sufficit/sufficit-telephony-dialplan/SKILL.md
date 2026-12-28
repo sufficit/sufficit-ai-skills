@@ -2,7 +2,7 @@
 name: sufficit-telephony-dialplan
 description: "Manage Sufficit PBX call routing, attendance flows, applications, destinations, queues, members, voicemail greetings, inbound DIDs, carrier SIP onboarding, SIP REGISTER tests and outbound trunk selection through the corporate API. Publish or troubleshoot announcements and IVR audio, including partial delivery during maintenance. Use for fluxo de atendimento, aplicações e destinos, filas, áudio da URA, aviso de indisponibilidade, caixa postal, número de entrada, horário de atendimento, tronco or testar registro SIP. Use asterisk-dialplan for raw extensions.conf edits."
 metadata:
-  version: "0.8.23"
+  version: "0.8.24"
 ---
 
 # Sufficit Telephony: dialplan, applications and destinations
@@ -157,6 +157,11 @@ customer's is global: many customers hear it. It must stay generic, with no comp
 business hours or other customer detail, and only Sufficit's owner orders changes to it.
 For a personalized message, create an audio in the customer's context and point that
 customer's flow to it. See [global audio](references/audio-publication.md#global-audio-is-never-customer-audio).
+
+**Never invent customer audio.** Publish only a text the customer ordered and approved. A
+missing recording, an alert or a known holiday is not an order. Never announce closing,
+recess or lack of staff on your own initiative: many customers prefer to let the phone
+ring. See [customer audio](references/audio-publication.md#never-invent-customer-audio).
 
 Publish once even during maintenance. The first verified installation activates
 the revision. Until then the request stays queued and any previous revision stays

@@ -42,10 +42,39 @@ When a customer that uses a global audio asks for a personalized message:
 If global audio already carries one customer's message, report it to Sufficit at once
 with the audio ID and revision. Do not restore it on your own.
 
+## Never invent customer audio
+
+The customer decides what their callers hear. Create, replace or generate speech for a
+customer's audio only when that customer, or their authorized representative, ordered
+that change and approved the exact text. An explicit order from Sufficit's owner for that
+customer and text also counts.
+
+These are **not** an order:
+
+- a missing, silent or unpublished recording, or a monitoring alert about one;
+- a holiday, a recess or opening hours learned from a conversation, a website or a record;
+- a request for a different change, or a text the agent considers better.
+
+**Never announce that nobody is available on your own initiative.** This covers holidays,
+recess, closing times, staff shortages, queues and delays. Many customers prefer to let
+the phone ring on a holiday rather than say there is no service. How a company presents
+its availability is its commercial decision, even when the information is true.
+
+When a recording is missing or seems outdated:
+
+1. Leave the current audio and routing as they are.
+2. Tell the team what callers hear now, with the customer, the flow and the audio ID.
+3. Ask the customer for the text. You may suggest a draft, marked as a suggestion.
+   If the draft mentions closing or absence, ask about that sentence explicitly.
+4. Publish only the approved text. No answer means no change.
+
+If invented audio is already live, tell Sufficit at once and propose restoring the previous
+revision. Do not replace it with another text of your own.
+
 ## Replace the recording once
 
-1. Confirm the customer, the announcement or greeting in use, and the exact
-   `audioId` it references. Read the audio and stop unless its `contextId` is the
+1. Confirm the customer, their order and approved text, the announcement or greeting
+   in use, and the exact `audioId` it references. Read the audio and stop unless its `contextId` is the
    customer's; otherwise follow the section above. Preserve the reference and
    routing when only the customer's own audio changes.
 2. Verify write access to the audio owner and read access to the source file.
