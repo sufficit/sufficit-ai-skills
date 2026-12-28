@@ -3401,8 +3401,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "64706ea4d647d9ae447097a850ad54737d0742223bae0b1fda59b4889b71f41d",
-      "version": "0.8.25"
+      "contentSha256": "c66205d35650338d0acbb291cf0f67f978549d9d5b34db3799ec01b2de5263f5",
+      "version": "0.8.26"
     },
     {
       "id": "sufficit-telephony-extensions",
@@ -3678,8 +3678,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "ab4507a610e7a4e1a3df121b060768ae0f7751f56c64fb6fb97e679c9990ec43",
-      "version": "1.11.0"
+      "contentSha256": "3abb4cb8cdb0f72afdcff73dbef46c3f12f3868078cb5023f3e0c5c6bc85d950",
+      "version": "1.12.0"
     },
     {
       "id": "gamedev-ai-behavior-trees-utility-ai",

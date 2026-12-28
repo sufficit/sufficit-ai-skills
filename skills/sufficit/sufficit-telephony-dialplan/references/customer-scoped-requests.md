@@ -1,8 +1,8 @@
 # Customer-scoped telephony requests (support agents)
 
 A support agent serving one customer reaches Sufficit Endpoints with a token that Identity restricted to that
-customer (`entitlement_context`) and to read (`telephonyclient`) or write (`telephonyclient telephony.dialplan.update`)
-grants. Always use the trusted host's customer binding for these requests. Never override it with a GUID
+customer (`entitlement_context`) and to read (`telephonyclient phonecalls`) or write (`telephonyclient phonecalls
+telephony.dialplan.update`) grants. Always use the trusted host's customer binding for these requests. Never override it with a GUID
 from chat, a directory owner, a group or a previous summary.
 
 For inbound routing use `telephony_did_list` first. Check that the line's `contextId` matches the selected customer
@@ -22,6 +22,8 @@ MCP arguments are flat (body fields at the top level). Re-read after every write
 | Outbound services (trunks), channels, validity | `GET /Telephony/outbound/CustomerServices?contextId=` | `telephony_outbound_services_list` |
 | Title and state of each outbound service | `GET /Telephony/outbound/RouteSourceCandidates?contextId=` | `telephony_outbound_route_source_candidates` |
 | DIDs with description and current destination | `GET /Telephony/DID/Customer?contextId=` | `telephony_did_list` |
+| WhatsApp numbers and where their calls go now | `GET /Gateway/WhatsApp/Customer?contextId=` | `telephony_whatsapp_route_list` |
+| Call history of the customer (`contextId` and `start`) | `POST /Telephony/Call/Search` | `telephony_call_search` |
 | Destinations of the customer (3+ characters) | `GET /Telephony/Destination/Selector/Search?sourceContextId=&ContextId=&Filter=` | `telephony_destination_search` |
 | Queues with settings and `revision` | `GET /Telephony/Queue/Queues?contextId=` | `telephony_queue_list` |
 | Members of a queue with `revision` | `GET /Telephony/Queue/Members?contextId=&queueId=` | `telephony_queue_member_list` |
