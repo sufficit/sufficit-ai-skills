@@ -100,11 +100,11 @@ the provisioning MAC. A `502 ponte indisponível` means the customer's program i
 not connected yet: wait for the customer, do not loop.
 
 **Device outside the private ranges** (some shops number their own network with public
-addresses, such as `200.210.0.x`): the bridge blocks it until you release that one address.
+addresses, such as `200.1.2.x`): the bridge blocks it until you release that one address.
 Do it yourself; there is nothing to ask the customer or N2:
 
 ```bash
-curl -sS -m 20 -X POST 'http://127.0.0.1:8081/allow?ip=200.210.0.172'
+curl -sS -m 20 -X POST 'http://127.0.0.1:8081/allow?ip=200.1.2.3'
 ```
 
 Release only a device address the customer gave you or that `/neighbors` shows with the MAC you
@@ -133,6 +133,25 @@ Use it when the device is configured but the central receives nothing from it. T
 customer's computer instead of asking the customer to run commands:
 
 ```bash
+curl -sS -m 90 http://127.0.0.1:8081/reach
+```
+
+It tests SIP over TCP and UDP (26498), SIP over TLS (26500) and provisioning (443), with a real SIP
+question, and returns one `result` for each, plus the `publicAddress` our central sees:
+
+| `result` | Meaning |
+| --- | --- |
+| `ok` | that path works from the computer: look at the device (account, transport, its own network or VLAN) |
+| `blocked-here` | the firewall or antivirus of that computer blocks it; it says nothing about the network or the phone |
+| `timeout`, `refused`, `no-answer`, `failed` | that path did not work: repeat once, then send the full answer to N2 |
+| `dns` | the computer could not resolve our name |
+
+If only one transport fails, say which one. UDP is 26498 as well; never configure 26499.
+
+`404` means the customer's program is older than 1.9.7. Ask the customer to click the Sufficit icon and
+then "Atualizar", or test only the TCP ports:
+
+```bash
 V=$(getent ahostsv4 voip.sufficit.com.br | awk 'NR==1{print $1}')
 curl -sS -m 20 -X POST "http://127.0.0.1:8081/allow?ip=$V"
 curl -sS -m 60 "http://127.0.0.1:8081/scan?cidr=$V/32&ports=443,26498&timeoutMs=3000"
@@ -144,7 +163,7 @@ curl -sS -m 60 "http://127.0.0.1:8081/scan?cidr=$V/32&ports=443,26498&timeoutMs=
 | only 443 | something in the customer's network or provider blocks TCP 26498: send this evidence to N2 |
 | none | not conclusive: repeat once, then tell N2 |
 
-It tests the computer's path. A device on another network, VLAN or Internet link may differ, so
+Both test the computer's path. A device on another network, VLAN or Internet link may differ, so
 say "from the computer". Release only our own servers for this test, never other Internet hosts.
 
 ## 6. The customer's screen (Windows, program 1.8.0 or newer)
