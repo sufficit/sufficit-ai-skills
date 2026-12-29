@@ -784,8 +784,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "7dbe087b9d8ba7d6ab9f3dc37504beae5d85657cd9398ff8ad21405e01541178",
-      "version": "1.7.0"
+      "contentSha256": "fd679eec7b8cac698fbeaa1d13544b8dc38dc9cbbff85f6ee22772d87160d5ea",
+      "version": "1.7.1"
     },
     {
       "id": "android-device-testing",

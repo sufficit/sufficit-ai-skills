@@ -57,8 +57,10 @@ A customer who already has the program installed (icon near the clock, or *Supor
 Sufficit* in the Start menu) may send you a 64-character code from *Copiar código*
 instead. Pass it in `customer_code` when you call `http_support_bridge_open`: the program
 connects by itself in a few seconds, the answer has no `bridgeCode` and there is no link to
-send. The code opens one session, within 4 hours. If it is refused as invalid, expired or
-used, ask the customer for another one. Never repeat it in a note, group or memory.
+send. The code lasts 24 hours and opens one session at a time: when a session ends, open
+another with the same code before asking for a new one. It is cancelled when the customer
+ends a session or copies another code. Refused as invalid, expired or cancelled: ask for
+another one. Never repeat it in a note, group or memory.
 
 If SmartScreen warns: *Mais informações → Executar assim mesmo*. Never ask the
 customer to disable antivirus or firewall: if the antivirus removes the program, stop
