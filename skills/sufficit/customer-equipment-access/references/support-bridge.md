@@ -99,7 +99,21 @@ title/server: identify the device by MAC vendor prefix, model in the title and
 the provisioning MAC. A `502 ponte indisponível` means the customer's program is
 not connected yet: wait for the customer, do not loop.
 
-Then reach the device through the SOCKS proxy (private addresses only):
+**Device outside the private ranges** (some shops number their own network with public
+addresses, such as `200.210.0.x`): the bridge blocks it until you release that one address.
+Do it yourself; there is nothing to ask the customer or N2:
+
+```bash
+curl -sS -m 20 -X POST 'http://127.0.0.1:8081/allow?ip=200.210.0.172'
+```
+
+Release only a device address the customer gave you or that `/neighbors` shows with the MAC you
+are looking for: on a computer connected straight to the provider, the other addresses belong to
+other people. One address at a time, at most 16, only for this session, always recorded. `/scan`
+accepts a released address as `cidr=<ip>/32`. `403` on `/allow` means the session has a fixed
+`target` (open one without it) or the address is the customer's own computer.
+
+Then reach the device through the SOCKS proxy (private or released addresses):
 
 ```bash
 curl -sS -m 15 --socks5-hostname 127.0.0.1:1080 -I http://<device-ip>/
@@ -112,6 +126,26 @@ the bridge, and `username`/`password` answer the browser's own login box. Parts 
 frames appear as `frame >> element`. Use `proxy: "off"` when you finish.
 
 Follow the normal flow: read before writing, minimal change, read back.
+
+### Can this network reach our central?
+
+Use it when the device is configured but the central receives nothing from it. Test from the
+customer's computer instead of asking the customer to run commands:
+
+```bash
+V=$(getent ahostsv4 voip.sufficit.com.br | awk 'NR==1{print $1}')
+curl -sS -m 20 -X POST "http://127.0.0.1:8081/allow?ip=$V"
+curl -sS -m 60 "http://127.0.0.1:8081/scan?cidr=$V/32&ports=443,26498&timeoutMs=3000"
+```
+
+| Open ports | Meaning |
+| --- | --- |
+| 443 and 26498 | the computer's network lets SIP over TCP out: look at the device (account, transport, its own network or VLAN) |
+| only 443 | something in the customer's network or provider blocks TCP 26498: send this evidence to N2 |
+| none | not conclusive: repeat once, then tell N2 |
+
+It tests the computer's path. A device on another network, VLAN or Internet link may differ, so
+say "from the computer". Release only our own servers for this test, never other Internet hosts.
 
 ## 6. The customer's screen (Windows, program 1.8.0 or newer)
 

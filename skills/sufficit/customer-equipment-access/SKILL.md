@@ -2,7 +2,7 @@
 name: customer-equipment-access
 description: "First-level (N1) remote access to a customer's own equipment — ONT/router web interface, VoIP line (ATA/FXS) settings, customer-supplied VPN — to diagnose and fix a SIP extension that does not register, with evidence and without touching routes or other services. Use when support must reach a customer's Huawei ONT or similar CPE by IP, read or correct its SIP line, bring up a customer VPN or confirm a registration with the N2/PBX team. Not for PBX, dialplan or carrier changes."
 metadata:
-  version: "1.7.1"
+  version: "1.8.0"
   author: "Sufficit"
   source: "https://github.com/sufficit/sufficit-ai-skills"
 ---
@@ -75,7 +75,7 @@ N2 (privately, without passwords) for the PBX view of the extension: peer state
 | --- | --- | --- |
 | `AccountID` = the server name or a domain | URI/Register user field holds the domain | Set URI, register user and auth user to the extension number |
 | `AccountID` correct, `InvalidPassword` | password typed wrong | Re-enter the password from the extension record |
-| No REGISTER arrives at all | wrong server/port, WAN/VLAN for voice down, firewall | Check server, port and the VoIP WAN connection |
+| No REGISTER arrives at all | wrong server/port, WAN/VLAN for voice down, firewall | Check server, port and the VoIP WAN connection ; with the bridge open, test the path to the central |
 | REGISTER from another IP too | an old softphone/ATA with the same extension | Ask the customer to close the other client |
 
 `InvalidPassword` alone does not mean the password is wrong: a wrong user or
