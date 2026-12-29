@@ -3682,6 +3682,22 @@
       "version": "1.12.0"
     },
     {
+      "id": "sufficit-telephony-portability",
+      "name": "sufficit-telephony-portability",
+      "description": "Handle phone numbers (DID) that leave the current carrier at Sufficit. Use for portabilidade de saída, portout, linha portada, número que saiu, mudança interna de operadora, apagar DID ou quarentena de número. Decides whether to keep, remove or quarantine the number, then closes the service. Not for sales questions about bringing a number in.",
+      "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-portability",
+      "tags": [
+        "telephony",
+        "portability",
+        "did"
+      ],
+      "author": "Sufficit",
+      "license": "MIT-0",
+      "sourceId": "sufficit-genius",
+      "contentSha256": "66c465589a4ceb0f5d0250f1128825430bfa5b35e168e430984325cdfdb5963a",
+      "version": "1.0.0"
+    },
+    {
       "id": "gamedev-ai-behavior-trees-utility-ai",
       "name": "ai-behavior-trees-utility-ai",
       "description": "Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, decorators and response-curve scoring. Use when an enemy keeps chasing after losing sight, restarts its action every frame or flip-flops between choices. Not for FSMs, steering or pathfinding (`game-ai`) or Unreal BT, EQS and StateTree (`unreal-behavior-trees`).",
