@@ -1,8 +1,8 @@
 ---
 name: sufficit-service-reconciliation
-description: "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes."
+description: "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations, free (bonus) months and future charges. Use for revisar cliente, mês de bônus, isentar mês, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: "Sufficit"
 ---
 
@@ -36,6 +36,26 @@ de contratos e extratos abaixo se aplica quando o pedido também abrange esses d
    Valide a pré-emissão no cliente original sem gerar boleto. Informe se
    `direct_billing_disabled` persiste ou se há outras pendências cadastrais.
    Preserve saldos, repasses, cobranças anteriores, contratos e outros clientes.
+
+## Dar um mês de bônus
+
+"Mês de bônus", "mês grátis" ou "isentar o mês" quer dizer **não cobrar aquele
+ciclo**. O ciclo continua no histórico com valor zero e com o motivo escrito.
+Não lance crédito de bônus no saldo: ele não mostra qual mês foi dispensado e
+pode acabar pagando outra cobrança.
+
+1. Confirme quem autorizou, o motivo e o mês. Sem autorização registrada,
+   pergunte ao gestor antes de zerar.
+2. Zere o ciclo em cada serviço incluído no bônus com a operação de isenção de
+   competência, `POST /Sales/Contract/Period/Waive`, informando cliente,
+   contrato, ciclo e motivo. Não altere o valor mensal do serviço.
+3. Se o ciclo já foi debitado, a operação ajusta o extrato: em até 72 horas,
+   corrige o próprio débito; depois disso, exige `confirmVisibleReversal=true` e
+   lança um estorno ligado ao mesmo ciclo. Cliente de representante não recebe
+   estorno: pare e peça a correção do lançamento original.
+4. Cancele o boleto em aberto desse mês, para o cliente não pagar por engano.
+5. Releia: o ciclo cobra zero, o seguinte mantém o valor normal e o saldo não
+   ficou com sobra. Avise quem pediu quando a cobrança volta.
 
 ## Antes de alterar
 

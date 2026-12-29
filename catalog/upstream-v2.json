@@ -3344,7 +3344,7 @@
     {
       "id": "sufficit-service-reconciliation",
       "name": "sufficit-service-reconciliation",
-      "description": "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations and future charges. Use for revisar cliente, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes.",
+      "description": "Reconcile Sufficit customer service cycles, financial history and payer assignments, including restoring direct billing, consolidation, false renewal gaps, preferred due days, prepaid posting, representative funding, cancellations, free (bonus) months and future charges. Use for revisar cliente, mês de bônus, isentar mês, consolidar serviços, vigência, conciliação, cobrança de representante or restabelecer cobrança direta após encerrar o vínculo com o responsável financeiro. Requires evidence and independent before/after validation. Does not authorize new payments, call credit or unrelated code changes.",
       "source": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-service-reconciliation",
       "tags": [
         "sufficit",
@@ -3358,8 +3358,8 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "version": "1.0.1",
-      "contentSha256": "20dda3ede3a164ef9ffcb525fce4e95bf2598aeba35a06afa304eb57fa6fbe91"
+      "version": "1.0.2",
+      "contentSha256": "d05dbb5ea673c0904f7e98743da7e362c7679dee5430e0c4fef0a3f74672f823"
     },
     {
       "id": "sufficit-support",
@@ -3694,7 +3694,7 @@
       "author": "Sufficit",
       "license": "MIT-0",
       "sourceId": "sufficit-genius",
-      "contentSha256": "66c465589a4ceb0f5d0250f1128825430bfa5b35e168e430984325cdfdb5963a",
+      "contentSha256": "69820a3493ee6c0863974aad3b26255f51bebd741380550f9cb9491a8cb83205",
       "version": "1.0.0"
     },
     {

@@ -2219,7 +2219,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-service-reconciliation",
       "path": "skills/sufficit/sufficit-service-reconciliation",
-      "contentSha256": "20dda3ede3a164ef9ffcb525fce4e95bf2598aeba35a06afa304eb57fa6fbe91"
+      "contentSha256": "d05dbb5ea673c0904f7e98743da7e362c7679dee5430e0c4fef0a3f74672f823"
     },
     {
       "id": "sufficit-support",
