@@ -2,7 +2,7 @@
 name: sufficit-telephony-n1-support
 description: "Guide N1 telephony support for one verified customer. Triage silent or one-way calls (chamada muda, áudio unilateral) with the *43 echo test. Check the customer area code when calls dialed without area code do not complete (ligação não completa sem DDD, DDD preferencial). Check outbound services and plan limits on the wiki (limite de chamadas de saída, canais), handle hold music from chat attachments (música de espera, class, format, greeting, scope and evidence), and follow customer-scoped Endpoints API permissions for routine requests."
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # First-level telephony support
@@ -41,6 +41,8 @@ Another extension being connected proves nothing.
 
 `telephony_call_search` shows the customer's recent calls: whether the call arrived, where it rang and how it ended.
 Always give `contextId` and `start`. If access is refused, ask the specialist.
+Before you tell the customer who called, ask the specialist whether that number is one of our test numbers. The call
+duration is not the time spent waiting in the queue; never present it as such.
 
 An inactive outbound service affects only calls the customer makes; never use it to explain missing incoming calls.
 

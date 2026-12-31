@@ -2389,7 +2389,7 @@
       "license": "MIT-0",
       "upstreamSource": "https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-telephony-n1-support",
       "path": "skills/sufficit/sufficit-telephony-n1-support",
-      "contentSha256": "3abb4cb8cdb0f72afdcff73dbef46c3f12f3868078cb5023f3e0c5c6bc85d950"
+      "contentSha256": "97e20ef870f13b6ec9de18c056a578a684c9a31a3484b612f5db91e1dbe944c2"
     },
     {
       "id": "sufficit-telephony-portability",
